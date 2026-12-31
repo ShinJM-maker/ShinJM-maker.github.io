@@ -8,8 +8,8 @@ window.PUBLICATIONS = [
     venue: "NeurIPS 2026 (Main)",
     date: "Sep 2026",
     authorsHtml: "<strong>Joongmin Shin*</strong>, Gyuho Shim, Hyeonseok Moon, Jaehyung Seo",
-    abstract: "ADMIT treats memory writes by document QA agents as an admission decision rather than a default side effect. Candidate memory entries are gated by whether they are supported by the document evidence the agent actually used, reducing unsupported or unsafe content that persists into later reasoning.",
-    contribution: "Support-gated admission control that decides what a document QA agent is allowed to commit to memory.",
+    abstract: "Document QA agents often reuse intermediate answers before they verify the final answer. A mistaken value can then guide later searches. ADMIT separates the answer a person sees from the value an agent may reuse. It checks each proposed memory write against the text the reader could see and allows one reread when the check fails.",
+    contribution: "An agent can show a tentative answer while keeping it out of reusable memory until the source text supports it.",
     role: "First Author",
     status: "Accepted",
     keywords: ["agent memory", "memory-write safety", "document QA"],
@@ -17,15 +17,21 @@ window.PUBLICATIONS = [
       path: "Venue/NeurIPS2026.png",
       alt: "NeurIPS 2026 venue logo"
     },
-    cardImage: {
-      path: "Venue/NeurIPS2026.png",
-      alt: "NeurIPS 2026 venue logo"
+    figure: {
+      path: "paper_figure/ADMIT_architecture.png",
+      sourcePdf: "paper_figure/ADMIT_architecture.pdf",
+      caption: "ADMIT checks a proposed value against the reader’s evidence. Only admitted values reach later agent steps. The audit log records each decision."
     },
     paperUrl: "https://neurips.cc/virtual/2026/poster/155533",
     openReviewUrl: "https://openreview.net/forum?id=4sP52RCwde",
     doi: "",
     arxiv: "2612.18217",
-    codeUrl: "https://github.com/ShinJM-maker/ADMIT"
+    codeUrl: "https://github.com/ShinJM-maker/ADMIT",
+    sections: [
+      { heading: "Method", html: "<p>For each proposed write, ADMIT extracts the answer value and looks for a normalized substring match in the text or OCR available at that step. If the value is missing, the reader gets one more attempt with the same question and evidence. A successful match admits the original or repaired value. If both checks fail, the original answer stays visible as unverified and later steps cannot reuse it.</p><p>This test checks whether a value occurs in the source. A matching number can still come from the wrong table cell.</p>" },
+      { heading: "Results", html: "<p>On M3DocVQA, each policy ran on 900 matched trajectories across ReAct, PlanRAG and AutoGen. Lexical contamination measures the share of runs that stored at least one reusable value absent from the text available at the time of the write.</p>\n<div class=\"table-scroll\"><table class=\"results-table compact\"><caption>Pooled results for value-only memory</caption><thead><tr><th scope=\"col\">Policy</th><th scope=\"col\">Substring EM</th><th scope=\"col\">Lexical contamination</th><th scope=\"col\">Reader calls per question</th></tr></thead><tbody><tr><th scope=\"row\">Fail-open</th><td>33.67%</td><td>13.67%</td><td>2.721</td></tr><tr><th scope=\"row\">Hard refusal</th><td>27.44%</td><td>0%</td><td>2.741</td></tr><tr class=\"ours\"><th scope=\"row\">ADMIT</th><td>33.00%</td><td>0%</td><td>2.736</td></tr></tbody></table></div>\n<p>ADMIT and hard refusal both achieved zero lexical contamination. ADMIT scored <strong>5.56 percentage points higher</strong> on substring exact match (EM) than hard refusal. Compared with fail-open, ADMIT reduced contamination from 13.67% to zero at a cost of 0.67 percentage points of EM.</p>" }
+    ],
+    bibtex: "@inproceedings{shin2026admit,\n  title     = {{ADMIT}: Support-Gated Memory-Write Admission for Document {QA} Agents},\n  author    = {Shin, Joongmin and Shim, Gyuho and Moon, Hyeonseok and Seo, Jaehyung},\n  booktitle = {Advances in Neural Information Processing Systems},\n  year      = {2026},\n  url       = {https://neurips.cc/virtual/2026/poster/155533},\n  eprint    = {2612.18217},\n  archivePrefix = {arXiv}\n}"
   },
   {
     slug: "pilar",
@@ -189,64 +195,6 @@ window.PUBLICATIONS = [
     bibtex: "@inproceedings{hong-etal-2024-intelligent,\n    title = \"Intelligent Predictive Maintenance {RAG} framework for Power Plants: Enhancing {QA} with {S}tyle{DFS} and Domain Specific Instruction Tuning\",\n    author = \"Hong, Seongtae  and\n      Shin, Joong Min  and\n      Seo, Jaehyung  and\n      Lee, Taemin  and\n      Park, Jeongbae  and\n      Young, Cho Man  and\n      Choi, Byeongho  and\n      Lim, Heuiseok\",\n    editor = \"Dernoncourt, Franck  and\n      Preo{\\c{t}}iuc-Pietro, Daniel  and\n      Shimorina, Anastasia\",\n    booktitle = \"Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing: Industry Track\",\n    month = nov,\n    year = \"2024\",\n    address = \"Miami, Florida, US\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2024.emnlp-industry.61/\",\n    doi = \"10.18653/v1/2024.emnlp-industry.61\",\n    pages = \"805--820\"\n}"
   },
   {
-    slug: "ur-iclr-agentic-memory-utility",
-    category: "Under Review",
-    title: "Evaluating the Practical Utility of Agentic Memory",
-    venue: "ICLR 2027",
-    date: "",
-    authorsHtml: "Anonymous (Under review)",
-    role: "First Author",
-    status: "Under Review",
-    noDetail: true,
-    doi: "",
-    arxiv: ""
-  },
-  {
-    slug: "ur-iclr-video-citation",
-    category: "Under Review",
-    title: "Citation Grounding for Video Question Answering",
-    venue: "ICLR 2027",
-    date: "",
-    authorsHtml: "Anonymous (Under review)",
-    role: "First Author",
-    status: "Under Review",
-    noDetail: true,
-    doi: "",
-    arxiv: ""
-  },
-  {
-    slug: "under-review-consumed-evidence-audit",
-    detailTitle: "Project PRISM",
-    category: "Under Review",
-    title: "Evidence Auditing and Support-Sensitive Evaluation for Multimodal QA",
-    venue: "TACL",
-    date: "",
-    authorsHtml: "Anonymous (Under review)",
-    abstract: "Anonymous manuscript on consumed-evidence auditing for multimodal QA.",
-    contribution: "A matched-reader audit framework separates real evidence use from evaluation illusions in multimodal QA.",
-    role: "First Author",
-    status: "Under Review",
-    keywords: ["evidence auditing", "multimodal QA", "evaluation"],
-    doi: "",
-    arxiv: ""
-  },
-  {
-    slug: "under-review-error-propagation",
-    detailTitle: "Project CASCADE",
-    category: "Under Review",
-    title: "Error Propagation Diagnostics for PDF-to-RAG Pipelines Across Representation Families",
-    venue: "IEEE TPAMI",
-    date: "",
-    authorsHtml: "Anonymous (Under review)",
-    abstract: "Anonymous manuscript on error propagation and recoverability in PDF-to-RAG pipelines.",
-    contribution: "A matched-intervention diagnostic framework analyzing how upstream parsing uncertainty propagates across PDF-to-RAG representation families.",
-    role: "First Author",
-    status: "Under Review",
-    keywords: ["error propagation", "PDF-to-RAG", "diagnostics"],
-    doi: "",
-    arxiv: ""
-  },
-  {
     slug: "korlex-embeddings",
     category: "Journals",
     title: "Distance Based Korean WordNet (alias. KorLex) Embedding Model",
@@ -334,6 +282,7 @@ window.PUBLICATIONS = [
   },
   {
     slug: "neural-symbolic-korean-dependency-parsing",
+    isThesis: true,
     shortName: "M.S. Thesis",
     shortVenue: "PNU 2023",
     category: "Domestic Conferences & Theses",

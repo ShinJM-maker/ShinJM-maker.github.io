@@ -1,32 +1,66 @@
-    <section class="hero">
-      <div class="hero-text">
-        <h1 class="hero-name">Joongmin Shin</h1>
-        <p class="hero-role">Senior Researcher, <a href="https://hiai.korea.ac.kr/" target="_blank" rel="noopener noreferrer">Human-Inspired AI Research</a>, Korea University &middot; Founder &amp; Lead, <a href="{{links.kudoc}}" target="_blank" rel="noopener noreferrer">KUDoc</a><br />Working with Prof. <a href="https://scholar.google.co.kr/citations?user=HMTkz7oAAAAJ" target="_blank" rel="noopener noreferrer">Heuiseok Lim</a> and Prof. <a href="https://scholar.google.com/citations?user=V8bFAUIAAAAJ" target="_blank" rel="noopener noreferrer">Jaehyung Seo</a><br />B.S. &amp; M.S., Pusan National University (Advisor: Prof. <a href="https://www.researchgate.net/profile/Hyuk-Chul-Kwon" target="_blank" rel="noopener noreferrer">Hyuk-Chul Kwon</a>)</p>
-        <div class="hero-summary">
-          <p>My research uses <strong>structure-based reasoning</strong> to address <strong>real-world and industrial problems</strong>, with a focus on making AI genuinely useful to people. My master&rsquo;s research in parsing gave me this structural perspective, while my later work in human-inspired AI clarified what that perspective should ultimately serve. I have since developed a coherent research program spanning <strong>multimodal and agentic AI</strong>.</p>
-          <p>Looking ahead, I aim to study how AI systems should <strong>represent, select, update, and verify information</strong> so that they remain useful and reliable as they reason over complex multimodal inputs and engage in extended interactions. Over the longer term, I am interested in extending these principles to <strong>world models and embodied agents</strong> in robotics.</p>
-        </div>
-        <ul class="hero-interests" aria-label="Research areas">
-          <li><a href="#areas-title">Structure-based Reasoning</a></li>
-          <li><a href="#areas-title">Multimodality</a></li>
-          <li><a href="#areas-title">Agentic AI</a></li>
-        </ul>
-        <div class="hero-links">
-          <a class="btn btn-primary" href="{{links.cv}}" target="_blank" rel="noopener noreferrer">CV</a>
-          <a class="btn" href="{{links.scholar}}" target="_blank" rel="noopener noreferrer">Google Scholar</a>
-          <a class="btn" href="mailto:{{email}}">Email</a>
-          <a class="btn" href="{{links.linkedin}}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a class="btn" href="{{links.github}}" target="_blank" rel="noopener noreferrer">GitHub</a>
-        </div>
+    <section class="hero" aria-labelledby="profile-title">
+      <div class="hero-heading">
+        <h1 class="hero-name" id="profile-title">Joongmin Shin</h1>
+        <p class="hero-role">Senior Researcher, <a href="https://hiai.korea.ac.kr/" target="_blank" rel="noopener noreferrer">Korea University</a><br />Founder &amp; Lead, <a href="{{links.kudoc}}" target="_blank" rel="noopener noreferrer">KUDoc</a></p>
       </div>
       <img class="hero-photo" src="profile_picture.png" alt="Portrait of Joongmin Shin" width="521" height="670" fetchpriority="high" />
+      <p class="hero-summary">I study how AI agents <strong>find evidence</strong> in documents and videos, <strong>verify answers</strong>, and <strong>decide what to remember</strong>.</p>
+      <div class="hero-links">
+        <a class="btn btn-primary" href="{{links.cv}}" target="_blank" rel="noopener noreferrer">CV</a>
+        <a class="btn" href="{{links.scholar}}" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar">Scholar</a>
+        <a class="btn" href="mailto:{{email}}">Email</a>
+        <a class="btn" href="{{links.github}}" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="btn" href="{{links.linkedin}}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
     </section>
 
-{{heroStats}}
+    <section class="section selected" aria-labelledby="selected-title">
+      <div class="section-head">
+        <h2 class="section-title" id="selected-title">Selected Research</h2>
+        <a class="text-link" href="publications.html">All papers &rarr;</a>
+      </div>
+{{selectedPublications}}
+      <p class="work-count"><a href="publications.html">{{workCount}} works</a> &middot; {{paperCount}} papers and {{thesisCount}} master&rsquo;s thesis. I am first or co-first author on {{firstAuthorCount}} papers at {{firstAuthorVenues}}.</p>
+    </section>
 
-    <section class="section" aria-labelledby="areas-title">
-      <h2 class="section-title" id="areas-title">Research Areas</h2>
-{{researchAreas}}
+    <section class="section vision" aria-labelledby="areas-title">
+      <div class="section-head">
+        <h2 class="section-title" id="areas-title">Research Vision</h2>
+        <a class="text-link" href="about.html#research-map">My research journey &rarr;</a>
+      </div>
+      <p class="vision-intro">When someone checks an answer, they can return to a table cell, a paragraph or a moment in a video. I use <strong>structure-based reasoning</strong> to give AI agents that same ability, even after the source changes.</p>
+      <ol class="evidence-path" aria-label="From document structure to evidence over time">
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 7h8M8 11h3v6H8zM14 11h2m-2 3h2m-2 3h2"/></svg>
+          <h3>Structure</h3>
+          <p>Keep related text, tables and figures together across pages.</p>
+          <div><a href="publications/multidocfusion.html">MultiDocFusion</a> &middot; <a href="publications/m3docdep.html">M3DocDep</a></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 8h6m-6 4h4"/></svg>
+          <h3>Retrieval</h3>
+          <p>Follow the document hierarchy to find the relevant section.</p>
+          <div><a href="publications/hikey.html">HiKEY</a></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M7 12l3 3 7-7"/></svg>
+          <h3>Grounding</h3>
+          <p>Trace each claim back to the page that supports it.</p>
+          <div><a href="publications/pilar.html">PILAR</a></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3.5"/><path d="M4 6v12c0 4.7 16 4.7 16 0V6M4 12c0 4.7 16 4.7 16 0"/></svg>
+          <h3>Memory</h3>
+          <p>Check a value against the source before letting an agent reuse it.</p>
+          <div><a href="publications/admit.html">ADMIT</a></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="m10 7 5 3-5 3zM2 21h20m-7-2v4"/></svg>
+          <h3>Temporal reasoning</h3>
+          <p>Track when new events change what earlier evidence supports.</p>
+          <div><a href="projects/video-curation-system.html">Video QA</a> &middot; Ongoing</div>
+        </li>
+      </ol>
     </section>
 
     <section class="section" aria-labelledby="news-title">
@@ -34,19 +68,22 @@
 {{news}}
     </section>
 
-    <section class="section" aria-labelledby="selected-title">
+    <section class="section" aria-labelledby="impact-title">
       <div class="section-head">
-        <h2 class="section-title" id="selected-title">Selected Publications</h2>
-        <a class="text-link" href="publications.html">All publications &rarr;</a>
+        <h2 class="section-title" id="impact-title">Industrial Impact</h2>
+        <a class="text-link" href="experience.html">Experience &rarr;</a>
       </div>
-      <p class="section-lede"><sup>*</sup> denotes first or co-first author.</p>
-{{selectedPublications}}
+      <ul class="impact">
+        <li><strong class="impact-value">{{stats.transfers}}</strong><span class="impact-label">Technology transfers</span><span class="impact-detail">KUDoc projects, including two transfers from our <a href="projects/korean-llm-rag-science-domain.html">science QA system</a>.</span></li>
+        <li><strong class="impact-value">{{patentCount}}</strong><span class="impact-label">Patents and applications</span><span class="impact-detail"><a href="publications.html#patents">{{registeredCount}} registered and {{pendingCount}} pending</a> in Korea.</span></li>
+        <li><strong class="impact-value">~40%</strong><span class="impact-label">Less manual search time</span><span class="impact-detail">In the <a href="projects/synerpeace-pilot.html">Synerpeace pilot</a> with Samsung Fire &amp; Marine Insurance.</span></li>
+      </ul>
     </section>
 
     <section class="section" aria-labelledby="projects-title">
       <div class="section-head">
-        <h2 class="section-title" id="projects-title">Projects</h2>
+        <h2 class="section-title" id="projects-title">Selected Projects</h2>
         <a class="text-link" href="projects.html">All projects &rarr;</a>
       </div>
-{{projectGroups}}
+{{selectedProjects}}
     </section>

@@ -5,11 +5,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>ADMIT: Support-Gated Memory-Write Admission for Document QA Agents | Joongmin Shin</title>
-  <meta name="description" content="ADMIT treats memory writes by document QA agents as an admission decision rather than a default side effect. Candidate memory entries are gated by whether they…" />
+  <meta name="description" content="Document QA agents often reuse intermediate answers before they verify the final answer. A mistaken value can then guide later searches. ADMIT separates the an…" />
   <link rel="canonical" href="https://shinjm-maker.github.io/publications/admit.html" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="ADMIT: Support-Gated Memory-Write Admission for Document QA Agents | Joongmin Shin" />
-  <meta property="og:description" content="ADMIT treats memory writes by document QA agents as an admission decision rather than a default side effect. Candidate memory entries are gated by whether they…" />
+  <meta property="og:description" content="Document QA agents often reuse intermediate answers before they verify the final answer. A mistaken value can then guide later searches. ADMIT separates the an…" />
   <meta property="og:url" content="https://shinjm-maker.github.io/publications/admit.html" />
   <meta property="og:image" content="https://shinjm-maker.github.io/paper_figure/thumbs/admit.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -47,13 +47,39 @@
       <div class="detail-meta"><img class="venue-badge" src="../Venue/NeurIPS2026.png" alt="NeurIPS 2026 venue logo" /><p><span class="pub-venue">NeurIPS 2026</span> · <strong>Main</strong> · Sep 2026</p></div>
       <p class="detail-authors"><strong>Joongmin Shin*</strong>, Gyuho Shim, Hyeonseok Moon, Jaehyung Seo</p>
       <p class="pub-links"><a href="https://neurips.cc/virtual/2026/poster/155533" target="_blank" rel="noopener noreferrer">Paper</a><a href="https://openreview.net/forum?id=4sP52RCwde" target="_blank" rel="noopener noreferrer">OpenReview</a><a href="https://arxiv.org/abs/2612.18217" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://github.com/ShinJM-maker/ADMIT" target="_blank" rel="noopener noreferrer">Code</a></p>
+      <figure class="paper-figure">
+        <a href="../paper_figure/ADMIT_architecture.pdf" target="_blank" rel="noopener noreferrer"><img src="../paper_figure/thumbs/admit.jpg" alt="ADMIT checks a proposed value against the reader’s evidence. Only admitted values reach later agent steps. The audit log records each decision." /></a>
+        <figcaption>ADMIT checks a proposed value against the reader’s evidence. Only admitted values reach later agent steps. The audit log records each decision. — click to open the full-resolution figure.</figcaption>
+      </figure>
       <section class="detail-section">
         <h2>Abstract</h2>
-        <p>ADMIT treats memory writes by document QA agents as an admission decision rather than a default side effect. Candidate memory entries are gated by whether they are supported by the document evidence the agent actually used, reducing unsupported or unsafe content that persists into later reasoning.</p>
+        <p>Document QA agents often reuse intermediate answers before they verify the final answer. A mistaken value can then guide later searches. ADMIT separates the answer a person sees from the value an agent may reuse. It checks each proposed memory write against the text the reader could see and allows one reread when the check fails.</p>
       </section>
       <section class="detail-section">
         <h2>Key Contribution</h2>
-        <p>Support-gated admission control that decides what a document QA agent is allowed to commit to memory.</p>
+        <p>An agent can show a tentative answer while keeping it out of reusable memory until the source text supports it.</p>
+      </section>
+      <section class="detail-section">
+        <h2>Method</h2>
+        <p>For each proposed write, ADMIT extracts the answer value and looks for a normalized substring match in the text or OCR available at that step. If the value is missing, the reader gets one more attempt with the same question and evidence. A successful match admits the original or repaired value. If both checks fail, the original answer stays visible as unverified and later steps cannot reuse it.</p><p>This test checks whether a value occurs in the source. A matching number can still come from the wrong table cell.</p>
+      </section>
+      <section class="detail-section">
+        <h2>Results</h2>
+        <p>On M3DocVQA, each policy ran on 900 matched trajectories across ReAct, PlanRAG and AutoGen. Lexical contamination measures the share of runs that stored at least one reusable value absent from the text available at the time of the write.</p>
+<div class="table-scroll"><table class="results-table compact"><caption>Pooled results for value-only memory</caption><thead><tr><th scope="col">Policy</th><th scope="col">Substring EM</th><th scope="col">Lexical contamination</th><th scope="col">Reader calls per question</th></tr></thead><tbody><tr><th scope="row">Fail-open</th><td>33.67%</td><td>13.67%</td><td>2.721</td></tr><tr><th scope="row">Hard refusal</th><td>27.44%</td><td>0%</td><td>2.741</td></tr><tr class="ours"><th scope="row">ADMIT</th><td>33.00%</td><td>0%</td><td>2.736</td></tr></tbody></table></div>
+<p>ADMIT and hard refusal both achieved zero lexical contamination. ADMIT scored <strong>5.56 percentage points higher</strong> on substring exact match (EM) than hard refusal. Compared with fail-open, ADMIT reduced contamination from 13.67% to zero at a cost of 0.67 percentage points of EM.</p>
+      </section>
+      <section class="detail-section">
+        <h2>BibTeX</h2>
+        <div class="bibtex"><button type="button" class="bibtex-copy" aria-live="polite">Copy</button><pre><code>@inproceedings{shin2026admit,
+  title     = {{ADMIT}: Support-Gated Memory-Write Admission for Document {QA} Agents},
+  author    = {Shin, Joongmin and Shim, Gyuho and Moon, Hyeonseok and Seo, Jaehyung},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2026},
+  url       = {https://neurips.cc/virtual/2026/poster/155533},
+  eprint    = {2612.18217},
+  archivePrefix = {arXiv}
+}</code></pre></div>
       </section>
       <p class="tags"><span class="tag">agent memory</span><span class="tag">memory-write safety</span><span class="tag">document QA</span></p>
       <nav class="pager" aria-label="Publication navigation">
@@ -64,7 +90,7 @@
   </main>
   <footer class="site-footer">
     <div class="container footer-row">
-      <p>&copy; 2026 Joongmin Shin</p>
+      <p>&copy; 2027 Joongmin Shin</p>
       <nav class="footer-links" aria-label="Elsewhere">
         <a href="mailto:tlswndals13@korea.ac.kr">Email</a>
         <a href="https://scholar.google.com/citations?user=KKzAjXAAAAAJ" target="_blank" rel="noopener noreferrer">Scholar</a>

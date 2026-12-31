@@ -238,84 +238,45 @@ function pubCitation(pub, up) {
         </li>`;
 }
 
-function reviewItem(pub, up) {
-  const titleHtml = pub.noDetail ? esc(pub.title) : `<a href="${up}publications/${pub.slug}.html">${esc(pub.title)}</a>`;
-  return `        <li>
-          <p class="cite-title">${titleHtml}</p>
-          <p class="cite-meta"><strong>${esc(pub.venue)}</strong>${pub.contribution ? ` — ${esc(pub.contribution)}` : ""}</p>
-        </li>`;
-}
-
-// Keywords wrap only between items, and the last two stay together so no item is left alone on a line.
-function keywordLine(words) {
-  const parts = words.map(word => `<span class="kw">${esc(word)}</span>`);
-  if (parts.length < 2) return parts.join("");
-  const last = parts.pop();
-  return `${parts.join(" · ")}<span class="kw-tail">&nbsp;·&nbsp;${last}</span>`;
-}
-
 const components = {
-  heroStats() {
-    return `    <ul class="impact" aria-label="Impact">
-${SITE.impact.map(item => `      <li><strong class="impact-value">${esc(item.value)}</strong> <span class="impact-label">${esc(item.label)}</span>${item.detail ? ` <span class="impact-detail">${esc(item.detail)}</span>` : ""}</li>`).join("\n")}
-    </ul>`;
-  },
-
-
   news() {
     return `      <ol class="news">
-${SITE.news.map(item => `        <li><span class="news-date">${esc(item.date)}</span><p>${item.html}</p></li>`).join("\n")}
+${SITE.news.slice(0, 5).map(item => `        <li><span class="news-date">${esc(item.date)}</span><p>${item.html}</p></li>`).join("\n")}
       </ol>`;
   },
 
   selectedPublications() {
-    return `      <div class="pub-features">
-${topConference.map(p => pubFeature(p, "")).join("\n")}
-      </div>`;
+    return SITE.selectedResearch.map(({ slug, question }) => {
+      const pub = pubBySlug[slug];
+      if (!pub) throw new Error(`Unknown selected publication: ${slug}`);
+      const track = pub.highlight || (venueKind(pub.venue) === "Main" ? "" : venueKind(pub.venue));
+      const venue = [venueShort(pub.venue), track].filter(Boolean).join(" · ");
+      return `      <article class="research-row">
+        <h3><a href="publications/${slug}.html">${esc(shortName(pub))}</a><span>${esc(venue)}</span></h3>
+        <p class="research-question">${esc(question)}</p>
+        ${pubLinks(pub, "", { detail: false })}
+      </article>`;
+    }).join("\n");
   },
 
-  researchAreas() {
-    const projectBySlug = Object.fromEntries(PROJECTS.map(p => [p.slug, p]));
-    const chip = item => {
-      if (item.pub) {
-        const pub = pubBySlug[item.pub];
-        if (!pub) throw new Error(`Unknown publication slug in researchAreas: ${item.pub}`);
-        return `<a href="publications/${item.pub}.html">${esc(item.label || shortName(pub))} <span>${esc(item.venue || pub.shortVenue || venueShort(pub.venue))}</span></a>`;
-      }
-      const project = projectBySlug[item.project];
-      if (!project) throw new Error(`Unknown project slug in researchAreas: ${item.project}`);
-      return `<a href="projects/${item.project}.html">${esc(item.label || project.cardTitle || project.title)}${item.venue ? ` <span>${esc(item.venue)}</span>` : ""}</a>`;
-    };
-    return `      <p class="section-lede areas-lede">${esc(SITE.researchStatement)}</p>
-      <div class="areas">
-${SITE.researchAreas.map(area => `        <article class="area">
-          <h3>${esc(area.title)}</h3>
-${(area.keywords || []).map(line => `          <p class="area-keywords">${keywordLine(line)}</p>`).join("\n")}${area.text ? `
-          <p>${esc(area.text)}</p>` : ""}
-          <p class="area-pubs">${area.items.map(chip).join("")}</p>
-        </article>`).join("\n")}
-      </div>`;
-  },
-
-  projectGroups() {
-    return `      <div class="areas">
-${PROJECT_GROUPS.map(group => {
-      const items = PROJECTS.filter(p => p.group === group.name);
-      return `        <article class="area">
-          <h3>${esc(group.name)} <span class="count">${items.length}</span></h3>
-          <p class="area-pubs">${items.map(p => `<a href="projects/${p.slug}.html">${esc(p.cardTitle || p.title)}</a>`).join("")}</p>
-        </article>`;
-    }).join("\n")}
+  selectedProjects() {
+    const cards = SITE.selectedProjects.map(({ slug, text }) => {
+      const project = PROJECTS.find(p => p.slug === slug);
+      if (!project) throw new Error(`Unknown selected project: ${slug}`);
+      return `        <a href="projects/${slug}.html">
+          <h3>${esc(project.cardTitle || project.title)}</h3>
+          <p>${esc(text)}</p>
+        </a>`;
+    });
+    return `      <div class="featured-projects">
+${cards.join("\n")}
       </div>`;
   },
 
   publicationList() {
     const journals = PUBLICATIONS.filter(p => p.category === "Journals");
     const domestic = PUBLICATIONS.filter(p => p.category === "Domestic Conferences & Theses");
-    const review = PUBLICATIONS.filter(p => p.category === "Under Review");
-    const reviewFirst = review.filter(isFirstAuthor);
-    const reviewCo = review.filter(p => !isFirstAuthor(p));
-    const known = new Set([...topConference, ...journals, ...domestic, ...review]);
+    const known = new Set([...topConference, ...journals, ...domestic]);
     const unknown = PUBLICATIONS.filter(p => !known.has(p));
     if (unknown.length) throw new Error(`Unknown publication category: ${unknown.map(p => p.slug).join(", ")}`);
 
@@ -338,15 +299,6 @@ ${journals.map(p => pubCitation(p, "")).join("\n")}
       <ol class="cite-list">
 ${domestic.map(p => pubCitation(p, "")).join("\n")}
       </ol>
-    </section>
-
-    <section class="section" id="under-review" aria-labelledby="review-title">
-      <h2 class="section-title" id="review-title">Manuscripts Under Review <span class="count">${review.length}</span></h2>
-      <p class="section-lede">${reviewCo.length ? `${reviewFirst.length} first-author and ${reviewCo.length} co-author` : `${reviewFirst.length} first-author`} manuscripts under peer review. Author lists are withheld under double-blind review.</p>
-${[["First author", reviewFirst], ["Co-author", reviewCo]].filter(([, items]) => items.length).map(([label, items]) => `      <h3 class="subsection-title">${label}</h3>
-      <ul class="cite-list">
-${items.map(p => reviewItem(p, "")).join("\n")}
-      </ul>`).join("\n")}
     </section>
 
     <section class="section" id="patents" aria-labelledby="patents-title">
@@ -404,7 +356,14 @@ function projectCard(project) {
 
 // ── token filling for hand-written pages ───────────────────────────────────
 
+const thesisCount = PUBLICATIONS.filter(p => p.isThesis).length;
 const tokenContext = {
+  workCount: PUBLICATIONS.length,
+  paperCount: PUBLICATIONS.length - thesisCount,
+  thesisCount,
+  patentCount: SITE.patents.length,
+  registeredCount: SITE.patents.filter(p => p.meta.includes("Registered")).length,
+  pendingCount: SITE.patents.filter(p => p.meta.includes("Pending")).length,
   ...SITE,
   firstAuthorCount: String(firstAuthorTop.length),
   firstAuthorVenues: listJoin(firstAuthorVenues)
@@ -426,7 +385,7 @@ const PAGES = [
     path: "index.html",
     active: "home",
     title: `${SITE.name} | Human-Inspired AI for Multimodal Reasoning and Reliable Agents`,
-    description: "Joongmin Shin builds human-inspired multimodal and agentic AI that addresses real human needs, using structure, evidence grounding, retrieval, and memory control to keep AI useful and reliable.",
+    description: "Joongmin Shin studies how AI agents find evidence in documents and videos, verify answers, and decide what to remember.",
     head: `
   <script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org",
@@ -462,7 +421,7 @@ const PAGES = [
     path: "publications.html",
     active: "publications",
     title: `Publications | ${SITE.name}`,
-    description: `Publications by Joongmin Shin, including ${firstAuthorTop.length} first-author papers at ${listJoin(firstAuthorVenues)}.`
+    description: `Publications by Joongmin Shin, including ${firstAuthorTop.length} first- or co-first-author papers at ${listJoin(firstAuthorVenues)}.`
   }
 ];
 
@@ -521,7 +480,7 @@ detailPubs.forEach((pub, index) => {
       </section>`).join("")}${pub.bibtex ? `
       <section class="detail-section">
         <h2>BibTeX</h2>
-        <div class="bibtex"><button type="button" class="bibtex-copy" onclick="navigator.clipboard.writeText(this.nextElementSibling.innerText).then(() => { this.textContent = 'Copied'; setTimeout(() => { this.textContent = 'Copy'; }, 1500); })">Copy</button><pre><code>${esc(pub.bibtex)}</code></pre></div>
+        <div class="bibtex"><button type="button" class="bibtex-copy" aria-live="polite">Copy</button><pre><code>${esc(pub.bibtex)}</code></pre></div>
       </section>` : ""}${keywords}
 ${prevNext(detailPubs, index, "publications.html", "Publication")}
     </article>`;

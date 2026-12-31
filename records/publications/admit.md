@@ -13,11 +13,12 @@
 - OpenReview: https://openreview.net/forum?id=4sP52RCwde
 - arXiv: 2612.18217
 - Code: https://github.com/ShinJM-maker/ADMIT
+- Figure: paper_figure/ADMIT_architecture.png
 - Detail Page: publications/admit.html
 - Source: `publications-data.js`
 
 ## Abstract
-ADMIT treats memory writes by document QA agents as an admission decision rather than a default side effect. Candidate memory entries are gated by whether they are supported by the document evidence the agent actually used, reducing unsupported or unsafe content that persists into later reasoning.
+Document QA agents often reuse intermediate answers before they verify the final answer. A mistaken value can then guide later searches. ADMIT separates the answer a person sees from the value an agent may reuse. It checks each proposed memory write against the text the reader could see and allows one reread when the check fails.
 
 ## Contribution
-Support-gated admission control that decides what a document QA agent is allowed to commit to memory.
+An agent can show a tentative answer while keeping it out of reusable memory until the source text supports it.

@@ -2,7 +2,7 @@
 
 This directory stores markdown copies of the achievements available in this repository.
 
-- Publications: 21
+- Publications: 17
 - Projects: 16
 - Awards: 7
 - Patents: 5

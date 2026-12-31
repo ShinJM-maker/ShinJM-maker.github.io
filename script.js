@@ -11,7 +11,9 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     navToggle.addEventListener("click", () => {
-      setOpen(navToggle.getAttribute("aria-expanded") !== "true");
+      const opening = navToggle.getAttribute("aria-expanded") !== "true";
+      setOpen(opening);
+      if (opening) siteNav.querySelector("a")?.focus();
     });
 
     document.addEventListener("click", event => {
@@ -19,9 +21,33 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     document.addEventListener("keydown", event => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape" && siteNav.classList.contains("open")) {
+        setOpen(false);
+        navToggle.focus();
+      }
     });
   }
+
+  // Browsers can block clipboard writes even on HTTPS.
+  document.querySelectorAll(".bibtex-copy").forEach(button => {
+    const citation = button.parentElement.querySelector("code");
+    let reset;
+    button.addEventListener("click", async () => {
+      clearTimeout(reset);
+      try {
+        await navigator.clipboard.writeText(citation.textContent);
+        button.textContent = "Copied";
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(citation);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        button.textContent = "Selected · Copy manually";
+      }
+      reset = setTimeout(() => { button.textContent = "Copy"; }, 3000);
+    });
+  });
 
   // Dark mode toggle; the choice is remembered per browser, otherwise the system setting wins.
   const themeToggle = document.querySelector(".theme-toggle");

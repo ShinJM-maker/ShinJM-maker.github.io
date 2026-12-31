@@ -1,6 +1,6 @@
 # Publications
 
-Total items: 21
+Total items: 17
 
 ## ADMIT: Support-Gated Memory-Write Admission for Document QA Agents
 
@@ -16,15 +16,16 @@ Total items: 21
 - OpenReview: https://openreview.net/forum?id=4sP52RCwde
 - arXiv: 2612.18217
 - Code: https://github.com/ShinJM-maker/ADMIT
+- Figure: paper_figure/ADMIT_architecture.png
 - Detail Page: publications/admit.html
 - Per-item Markdown: publications/admit.md
 - Source: `publications-data.js`
 
 ## Abstract
-ADMIT treats memory writes by document QA agents as an admission decision rather than a default side effect. Candidate memory entries are gated by whether they are supported by the document evidence the agent actually used, reducing unsupported or unsafe content that persists into later reasoning.
+Document QA agents often reuse intermediate answers before they verify the final answer. A mistaken value can then guide later searches. ADMIT separates the answer a person sees from the value an agent may reuse. It checks each proposed memory write against the text the reader could see and allows one reread when the check fails.
 
 ## Contribution
-Support-gated admission control that decides what a document QA agent is allowed to commit to memory.
+An agent can show a tentative answer while keeping it out of reusable memory until the source text supports it.
 
 ## PILAR: A Page-Grounded Unified Evidence Representation via an Entity-Linked Assertion Graph for Open-Domain QA Agents over Multimodal Document Corpora
 
@@ -144,68 +145,6 @@ Process plants are complex large-scale industrial facilities that convert raw ma
 
 ## Contribution
 Domain-specific RAG framework for scientific and industrial QA; led to two technology transfers.
-
-## Evaluating the Practical Utility of Agentic Memory
-
-- Slug: ur-iclr-agentic-memory-utility
-- Category: Under Review
-- Venue: ICLR 2027
-- Authors: Anonymous (Under review)
-- Role: First Author
-- Status: Under Review
-- Detail Page: publications/ur-iclr-agentic-memory-utility.html
-- Per-item Markdown: publications/ur-iclr-agentic-memory-utility.md
-- Source: `publications-data.js`
-
-## Citation Grounding for Video Question Answering
-
-- Slug: ur-iclr-video-citation
-- Category: Under Review
-- Venue: ICLR 2027
-- Authors: Anonymous (Under review)
-- Role: First Author
-- Status: Under Review
-- Detail Page: publications/ur-iclr-video-citation.html
-- Per-item Markdown: publications/ur-iclr-video-citation.md
-- Source: `publications-data.js`
-
-## Evidence Auditing and Support-Sensitive Evaluation for Multimodal QA
-
-- Slug: under-review-consumed-evidence-audit
-- Category: Under Review
-- Venue: TACL
-- Authors: Anonymous (Under review)
-- Role: First Author
-- Status: Under Review
-- Keywords: evidence auditing, multimodal QA, evaluation
-- Detail Page: publications/under-review-consumed-evidence-audit.html
-- Per-item Markdown: publications/under-review-consumed-evidence-audit.md
-- Source: `publications-data.js`
-
-## Abstract
-Anonymous manuscript on consumed-evidence auditing for multimodal QA.
-
-## Contribution
-A matched-reader audit framework separates real evidence use from evaluation illusions in multimodal QA.
-
-## Error Propagation Diagnostics for PDF-to-RAG Pipelines Across Representation Families
-
-- Slug: under-review-error-propagation
-- Category: Under Review
-- Venue: IEEE TPAMI
-- Authors: Anonymous (Under review)
-- Role: First Author
-- Status: Under Review
-- Keywords: error propagation, PDF-to-RAG, diagnostics
-- Detail Page: publications/under-review-error-propagation.html
-- Per-item Markdown: publications/under-review-error-propagation.md
-- Source: `publications-data.js`
-
-## Abstract
-Anonymous manuscript on error propagation and recoverability in PDF-to-RAG pipelines.
-
-## Contribution
-A matched-intervention diagnostic framework analyzing how upstream parsing uncertainty propagates across PDF-to-RAG representation families.
 
 ## Distance Based Korean WordNet (alias. KorLex) Embedding Model
 

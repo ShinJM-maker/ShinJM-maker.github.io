@@ -5,11 +5,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Publications | Joongmin Shin</title>
-  <meta name="description" content="Publications by Joongmin Shin, including 6 first-author papers at NeurIPS, EMNLP, ACL, and CVPR." />
+  <meta name="description" content="Publications by Joongmin Shin, including 6 first- or co-first-author papers at NeurIPS, EMNLP, ACL, and CVPR." />
   <link rel="canonical" href="https://shinjm-maker.github.io/publications.html" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Publications | Joongmin Shin" />
-  <meta property="og:description" content="Publications by Joongmin Shin, including 6 first-author papers at NeurIPS, EMNLP, ACL, and CVPR." />
+  <meta property="og:description" content="Publications by Joongmin Shin, including 6 first- or co-first-author papers at NeurIPS, EMNLP, ACL, and CVPR." />
   <meta property="og:url" content="https://shinjm-maker.github.io/publications.html" />
   <meta property="og:image" content="https://shinjm-maker.github.io/profile_picture.png" />
   <meta name="twitter:card" content="summary" />
@@ -43,12 +43,11 @@
   <main id="main" class="container page">
     <header class="page-header">
       <h1 class="page-title">Publications</h1>
-      <p class="page-intro">My publications investigate how AI capabilities can translate into useful and reliable systems in practice. Across industrial RAG, multimodal reasoning, evidence grounding, and agent memory, I often use explicit structure to preserve information that matters for downstream use. <sup>*</sup> denotes first or co-first author. See also <a href="https://scholar.google.com/citations?user=KKzAjXAAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>.</p>
+      <p class="page-intro">This list includes 16 conference and journal papers and 1 master&rsquo;s thesis (17 works in total). <sup>*</sup> denotes first or co-first author. See also <a href="https://scholar.google.com/citations?user=KKzAjXAAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>.</p>
       <nav class="page-toc" aria-label="On this page">
         <a href="#conference">Conference Papers</a>
         <a href="#journal">Journals</a>
         <a href="#domestic">Domestic &amp; Theses</a>
-        <a href="#under-review">Under Review</a>
         <a href="#patents">Patents</a>
       </nav>
     </header>
@@ -57,12 +56,12 @@
       <h2 class="section-title" id="conference-title">Conference Papers <span class="count">6</span></h2>
       <div class="pub-features">
       <article class="pub-feature">
-        <a class="pub-thumb" href="publications/admit.html" tabindex="-1" aria-hidden="true"><img class="pub-thumb-logo" src="paper_figure/thumbs/admit.jpg" alt="NeurIPS 2026 venue logo" loading="lazy" /></a>
+        <a class="pub-thumb" href="publications/admit.html" tabindex="-1" aria-hidden="true"><img src="paper_figure/thumbs/admit.jpg" alt="ADMIT checks a proposed value against the reader’s evidence. Only admitted values reach later agent steps. The audit log records each decision." loading="lazy" /></a>
         <div class="pub-body">
           <p class="pub-meta"><span class="pub-venue">NeurIPS 2026</span> · <strong>Main</strong></p>
           <h3 class="pub-title"><a href="publications/admit.html">ADMIT: Support-Gated Memory-Write Admission for Document QA Agents</a></h3>
           <p class="pub-authors"><strong>Joongmin Shin*</strong>, Gyuho Shim, Hyeonseok Moon, Jaehyung Seo</p>
-          <p class="pub-summary">Support-gated admission control that decides what a document QA agent is allowed to commit to memory.</p>
+          <p class="pub-summary">An agent can show a tentative answer while keeping it out of reusable memory until the source text supports it.</p>
           <p class="pub-links"><a href="https://neurips.cc/virtual/2026/poster/155533" target="_blank" rel="noopener noreferrer">Paper</a><a href="https://openreview.net/forum?id=4sP52RCwde" target="_blank" rel="noopener noreferrer">OpenReview</a><a href="https://arxiv.org/abs/2612.18217" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://github.com/ShinJM-maker/ADMIT" target="_blank" rel="noopener noreferrer">Code</a></p>
         </div>
       </article>
@@ -189,30 +188,6 @@
       </ol>
     </section>
 
-    <section class="section" id="under-review" aria-labelledby="review-title">
-      <h2 class="section-title" id="review-title">Manuscripts Under Review <span class="count">4</span></h2>
-      <p class="section-lede">4 first-author manuscripts under peer review. Author lists are withheld under double-blind review.</p>
-      <h3 class="subsection-title">First author</h3>
-      <ul class="cite-list">
-        <li>
-          <p class="cite-title">Evaluating the Practical Utility of Agentic Memory</p>
-          <p class="cite-meta"><strong>ICLR 2027</strong></p>
-        </li>
-        <li>
-          <p class="cite-title">Citation Grounding for Video Question Answering</p>
-          <p class="cite-meta"><strong>ICLR 2027</strong></p>
-        </li>
-        <li>
-          <p class="cite-title"><a href="publications/under-review-consumed-evidence-audit.html">Evidence Auditing and Support-Sensitive Evaluation for Multimodal QA</a></p>
-          <p class="cite-meta"><strong>TACL</strong> — A matched-reader audit framework separates real evidence use from evaluation illusions in multimodal QA.</p>
-        </li>
-        <li>
-          <p class="cite-title"><a href="publications/under-review-error-propagation.html">Error Propagation Diagnostics for PDF-to-RAG Pipelines Across Representation Families</a></p>
-          <p class="cite-meta"><strong>IEEE TPAMI</strong> — A matched-intervention diagnostic framework analyzing how upstream parsing uncertainty propagates across PDF-to-RAG representation families.</p>
-        </li>
-      </ul>
-    </section>
-
     <section class="section" id="patents" aria-labelledby="patents-title">
       <h2 class="section-title" id="patents-title">Patents <span class="count">5</span></h2>
       <ul class="cite-list">
@@ -242,7 +217,7 @@
   </main>
   <footer class="site-footer">
     <div class="container footer-row">
-      <p>&copy; 2026 Joongmin Shin</p>
+      <p>&copy; 2027 Joongmin Shin</p>
       <nav class="footer-links" aria-label="Elsewhere">
         <a href="mailto:tlswndals13@korea.ac.kr">Email</a>
         <a href="https://scholar.google.com/citations?user=KKzAjXAAAAAJ" target="_blank" rel="noopener noreferrer">Scholar</a>

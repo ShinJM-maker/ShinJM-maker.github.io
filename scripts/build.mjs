@@ -379,6 +379,7 @@ const tokenContext = {
   registeredCount: SITE.patents.filter(p => p.meta.includes("Registered")).length,
   pendingCount: SITE.patents.filter(p => p.meta.includes("Pending")).length,
   ...SITE,
+  industryProjectsInProse: ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"][SITE.stats.industryProjects] ?? SITE.stats.industryProjects,
   firstAuthorCount: String(firstAuthorTop.length),
   firstAuthorVenues: listJoin(firstAuthorVenues)
 };

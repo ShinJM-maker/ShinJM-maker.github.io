@@ -210,6 +210,10 @@ function venueLine(pub) {
 
 function pubFeature(pub, up) {
   const thumb = thumbnailFor(pub);
+  // The adjacent text names the venue, so the logo is decorative.
+  const logo = pub.venueBadge?.path && pub.venueBadge.path !== (pub.figure || pub.cardImage)?.path
+    ? `<img class="venue-badge" src="${up}${encodePath(pub.venueBadge.path)}" alt="" />`
+    : "";
   const media = thumb
     ? `<img${pub.figure ? "" : ' class="pub-thumb-logo"'} src="${up}${encodePath(thumb)}" alt="${esc(pub.figure?.caption || pub.cardImage?.alt || `${shortName(pub)} overview`)}" loading="lazy" />`
     : `<span class="pub-thumb-fallback" aria-hidden="true"><strong>${esc(shortName(pub))}</strong>${esc(venueShort(pub.venue))}</span>`;
@@ -217,7 +221,10 @@ function pubFeature(pub, up) {
   return `      <article class="pub-feature">
         <a class="pub-thumb${thumb ? "" : " pub-thumb-empty"}" href="${up}publications/${pub.slug}.html" tabindex="-1" aria-hidden="true">${media}</a>
         <div class="pub-body">
-          <p class="pub-meta">${venueLine(pub)}</p>
+          <div class="venue-line">
+            ${logo}
+            <p class="pub-meta">${venueLine(pub)}</p>
+          </div>
           <h3 class="pub-title">${titleHtml}</h3>
           <p class="pub-authors">${pub.authorsHtml}</p>
           <p class="pub-summary">${esc(pub.contribution || "")}</p>

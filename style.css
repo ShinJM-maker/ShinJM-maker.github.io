@@ -788,6 +788,7 @@ sup {
 
 .pub-thumb {
   display: grid;
+  align-self: start;
   place-items: center;
   aspect-ratio: 16 / 10;
   overflow: hidden;
@@ -829,6 +830,21 @@ sup {
   color: var(--brand);
   font-size: 1.35rem;
   letter-spacing: -0.01em;
+}
+
+.venue-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.venue-line .venue-badge {
+  flex: none;
+  height: 40px;
+  max-width: 108px;
+  padding: 3px 5px;
+  border-radius: 5px;
 }
 
 .pub-meta {
@@ -1961,6 +1977,16 @@ ul + .table-scroll {
     display: none;
   }
 
+  .venue-line {
+    gap: 0.35rem;
+  }
+
+  .venue-line .venue-badge {
+    height: 32px;
+    max-width: 84px;
+    padding: 3px;
+  }
+
   .about-chapter {
     grid-template-columns: 1fr;
     gap: 0.75rem;
@@ -1998,6 +2024,16 @@ ul + .table-scroll {
   .section-head {
     flex-wrap: wrap;
     row-gap: 0.4rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .venue-line .venue-badge {
+    max-width: 72px;
+  }
+
+  .venue-line .pub-meta {
+    font-size: 0.79rem;
   }
 }
 

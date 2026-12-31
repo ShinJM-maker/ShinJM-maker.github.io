@@ -35,7 +35,9 @@ window.SITE = {
     { slug: "admit", question: "Which answers should an agent remember?" },
     { slug: "pilar", question: "Which page supports each claim?" },
     { slug: "hikey", question: "How can document structure guide retrieval?" },
-    { slug: "m3docdep", question: "What links evidence across documents?" }
+    { slug: "m3docdep", question: "What links evidence across documents?" },
+    { slug: "multidocfusion", question: "How can page layout guide document chunking?" },
+    { slug: "styledfs", question: "How can engineers query plant manuals on site?" }
   ],
 
   selectedProjects: [

@@ -250,7 +250,7 @@ ${SITE.news.slice(0, 5).map(item => `        <li><span class="news-date">${esc(i
       const pub = pubBySlug[slug];
       if (!pub) throw new Error(`Unknown selected publication: ${slug}`);
       const track = venueKind(pub.venue);
-      const label = track === "Main" ? "" : esc(track);
+      const label = track === "Main" ? "" : esc(track.replace(/ Track$/, ""));
       const highlight = pub.highlight ? `<strong>${esc(pub.highlight)}</strong>` : "";
       const venue = [esc(venueShort(pub.venue)), label, highlight].filter(Boolean).join(" · ");
       // The adjacent heading already names the venue for screen readers.

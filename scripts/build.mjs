@@ -249,10 +249,17 @@ ${SITE.news.slice(0, 5).map(item => `        <li><span class="news-date">${esc(i
     return SITE.selectedResearch.map(({ slug, question }) => {
       const pub = pubBySlug[slug];
       if (!pub) throw new Error(`Unknown selected publication: ${slug}`);
-      const track = pub.highlight || (venueKind(pub.venue) === "Main" ? "" : venueKind(pub.venue));
-      const venue = [venueShort(pub.venue), track].filter(Boolean).join(" · ");
+      const track = venueKind(pub.venue);
+      const label = track === "Main" ? "" : esc(track);
+      const highlight = pub.highlight ? `<strong>${esc(pub.highlight)}</strong>` : "";
+      const venue = [esc(venueShort(pub.venue)), label, highlight].filter(Boolean).join(" · ");
+      // The adjacent heading already names the venue for screen readers.
+      const logo = pub.venueBadge?.path
+        ? `<img class="venue-badge" src="${encodePath(pub.venueBadge.path)}" alt="" width="120" height="52" />`
+        : "";
       return `      <article class="research-row">
-        <h3><a href="publications/${slug}.html">${esc(shortName(pub))}</a><span>${esc(venue)}</span></h3>
+        ${logo}
+        <h3><a href="publications/${slug}.html">${esc(shortName(pub))}</a><span>${venue}</span></h3>
         <p class="research-question">${esc(question)}</p>
         ${pubLinks(pub, "", { detail: false })}
       </article>`;

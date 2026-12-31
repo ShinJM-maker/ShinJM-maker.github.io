@@ -20,15 +20,15 @@ window.SITE = {
 
   // Newest first. The home page shows the latest five milestones.
   news: [
-    { date: "Dec 2026", html: 'The <a href="https://arxiv.org/abs/2612.18217"><strong>ADMIT paper</strong></a> is now on arXiv. The <a href="https://github.com/ShinJM-maker/ADMIT">code and evaluation artifacts</a> are available on GitHub.' },
-    { date: "Oct 2026", html: '<a href="https://aclanthology.org/2026.findings-emnlp.128/"><strong>PILAR</strong></a> appeared in <strong>Findings of EMNLP 2026</strong>. The <a href="https://github.com/ShinJM-maker/PILAR">code</a> is available on GitHub.' },
-    { date: "Sep 2026", html: '<a href="publications/admit.html"><strong>ADMIT</strong></a> was accepted at <strong>NeurIPS 2026</strong> (Main, first author).' },
-    { date: "Aug 2026", html: '<a href="publications/pilar.html"><strong>PILAR</strong></a> was accepted at <strong>EMNLP 2026</strong> (Findings, first author).' },
-    { date: "Apr 2026", html: '<a href="publications/hikey.html"><strong>HiKEY</strong></a> was accepted at <strong>ACL 2026</strong> (Main, <strong>Oral</strong>, first author).' },
-    { date: "Feb 2026", html: '<a href="publications/m3docdep.html"><strong>M3DocDep</strong></a> was accepted at <strong>CVPR 2026</strong> (Main, first author).' },
-    { date: "Aug 2025", html: '<a href="publications/multidocfusion.html"><strong>MultiDocFusion</strong></a> was accepted at <strong>EMNLP 2025</strong> (Main, first author).' },
+    { date: "Dec 2026", html: 'Our <strong>NeurIPS 2026</strong> paper <a href="https://arxiv.org/abs/2612.18217">ADMIT</a> is now on arXiv. The <a href="https://github.com/ShinJM-maker/ADMIT">code and evaluation artifacts</a> are available on GitHub.' },
+    { date: "Oct 2026", html: '<a href="https://aclanthology.org/2026.findings-emnlp.128/">PILAR</a> appeared in <strong>Findings of EMNLP 2026</strong>. The <a href="https://github.com/ShinJM-maker/PILAR">code</a> is available on GitHub.' },
+    { date: "Sep 2026", html: '<a href="publications/admit.html">ADMIT</a> was accepted at <strong>NeurIPS 2026</strong> (Main, first author).' },
+    { date: "Aug 2026", html: '<a href="publications/pilar.html">PILAR</a> was accepted at <strong>EMNLP 2026</strong> (Findings, first author).' },
+    { date: "Apr 2026", html: '<a href="publications/hikey.html">HiKEY</a> was accepted at <strong>ACL 2026</strong> (Main, Oral, first author).' },
+    { date: "Feb 2026", html: '<a href="publications/m3docdep.html">M3DocDep</a> was accepted at <strong>CVPR 2026</strong> (Main, first author).' },
+    { date: "Aug 2025", html: '<a href="publications/multidocfusion.html">MultiDocFusion</a> was accepted at <strong>EMNLP 2025</strong> (Main, first author).' },
     { date: "Aug 2025", html: 'Appointed to the National Representative <strong>K-AI Research Team</strong> (with NC AI).' },
-    { date: "Oct 2024", html: '<a href="publications/styledfs.html"><strong>StyleDFS</strong></a> was accepted at <strong>EMNLP 2024</strong> (Industry, co-first author).' }
+    { date: "Oct 2024", html: '<a href="publications/styledfs.html">StyleDFS</a> was accepted at <strong>EMNLP 2024</strong> (Industry, co-first author).' }
   ],
 
   selectedResearch: [

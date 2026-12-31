@@ -12,6 +12,10 @@ Total items: 21
 - Role: First Author
 - Status: Accepted
 - Keywords: agent memory, memory-write safety, document QA
+- Paper URL: https://neurips.cc/virtual/2026/poster/155533
+- OpenReview: https://openreview.net/forum?id=4sP52RCwde
+- arXiv: 2612.18217
+- Code: https://github.com/ShinJM-maker/ADMIT
 - Detail Page: publications/admit.html
 - Per-item Markdown: publications/admit.md
 - Source: `publications-data.js`
@@ -32,7 +36,10 @@ Support-gated admission control that decides what a document QA agent is allowed
 - Role: First Author
 - Status: Accepted
 - Keywords: evidence graphs, multimodal QA, entity linking
+- Paper URL: https://aclanthology.org/2026.findings-emnlp.128/
+- DOI: https://doi.org/10.18653/2026.findings-emnlp.128
 - arXiv: 2609.32895
+- Code: https://github.com/ShinJM-maker/PILAR
 - Figure: paper_figure/PILAR_architecture.png
 - Detail Page: publications/pilar.html
 - Per-item Markdown: publications/pilar.md

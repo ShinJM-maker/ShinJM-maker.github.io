@@ -9,6 +9,10 @@
 - Role: First Author
 - Status: Accepted
 - Keywords: agent memory, memory-write safety, document QA
+- Paper URL: https://neurips.cc/virtual/2026/poster/155533
+- OpenReview: https://openreview.net/forum?id=4sP52RCwde
+- arXiv: 2612.18217
+- Code: https://github.com/ShinJM-maker/ADMIT
 - Detail Page: publications/admit.html
 - Source: `publications-data.js`
 

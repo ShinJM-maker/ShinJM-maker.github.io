@@ -9,7 +9,10 @@
 - Role: First Author
 - Status: Accepted
 - Keywords: evidence graphs, multimodal QA, entity linking
+- Paper URL: https://aclanthology.org/2026.findings-emnlp.128/
+- DOI: https://doi.org/10.18653/2026.findings-emnlp.128
 - arXiv: 2609.32895
+- Code: https://github.com/ShinJM-maker/PILAR
 - Figure: paper_figure/PILAR_architecture.png
 - Detail Page: publications/pilar.html
 - Source: `publications-data.js`

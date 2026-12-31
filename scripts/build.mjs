@@ -187,6 +187,7 @@ ${GENERATED}
 function pubLinks(pub, up, { detail = true } = {}) {
   const links = [];
   if (pub.paperUrl) links.push(`<a href="${esc(pub.paperUrl)}" target="_blank" rel="noopener noreferrer">Paper</a>`);
+  if (pub.openReviewUrl) links.push(`<a href="${esc(pub.openReviewUrl)}" target="_blank" rel="noopener noreferrer">OpenReview</a>`);
   if (pub.doi) links.push(`<a href="https://doi.org/${esc(pub.doi)}" target="_blank" rel="noopener noreferrer">DOI</a>`);
   if (pub.arxiv) {
     const href = pub.arxiv.startsWith("http") ? pub.arxiv : `https://arxiv.org/abs/${pub.arxiv}`;

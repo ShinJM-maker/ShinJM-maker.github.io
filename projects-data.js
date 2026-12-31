@@ -65,12 +65,12 @@ window.PROJECTS = [
     period: "Jul 2023 - Jan 2024",
     affiliation: "Korea University",
     group: "Multimodal Reasoning & Document AI",
-    cardSummary: "Insurance document QA pilot combining LLM-based retrieval with production-oriented application development.",
+    cardSummary: "A document QA pilot that helped staff find answers in long, complex documents.",
     cardChips: [
       { tone: "partner", text: "Samsung Fire & Marine" },
       { tone: "recognition", text: "~40% Search Time Reduction" }
     ],
-    need: "Reduce the time staff spend searching complex insurance documents.",
+    need: "Reduce the time staff spend searching long documents for specific conditions and exceptions.",
     problem: "Conditions, exceptions, and provenance were lost during retrieval.",
     outcome: "~40% reduction in manual search time; motivated subsequent structure-aware retrieval research.",
     description: "Developed 'Synerpeace', an LLM model-based application in collaboration with Samsung Fire & Marine Insurance.",

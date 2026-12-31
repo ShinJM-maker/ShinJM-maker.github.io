@@ -32,10 +32,10 @@ window.SITE = {
   ],
 
   selectedResearch: [
-    { slug: "admit", question: "Which answers should an agent save for later use?" },
-    { slug: "pilar", question: "How can we trace an answer back to the page that supports it?" },
-    { slug: "hikey", question: "How can a document’s structure guide the search for evidence?" },
-    { slug: "m3docdep", question: "How can we keep related evidence together across documents?" }
+    { slug: "admit", question: "Which answers should an agent remember?" },
+    { slug: "pilar", question: "Which page supports each claim?" },
+    { slug: "hikey", question: "How can document structure guide retrieval?" },
+    { slug: "m3docdep", question: "What links evidence across documents?" }
   ],
 
   selectedProjects: [

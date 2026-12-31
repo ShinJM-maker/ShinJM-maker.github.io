@@ -1,6 +1,6 @@
     <section class="section-block about-page">
       <h1 class="page-title">About</h1>
-      <p class="page-intro">How real human needs shape my research&mdash;and why structure is my method, not my goal.</p>
+      <p class="page-intro">How my work on language, industrial documents and video grew out of questions about what people need from AI.</p>
 
       <div class="about-story">
         <article class="about-chapter">
@@ -34,35 +34,49 @@
           </div>
           <div class="about-chapter-body">
             <h2>Human-Inspired AI Taught Me What Structure Should Serve</h2>
-            <p class="about-thesis">Parsing taught me to think structurally; human-inspired AI taught me what that structure should ultimately serve.</p>
+            <p class="about-thesis">How can AI understand and reason over unstructured real-world data to meet human needs?</p>
             <p>During my master&rsquo;s research, parsing trained me to view language through relationships and dependencies rather than as flat sequences. After joining Korea University&rsquo;s <a href="https://hiai.korea.ac.kr/" target="_blank" rel="noopener noreferrer">Human-Inspired AI Research</a>, working with Prof. <a href="https://scholar.google.co.kr/citations?user=HMTkz7oAAAAJ&amp;hl=ko&amp;oi=ao" target="_blank" rel="noopener noreferrer">Heuiseok Lim</a> and Prof. <a href="https://scholar.google.com/citations?user=V8bFAUIAAAAJ&amp;hl=ko&amp;oi=ao" target="_blank" rel="noopener noreferrer">Jaehyung Seo</a>, my perspective broadened. Through industrial QA, foundation-model adaptation, and multimodal systems, I repeatedly saw technically strong models lose practical value when they ignored conditions, flattened meaningful organization, lost provenance, or failed to preserve information across interactions.</p>
             <p>Since then, I have approached research by starting from problems that matter in actual use, identifying the technical bottlenecks that limit their utility, and asking whether solving those bottlenecks reveals a broader scientific problem. Explicit structure remains one of my primary tools&mdash;but the goal is not structure itself. The goal is to make increasingly capable AI systems <strong>genuinely useful to the people who rely on them</strong>.</p>
           </div>
         </article>
 
-        <article class="about-chapter">
+        <article class="about-chapter" id="intellectual-influences" aria-labelledby="influences-title">
           <div class="about-chapter-marker">
             <span class="about-chapter-number">04</span>
-            <span class="about-chapter-label">Research</span>
+            <span class="about-chapter-label">Influences</span>
           </div>
           <div class="about-chapter-body">
-            <h2>From Real-World Needs to General Research Questions</h2>
-            <p>My work follows this pattern. StyleDFS began with an industrial need: domain question answering over power-plant documents under on-premise and privacy constraints, which led to a domain-specific RAG framework.<a class="cite" href="publications/styledfs.html" data-cite="[3]" aria-label="StyleDFS: Domain-Specific RAG for Power Plants (EMNLP 2024 Industry)"><sup>[3]</sup></a> In an insurance QA pilot with Samsung Fire &amp; Marine, conditions, exceptions, and provenance were easily lost during retrieval.<a class="cite" href="projects/synerpeace-pilot.html" data-cite="[4]" aria-label="Synerpeace: Insurance Document QA Pilot (Samsung Fire &amp; Marine)"><sup>[4]</sup></a></p>
-            <p>Those bottlenecks became general research questions. MultiDocFusion and M3DocDep preserve the hierarchical and cross-page organization of long documents;<a class="cite" href="publications/multidocfusion.html" data-cite="[5]" aria-label="MultiDocFusion: Hierarchical Chunking for Enhanced RAG (EMNLP 2025)"><sup>[5]</sup></a><a class="cite" href="publications/m3docdep.html" data-cite="[6]" aria-label="M3DocDep: Multi-modal, Multi-page, Multi-document Dependency Chunking (CVPR 2026)"><sup>[6]</sup></a> HiKEY and PILAR select and ground the evidence a system answers from;<a class="cite" href="publications/hikey.html" data-cite="[7]" aria-label="HiKEY: Hierarchical Multimodal Retrieval for Document QA (ACL 2026 Oral)"><sup>[7]</sup></a><a class="cite" href="publications/pilar.html" data-cite="[8]" aria-label="PILAR: Page-Grounded Evidence via an Entity-Linked Assertion Graph (EMNLP 2026)"><sup>[8]</sup></a> ADMIT controls what agents retain in memory across interactions;<a class="cite" href="publications/admit.html" data-cite="[9]" aria-label="ADMIT: Support-Gated Memory-Write Admission (NeurIPS 2026)"><sup>[9]</sup></a> and my current long-video work extends this from spatial document structure to temporal information.<a class="cite" href="projects/video-curation-system.html" data-cite="[10]" aria-label="Video Curation System: Long-Video QA and RAG"><sup>[10]</sup></a></p>
-            <p>To pursue these questions beyond what a single researcher could address, I founded <strong><a href="https://kudocai.github.io/index.html" target="_blank" rel="noopener noreferrer">KUDoc</a></strong>, the Document AI research group at Korea University, on my own initiative. Together we have published {{stats.kudocPublications}} papers (including {{firstAuthorCount}} first- or co-first-author papers at {{firstAuthorVenues}}) and completed {{stats.industryProjects}} major industry&ndash;academia projects.</p>
+            <h2 id="influences-title">Intellectual Influences</h2>
+            <p>Prof. <strong>Christopher Manning</strong>&rsquo;s research on dependency parsing shaped how I think about structure. A verb and its subject can be far apart in a sentence. So can a table and the heading that gives it context in a document. That perspective informed my work on <a href="publications/m3docdep.html">M3DocDep</a> (CVPR 2026) and <a href="publications/hikey.html">HiKEY</a> (ACL 2026, Oral). When I briefly met Prof. Manning, I had the chance to tell him how his work had influenced mine.</p>
+            <p>I&rsquo;ve had the opportunity to speak with Prof. <strong>Mohit Bansal</strong> on several occasions. His advice on multimodal AI and verification shaped my thinking about <a href="publications/pilar.html">PILAR</a> (EMNLP 2026, Findings) and <a href="publications/admit.html">ADMIT</a> (NeurIPS 2026). What stayed with me most was his encouragement to ask broader research questions. For me, that meant asking how much evidence an agent needs before it can rely on an answer.</p>
           </div>
         </article>
 
         <article class="about-chapter">
           <div class="about-chapter-marker">
             <span class="about-chapter-number">05</span>
+            <span class="about-chapter-label">Research</span>
+          </div>
+          <div class="about-chapter-body">
+            <h2>From Real-World Needs to General Research Questions</h2>
+            <p>We developed StyleDFS to answer questions about power plant documents while keeping sensitive data on site.<a class="cite" href="publications/styledfs.html" data-cite="[3]" aria-label="StyleDFS: Domain-Specific RAG for Power Plants (EMNLP 2024 Industry)"><sup>[3]</sup></a> In an insurance QA pilot with Samsung Fire &amp; Marine, conditions, exceptions, and provenance were easily lost during retrieval.<a class="cite" href="projects/synerpeace-pilot.html" data-cite="[4]" aria-label="Synerpeace: Insurance Document QA Pilot (Samsung Fire &amp; Marine)"><sup>[4]</sup></a></p>
+            <p>These problems led me to study how information survives each step of a question answering system. MultiDocFusion and M3DocDep preserve the structure of long documents across pages.<a class="cite" href="publications/multidocfusion.html" data-cite="[5]" aria-label="MultiDocFusion: Hierarchical Chunking for Enhanced RAG (EMNLP 2025)"><sup>[5]</sup></a><a class="cite" href="publications/m3docdep.html" data-cite="[6]" aria-label="M3DocDep: Multi-modal, Multi-page, Multi-document Dependency Chunking (CVPR 2026)"><sup>[6]</sup></a> HiKEY and PILAR help a system find evidence and trace claims back to it.<a class="cite" href="publications/hikey.html" data-cite="[7]" aria-label="HiKEY: Hierarchical Multimodal Retrieval for Document QA (ACL 2026 Oral)"><sup>[7]</sup></a><a class="cite" href="publications/pilar.html" data-cite="[8]" aria-label="PILAR: Page-Grounded Evidence via an Entity-Linked Assertion Graph (EMNLP 2026)"><sup>[8]</sup></a> ADMIT controls what agents retain in memory across interactions.<a class="cite" href="publications/admit.html" data-cite="[9]" aria-label="ADMIT: Support-Gated Memory-Write Admission (NeurIPS 2026)"><sup>[9]</sup></a> I now study how evidence changes over time in long videos.<a class="cite" href="projects/video-curation-system.html" data-cite="[10]" aria-label="Video Curation System: Long-Video QA and RAG"><sup>[10]</sup></a></p>
+            <p>To pursue these questions beyond what a single researcher could address, I founded <strong><a href="https://kudocai.github.io/index.html" target="_blank" rel="noopener noreferrer">KUDoc</a></strong>, the Document AI research group at Korea University, on my own initiative. Together we have published {{stats.kudocPublications}} papers (including {{firstAuthorCount}} first- or co-first-author papers at {{firstAuthorVenues}}) and completed {{stats.industryProjects}} major industry&ndash;academia projects.</p>
+          </div>
+        </article>
+
+        <article class="about-chapter">
+          <div class="about-chapter-marker">
+            <span class="about-chapter-number">06</span>
             <span class="about-chapter-label">Vision</span>
           </div>
           <div class="about-chapter-body">
             <h2>Human-Inspired AI for Multimodal and Agentic Systems</h2>
             <p class="about-thesis">As AI becomes more multimodal, autonomous, and persistent, how do we ensure its capabilities continue to create value for people?</p>
-            <p>This is the question I want to pursue in my Ph.D.: how multimodal and agentic systems should represent, select, update, and verify information so that increasingly capable AI remains useful and reliable over longer interactions.</p>
+            <p>In a document, I can often trace a claim to a particular paragraph or table. In video, I also need to know when the evidence was valid. A person might place a tool on a workbench and move it a minute later. When should an agent revise its answer about where the tool is?</p>
+            <p>My current research on <a href="projects/video-curation-system.html">video understanding</a> explores how agents can track such changes over time. My long-term goal is to take these questions into <strong>physical AI</strong>, where a robot may need to check its surroundings again before acting on a memory.</p>
             <p>With the tenacity I learned on the wrestling mat, I intend to keep turning real human needs into research questions&mdash;and research into systems people can rely on.</p>
+            <p id="phd-plans" class="about-thesis">I&rsquo;m preparing to apply to U.S. PhD programs in 2027&ndash;2028. I&rsquo;d love to hear from PhD students and researchers who share my interests in multimodal reasoning, verification and physical AI. I also welcome collaborations across academia and industry. <a href="mailto:{{email}}">Get in touch</a>.</p>
           </div>
         </article>
       </div>
@@ -108,9 +122,9 @@
             <p class="journey-refs"><a href="projects/video-curation-system.html">Video Curation System</a></p>
           </li>
           <li class="journey-future">
-            <span class="journey-period">Ph.D.</span>
-            <h3>Human-Inspired Multimodal &amp; Agentic AI</h3>
-            <p class="journey-lesson">Keep increasingly capable AI useful and reliable for people</p>
+            <span class="journey-period">Long-term goal</span>
+            <h3>Physical AI</h3>
+            <p class="journey-lesson">Study when embodied agents should verify what they remember before acting.</p>
           </li>
         </ol>
       </section>

@@ -1321,6 +1321,41 @@ ul + .table-scroll {
 
 /* ── Research reflections ───────────────────────────────────────────────── */
 
+.writing-entry > a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 38%;
+  align-items: center;
+  gap: 2.5rem;
+  margin-top: 1.5rem;
+  padding-block: 2rem;
+  border-block: 1px solid var(--line);
+  text-decoration: none;
+  color: var(--muted);
+}
+
+.writing-entry h2 {
+  margin: 0.45rem 0 0.65rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  color: var(--text);
+}
+
+.writing-entry .text-link {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--brand);
+}
+
+.writing-entry a:hover h2 {
+  color: var(--brand);
+}
+
+.writing-entry img {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+}
+
 .reflection {
   display: grid;
   grid-template-columns: minmax(0, 670px) minmax(170px, 1fr);
@@ -1910,7 +1945,18 @@ ul + .table-scroll {
   }
 }
 
+@media (min-width: 761px) and (max-width: 900px) {
+  .header-row { gap: 0.75rem; }
+  .site-nav a { padding-inline: 0.45rem; }
+}
+
 @media (max-width: 760px) {
+  .writing-entry > a {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    padding-block: 1.5rem;
+  }
+
   .nav-toggle {
     display: inline-grid;
   }

@@ -93,7 +93,8 @@ const NAV = [
   { key: "about", label: "About", href: "about.html" },
   { key: "experience", label: "Experience", href: "experience.html" },
   { key: "projects", label: "Projects", href: "projects.html" },
-  { key: "publications", label: "Publications", href: "publications.html" }
+  { key: "publications", label: "Publications", href: "publications.html" },
+  { key: "writing", label: "Writing", href: "writing.html" }
 ];
 
 function layout({ path: pagePath, title, description, active, body, image, type = "website", head = "", scripts = [] }) {
@@ -421,7 +422,14 @@ const PAGES = [
     description: "How real human needs shape Joongmin Shin's research on human-inspired multimodal and agentic AI, and the research journey from parsing to reliable agents."
   },
   {
+    path: "writing.html",
+    active: "writing",
+    title: `Writing | ${SITE.name}`,
+    description: "Essays and reflections by Joongmin Shin on research, industry, and life in AI."
+  },
+  {
     path: "reflections/2026-in-review.html",
+    active: "writing",
     image: "reflections/2026-research-highlights.png",
     type: "article",
     title: `Four Papers, One Question | 2026 in Review | ${SITE.name}`,

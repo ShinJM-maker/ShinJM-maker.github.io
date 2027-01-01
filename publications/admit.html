@@ -20,6 +20,15 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" />
   <link rel="stylesheet" href="../style.css" />
   <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <meta name="citation_title" content="ADMIT: Support-Gated Memory-Write Admission for Document QA Agents" />
+  <meta name="citation_author" content="Joongmin Shin" />
+  <meta name="citation_author" content="Gyuho Shim" />
+  <meta name="citation_author" content="Hyeonseok Moon" />
+  <meta name="citation_author" content="Jaehyung Seo" />
+  <meta name="citation_publication_date" content="2026/09/25" />
+  <meta name="citation_abstract_html_url" content="https://shinjm-maker.github.io/publications/admit.html" />
+  <meta name="citation_conference_title" content="Advances in Neural Information Processing Systems" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","name":"ADMIT: Support-Gated Memory-Write Admission for Document QA Agents","author":[{"@type":"Person","name":"Joongmin Shin"},{"@type":"Person","name":"Gyuho Shim"},{"@type":"Person","name":"Hyeonseok Moon"},{"@type":"Person","name":"Jaehyung Seo"}],"datePublished":"2026-09-25","url":"https://shinjm-maker.github.io/publications/admit.html","sameAs":"https://neurips.cc/virtual/2026/poster/155533"}</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -45,9 +54,13 @@
     <article class="detail">
       <p class="kicker"><a href="../publications.html">Publications</a> / Top Conferences</p>
       <h1 class="detail-title">ADMIT: Support-Gated Memory-Write Admission for Document QA Agents</h1>
-      <div class="detail-meta"><img class="venue-badge" src="../Venue/NeurIPS2026.png" alt="NeurIPS 2026 venue logo" /><p><span class="pub-venue">NeurIPS 2026</span> · <strong>Main</strong> · Sep 2026</p></div>
+      <div class="detail-meta"><img class="venue-badge" src="../Venue/NeurIPS2026.png" alt="NeurIPS 2026 venue logo" /><p><span class="pub-venue">NeurIPS 2026</span> · <strong>Main</strong> · Published <time datetime="2026-09-25">Sep 2026</time></p></div>
       <p class="detail-authors"><strong>Joongmin Shin*</strong>, Gyuho Shim, Hyeonseok Moon, Jaehyung Seo</p>
       <p class="pub-links"><a href="https://neurips.cc/virtual/2026/poster/155533" target="_blank" rel="noopener noreferrer">Paper</a><a href="https://openreview.net/forum?id=4sP52RCwde" target="_blank" rel="noopener noreferrer">OpenReview</a><a href="https://arxiv.org/abs/2612.18217" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://github.com/ShinJM-maker/ADMIT" target="_blank" rel="noopener noreferrer">Code</a></p>
+      <section class="detail-section">
+        <h2>Key Contribution</h2>
+        <p>An agent can show a tentative answer while keeping it out of reusable memory until the source text supports it.</p>
+      </section>
       <figure class="paper-figure">
         <a href="../paper_figure/ADMIT_architecture.pdf" target="_blank" rel="noopener noreferrer"><img src="../paper_figure/thumbs/admit.jpg" alt="ADMIT checks a proposed value against the reader’s evidence. Only admitted values reach later agent steps. The audit log records each decision." /></a>
         <figcaption>ADMIT checks a proposed value against the reader’s evidence. Only admitted values reach later agent steps. The audit log records each decision. — click to open the full-resolution figure.</figcaption>
@@ -55,10 +68,6 @@
       <section class="detail-section">
         <h2>Abstract</h2>
         <p>Document QA agents often reuse intermediate answers before they verify the final answer. A mistaken value can then guide later searches. ADMIT separates the answer a person sees from the value an agent may reuse. It checks each proposed memory write against the text the reader could see and allows one reread when the check fails.</p>
-      </section>
-      <section class="detail-section">
-        <h2>Key Contribution</h2>
-        <p>An agent can show a tentative answer while keeping it out of reusable memory until the source text supports it.</p>
       </section>
       <section class="detail-section">
         <h2>Method</h2>

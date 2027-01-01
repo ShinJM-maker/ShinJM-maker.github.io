@@ -4,7 +4,7 @@
 - Slug: retrieval-generation-techniques-llms
 - Category: Domestic Conferences & Theses
 - Venue: KIICE 2023
-- Date: Oct 2023
+- Published: 2023-10
 - Authors: Joongmin Shin*, SeongReol Park, Jung-Hun Lee
 - Role: First Author
 - Status: Published

@@ -4,7 +4,7 @@
 - Slug: korean-table-mrc-generalization
 - Category: Domestic Conferences & Theses
 - Venue: KSC 2022
-- Date: Dec 2022
+- Published: 2022-12
 - Authors: Hyelin Kim*, Sanghyun Cho, Joongmin Shin, Hyuk-Chul Kwon
 - Role: Co-Author
 - Status: Published

@@ -4,12 +4,13 @@
 - Slug: m3docdep
 - Category: Top Conferences
 - Venue: CVPR 2026 (Main)
-- Date: Feb 2026
+- Published: 2026-06
 - Authors: Joongmin Shin*, Jeongbae Park, Jaehyung Seo, Heuiseok Lim
 - Role: First Author
-- Status: Accepted
+- Status: Published
 - Keywords: document structure, LVLM, chunking, retrieval
 - Paper URL: https://openaccess.thecvf.com/content/CVPR2026/html/Shin_M3DocDep_Multi-modal_Multi-page_Multi-document_Dependency_Chunking_with_Large_Vision-Language_Models_CVPR_2026_paper.html
+- DOI: https://doi.org/10.1109/CVPR54509.2026.01550
 - arXiv: 2605.18774
 - Figure: paper_figure/M3DocDep_architecture_preview.png
 - Detail Page: publications/m3docdep.html

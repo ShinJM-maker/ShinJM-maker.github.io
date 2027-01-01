@@ -8,13 +8,23 @@ document.addEventListener("DOMContentLoaded", () => {
       navToggle.setAttribute("aria-expanded", String(open));
       navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
       siteNav.classList.toggle("open", open);
+      if (open) siteNav.scrollTop = 0;
     };
 
     navToggle.addEventListener("click", () => {
       const opening = navToggle.getAttribute("aria-expanded") !== "true";
       setOpen(opening);
-      if (opening) siteNav.querySelector("a")?.focus();
+      if (opening) siteNav.querySelector("a")?.focus({ preventScroll: true });
     });
+
+    siteNav.addEventListener("click", event => {
+      if (event.target.closest("a") && siteNav.classList.contains("open")) {
+        setOpen(false);
+        navToggle.focus({ preventScroll: true });
+      }
+    });
+
+    window.matchMedia("(max-width: 760px)").addEventListener?.("change", () => setOpen(false));
 
     document.addEventListener("click", event => {
       if (!navToggle.contains(event.target) && !siteNav.contains(event.target)) setOpen(false);

@@ -4,7 +4,7 @@
 - Slug: multidocfusion
 - Category: Top Conferences
 - Venue: EMNLP 2025 (Main)
-- Date: Aug 2025
+- Published: 2025-11
 - Authors: Joongmin Shin*, Chanjun Park, Jeongbae Park, Jaehyung Seo, Heuiseok Lim
 - Role: First Author
 - Status: Published

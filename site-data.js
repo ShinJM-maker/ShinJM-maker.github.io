@@ -18,13 +18,13 @@ window.SITE = {
     industryProjects: 4
   },
 
-  // Newest first. The home page shows the latest five milestones.
+  // Milestone dates, independent of publication dates. Home shows the latest five.
   news: [
     { date: "Jan 2027", html: '<a href="reflections/2026-in-review.html"><strong>2026 in Review</strong></a>' },
     { date: "Dec 2026", publication: "admit" },
     { date: "Oct 2026", publication: "pilar" },
-    { date: "Apr 2026", publication: "hikey" },
-    { date: "Feb 2026", publication: "m3docdep" },
+    { date: "Apr 2026", publication: "hikey", event: "accepted" },
+    { date: "Feb 2026", publication: "m3docdep", event: "accepted" },
     { date: "Aug 2025", html: '<a href="publications/multidocfusion.html">MultiDocFusion</a> accepted at <strong>EMNLP 2025</strong>' },
     { date: "Aug 2025", html: 'Joined the National Representative <strong>K-AI Research Team</strong> with NC AI' },
     { date: "Oct 2024", html: '<a href="publications/styledfs.html">StyleDFS</a> accepted at <strong>EMNLP 2024 Industry</strong>' }

@@ -4,7 +4,7 @@
 - Slug: comparative-korean-llm-quality
 - Category: Domestic Conferences & Theses
 - Venue: HCLT 2023
-- Date: Oct 2023
+- Published: 2023-10
 - Authors: Yunah Huh, Aram So, Taemin Lee, Joongmin Shin, Heuiseok Lim
 - Role: Co-Author
 - Status: Published

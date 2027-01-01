@@ -4,10 +4,10 @@
 - Slug: styledfs
 - Category: Top Conferences
 - Venue: EMNLP 2024 (Industry Track)
-- Date: Oct 2024
+- Published: 2024-11
 - Authors: Seongtae Hong*, Joongmin Shin*, Jaehyung Seo, Taemin Lee, Jeongbae Park, Cho Man Young, Byeongho Choi, Heuiseok Lim
 - Role: Co-First Author
-- Status: Accepted
+- Status: Published
 - Keywords: domain RAG, industrial QA, technology transfer
 - Paper URL: https://aclanthology.org/2024.emnlp-industry.61/
 - DOI: https://doi.org/10.18653/v1/2024.emnlp-industry.61

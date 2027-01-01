@@ -4,10 +4,10 @@
 - Slug: pilar
 - Category: Top Conferences
 - Venue: EMNLP 2026 (Findings)
-- Date: Aug 2026
+- Published: 2026-10
 - Authors: Joongmin Shin*, Gyuho Shim, Jung-Hun Lee, Jaehyung Seo
 - Role: First Author
-- Status: Accepted
+- Status: Published
 - Keywords: evidence graphs, multimodal QA, entity linking
 - Paper URL: https://aclanthology.org/2026.findings-emnlp.128/
 - DOI: https://doi.org/10.18653/2026.findings-emnlp.128

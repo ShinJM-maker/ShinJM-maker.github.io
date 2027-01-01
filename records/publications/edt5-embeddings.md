@@ -4,7 +4,7 @@
 - Slug: edt5-embeddings
 - Category: Domestic Conferences & Theses
 - Venue: KSC 2022
-- Date: Dec 2022
+- Published: 2022-12
 - Authors: Joongmin Shin*, Jugyung Jung, Jung-Hun Lee, Sanghyun Cho, Minho Kim, Miyeon Kim, Hyuk-Chul Kwon
 - Role: First Author
 - Status: Published

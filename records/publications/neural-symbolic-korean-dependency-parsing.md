@@ -4,8 +4,9 @@
 - Slug: neural-symbolic-korean-dependency-parsing
 - Category: Domestic Conferences & Theses
 - Venue: Master's Thesis, Pusan National University
-- Date: Feb 2023
-- Authors: Joongmin Shin*, Hyuk-Chul Kwon
+- Published: 2023-02
+- Authors: Joongmin Shin
+- Advisor: Hyuk-Chul Kwon
 - Role: First Author
 - Status: Published
 - Keywords: dependency parsing, neural-symbolic, Korean NLP

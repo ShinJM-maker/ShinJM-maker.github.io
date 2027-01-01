@@ -4,10 +4,10 @@
 - Slug: admit
 - Category: Top Conferences
 - Venue: NeurIPS 2026 (Main)
-- Date: Sep 2026
+- Published: 2026-09-25
 - Authors: Joongmin Shin*, Gyuho Shim, Hyeonseok Moon, Jaehyung Seo
 - Role: First Author
-- Status: Accepted
+- Status: Published
 - Keywords: agent memory, memory-write safety, document QA
 - Paper URL: https://neurips.cc/virtual/2026/poster/155533
 - OpenReview: https://openreview.net/forum?id=4sP52RCwde

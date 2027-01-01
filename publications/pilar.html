@@ -20,6 +20,18 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" />
   <link rel="stylesheet" href="../style.css" />
   <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <meta name="citation_title" content="PILAR: A Page-Grounded Unified Evidence Representation via an Entity-Linked Assertion Graph for Open-Domain QA Agents over Multimodal Document Corpora" />
+  <meta name="citation_author" content="Joongmin Shin" />
+  <meta name="citation_author" content="Gyuho Shim" />
+  <meta name="citation_author" content="Jung-Hun Lee" />
+  <meta name="citation_author" content="Jaehyung Seo" />
+  <meta name="citation_publication_date" content="2026" />
+  <meta name="citation_abstract_html_url" content="https://shinjm-maker.github.io/publications/pilar.html" />
+  <meta name="citation_conference_title" content="Findings of the Association for Computational Linguistics: EMNLP 2026" />
+  <meta name="citation_firstpage" content="2606" />
+  <meta name="citation_lastpage" content="2630" />
+  <meta name="citation_doi" content="10.18653/2026.findings-emnlp.128" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","name":"PILAR: A Page-Grounded Unified Evidence Representation via an Entity-Linked Assertion Graph for Open-Domain QA Agents over Multimodal Document Corpora","author":[{"@type":"Person","name":"Joongmin Shin"},{"@type":"Person","name":"Gyuho Shim"},{"@type":"Person","name":"Jung-Hun Lee"},{"@type":"Person","name":"Jaehyung Seo"}],"datePublished":"2026-10","url":"https://shinjm-maker.github.io/publications/pilar.html","sameAs":"https://aclanthology.org/2026.findings-emnlp.128/","identifier":"https://doi.org/10.18653/2026.findings-emnlp.128"}</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -45,9 +57,13 @@
     <article class="detail">
       <p class="kicker"><a href="../publications.html">Publications</a> / Top Conferences</p>
       <h1 class="detail-title">PILAR: A Page-Grounded Unified Evidence Representation via an Entity-Linked Assertion Graph for Open-Domain QA Agents over Multimodal Document Corpora</h1>
-      <div class="detail-meta"><img class="venue-badge" src="../Venue/EMNLP2026.png" alt="EMNLP 2026 venue logo" /><p><span class="pub-venue">EMNLP 2026</span> · <strong>Findings</strong> · Aug 2026</p></div>
+      <div class="detail-meta"><img class="venue-badge" src="../Venue/EMNLP2026.png" alt="EMNLP 2026 venue logo" /><p><span class="pub-venue">EMNLP 2026</span> · <strong>Findings</strong> · Published <time datetime="2026-10">Oct 2026</time></p></div>
       <p class="detail-authors"><strong>Joongmin Shin*</strong>, Gyuho Shim, Jung-Hun Lee, Jaehyung Seo</p>
       <p class="pub-links"><a href="https://aclanthology.org/2026.findings-emnlp.128/" target="_blank" rel="noopener noreferrer">Paper</a><a href="https://doi.org/10.18653/2026.findings-emnlp.128" target="_blank" rel="noopener noreferrer">DOI</a><a href="https://arxiv.org/abs/2609.32895" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://github.com/ShinJM-maker/PILAR" target="_blank" rel="noopener noreferrer">Code</a></p>
+      <section class="detail-section">
+        <h2>Key Contribution</h2>
+        <p>Entity-linked assertion graphs unify text, tables, and figures into a single page-grounded evidence representation for open-domain multimodal QA agents.</p>
+      </section>
       <figure class="paper-figure">
         <a href="../paper_figure/PILAR_architecture.pdf" target="_blank" rel="noopener noreferrer"><img src="../paper_figure/thumbs/pilar.jpg" alt="PILAR overview: offline construction of the entity-linked assertion graph (left, center) and online page retrieval with controlled graph linking (right)" /></a>
         <figcaption>PILAR overview: offline construction of the entity-linked assertion graph (left, center) and online page retrieval with controlled graph linking (right) — click to open the full-resolution figure.</figcaption>
@@ -55,10 +71,6 @@
       <section class="detail-section">
         <h2>Abstract</h2>
         <p>Open-domain question answering (ODQA) over multimodal document corpora requires linking evidence scattered across text, tables, and figures. Existing systems often store these sources separately or retrieve only coarse pages, which weakens global evidence linking. We present PILAR, a page-grounded unified evidence representation instantiated as an entity-linked assertion graph. PILAR maps sentence-, table-, and figure-derived facts into a common assertion space and uses the graph as a controlled linking layer over robust page retrieval. In a shared-reader evaluation with four agent frameworks, fourteen retrieval backends, and two benchmarks, PILAR achieves the best end-to-end EM/ANLS. Gains are largest on compositional, cross-document, and multimodal questions, with a single-shot improvement of +1.6 EM over flat retrieval, rising to +2.9 on compositional and +5.9 on 3-hop questions. Ablations show that current gains are driven mainly by the text-instantiated slice of the framework, while visual assertions help only after locality-aware filtering. We therefore position PILAR as a unified evidence representation for multimodal ODQA rather than a standalone visual-reasoning module.</p>
-      </section>
-      <section class="detail-section">
-        <h2>Key Contribution</h2>
-        <p>Entity-linked assertion graphs unify text, tables, and figures into a single page-grounded evidence representation for open-domain multimodal QA agents.</p>
       </section>
       <section class="detail-section">
         <h2>Method</h2>
@@ -75,6 +87,7 @@
   author    = {Shin, Joongmin and Shim, Gyuho and Lee, Jung-hun and Seo, Jaehyung},
   booktitle = {Findings of the Association for Computational Linguistics: EMNLP 2026},
   year      = {2026},
+  month     = oct,
   pages     = {2606--2630},
   url       = {https://aclanthology.org/2026.findings-emnlp.128/},
   doi       = {10.18653/2026.findings-emnlp.128},

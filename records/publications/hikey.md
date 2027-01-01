@@ -4,10 +4,10 @@
 - Slug: hikey
 - Category: Top Conferences
 - Venue: ACL 2026 (Main)
-- Date: Mar 2026
+- Published: 2026-07
 - Authors: Joongmin Shin*, Gyuho Shim, Jeongbae Park, Jaehyung Seo, Heuiseok Lim
 - Role: First Author
-- Status: Accepted
+- Status: Published
 - Keywords: hierarchical retrieval, multimodal QA, evidence assembly
 - Paper URL: https://aclanthology.org/2026.acl-long.818/
 - DOI: https://doi.org/10.18653/v1/2026.acl-long.818

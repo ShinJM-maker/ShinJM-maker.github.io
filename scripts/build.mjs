@@ -215,6 +215,52 @@ function venueLine(pub) {
   return parts.join(" · ");
 }
 
+const publicationMonth = new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
+
+function publicationDate(pub) {
+  const label = publicationMonth.format(new Date(pub.published));
+  return `<time datetime="${esc(pub.published)}">${label}</time>`;
+}
+
+function byline(pub) {
+  return pub.authorsHtml + (pub.advisor ? ` · Advised by ${esc(pub.advisor)}` : "");
+}
+
+function publicationHead(pub) {
+  const authors = stripTags(pub.authorsHtml).split(",").map(name => name.trim().replace(/\*+$/, ""));
+  const meta = (name, content) => `\n  <meta name="citation_${name}" content="${esc(content)}" />`;
+  // Highwire dates use a full date when available, otherwise just the year.
+  // Keep the original precision in the visible time element and JSON-LD.
+  const date = pub.published.length === 10 ? pub.published.replaceAll("-", "/") : pub.published.slice(0, 4);
+  const url = `${SITE.url}/publications/${pub.slug}.html`;
+  const tags = [
+    meta("title", pub.title),
+    ...authors.map(name => meta("author", name)),
+    meta("publication_date", date),
+    meta("abstract_html_url", url)
+  ];
+  if (pub.journal) {
+    tags.push(meta("journal_title", pub.journal.title), meta("volume", pub.journal.volume), meta("issue", pub.journal.issue));
+  } else if (pub.isThesis) {
+    tags.push(meta("dissertation_institution", pub.institution));
+  } else {
+    tags.push(meta("conference_title", pub.proceedings || pub.venue));
+  }
+  if (pub.pages) tags.push(meta("firstpage", pub.pages[0]), meta("lastpage", pub.pages[1]));
+  if (pub.doi) tags.push(meta("doi", pub.doi));
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": pub.isThesis ? "Thesis" : "ScholarlyArticle",
+    name: pub.title,
+    author: authors.map(name => ({ "@type": "Person", name })),
+    datePublished: pub.published,
+    url,
+    sameAs: pub.paperUrl,
+    identifier: pub.doi ? `https://doi.org/${pub.doi}` : undefined
+  };
+  return tags.join("") + `\n  <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script>`;
+}
+
 function pubFeature(pub, up) {
   const thumb = thumbnailFor(pub);
   // The adjacent text names the venue, so the logo is decorative.
@@ -233,7 +279,7 @@ function pubFeature(pub, up) {
             <p class="pub-meta">${venueLine(pub)}</p>
           </div>
           <h3 class="pub-title">${titleHtml}</h3>
-          <p class="pub-authors">${pub.authorsHtml}</p>
+          <p class="pub-authors">${byline(pub)}</p>
           <p class="pub-summary">${esc(pub.contribution || "")}</p>
           ${pubLinks(pub, up, { detail: false })}
         </div>
@@ -243,10 +289,10 @@ function pubFeature(pub, up) {
 function pubCitation(pub, up) {
   const titleHtml = pub.noDetail ? esc(pub.title) : `<a href="${up}publications/${pub.slug}.html">${esc(pub.title)}</a>`;
   const venue = pub.category === "Journals" ? `<em>${esc(pub.venue)}</em>` : `<strong>${esc(pub.venue)}</strong>`;
-  const meta = [venue, esc(pub.date)].filter(Boolean).join(" · ");
+  const meta = [venue, publicationDate(pub)].join(" · ");
   return `        <li>
           <p class="cite-title">${titleHtml}</p>
-          <p class="cite-authors">${pub.authorsHtml}</p>
+          <p class="cite-authors">${byline(pub)}</p>
           <p class="cite-meta">${meta}</p>${pub.award ? `
           <p class="cite-award"><strong>Award:</strong> ${esc(pub.award)}</p>` : ""}
         </li>`;
@@ -255,13 +301,14 @@ function pubCitation(pub, up) {
 function newsContent(item) {
   if (!item.publication) return item.html;
   const pub = publication(item.publication);
-  const venue = [venueShort(pub.venue), venueKind(pub.venue) === "Findings" ? "Findings" : "", pub.highlight]
+  const venue = [venueShort(pub.venue), venueKind(pub.venue) === "Findings" ? "Findings" : "", pub.highlight && `(${pub.highlight})`]
     .filter(Boolean).map(esc).join(" ");
-  const parts = [`<a href="publications/${pub.slug}.html"><strong>${esc(shortName(pub))}</strong></a>`, venue];
-  if (pub.codeUrl) {
-    parts.push(`<a href="${esc(pub.paperUrl)}">Paper</a>`, `<a href="${esc(pub.codeUrl)}">Code</a>`);
-  }
-  return parts.join(" · ");
+  const title = `<a href="publications/${pub.slug}.html"><strong>${esc(shortName(pub))}</strong></a>`;
+  if (item.event === "accepted") return `${title} accepted at ${venue}`;
+  const resources = pub.codeUrl && pub.paperUrl
+    ? ` <span class="news-resources"><a href="${esc(pub.paperUrl)}">Paper</a> · <a href="${esc(pub.codeUrl)}">Code</a></span>`
+    : "";
+  return `${title} · ${venue}${resources}`;
 }
 
 const components = {
@@ -507,17 +554,17 @@ detailPubs.forEach((pub, index) => {
   const body = `    <article class="detail">
       <p class="kicker"><a href="../publications.html">Publications</a> / ${esc(pub.category)}</p>
       <h1 class="detail-title">${esc(title)}</h1>
-      <div class="detail-meta">${badge}<p>${venueLine(pub)}${pub.date ? ` · ${esc(pub.date)}` : ""}</p></div>
-      <p class="detail-authors">${pub.authorsHtml || ""}</p>
-      ${pubLinks(pub, "../", { detail: false })}${figure}
-      <section class="detail-section">
-        <h2>Abstract</h2>
-        <p>${esc(pub.abstract || "Not specified yet.")}</p>
-      </section>${pub.contribution ? `
+      <div class="detail-meta">${badge}<p>${venueLine(pub)} · Published ${publicationDate(pub)}</p></div>
+      <p class="detail-authors">${byline(pub)}</p>
+      ${pubLinks(pub, "../", { detail: false })}${pub.contribution ? `
       <section class="detail-section">
         <h2>Key Contribution</h2>
         <p>${esc(pub.contribution)}</p>
-      </section>` : ""}${(pub.sections || []).map(s => `
+      </section>` : ""}${figure}
+      <section class="detail-section">
+        <h2>Abstract</h2>
+        <p>${esc(pub.abstract || "Not specified yet.")}</p>
+      </section>${(pub.sections || []).map(s => `
       <section class="detail-section">
         <h2>${esc(s.heading)}</h2>
         ${s.html}
@@ -534,6 +581,7 @@ ${prevNext(detailPubs, index, "publications.html", "Publication")}
     type: "article",
     title: `${title} | ${SITE.name}`,
     description: truncate(stripTags([pub.abstract, venueShort(pub.venue)].filter(Boolean).join(" "))),
+    head: publicationHead(pub),
     image: thumb,
     body
   }));

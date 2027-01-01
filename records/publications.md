@@ -7,10 +7,10 @@ Total items: 17
 - Slug: admit
 - Category: Top Conferences
 - Venue: NeurIPS 2026 (Main)
-- Date: Sep 2026
+- Published: 2026-09-25
 - Authors: Joongmin Shin*, Gyuho Shim, Hyeonseok Moon, Jaehyung Seo
 - Role: First Author
-- Status: Accepted
+- Status: Published
 - Keywords: agent memory, memory-write safety, document QA
 - Paper URL: https://neurips.cc/virtual/2026/poster/155533
 - OpenReview: https://openreview.net/forum?id=4sP52RCwde
@@ -32,10 +32,10 @@ An agent can show a tentative answer while keeping it out of reusable memory unt
 - Slug: pilar
 - Category: Top Conferences
 - Venue: EMNLP 2026 (Findings)
-- Date: Aug 2026
+- Published: 2026-10
 - Authors: Joongmin Shin*, Gyuho Shim, Jung-Hun Lee, Jaehyung Seo
 - Role: First Author
-- Status: Accepted
+- Status: Published
 - Keywords: evidence graphs, multimodal QA, entity linking
 - Paper URL: https://aclanthology.org/2026.findings-emnlp.128/
 - DOI: https://doi.org/10.18653/2026.findings-emnlp.128
@@ -57,10 +57,10 @@ Entity-linked assertion graphs unify text, tables, and figures into a single pag
 - Slug: hikey
 - Category: Top Conferences
 - Venue: ACL 2026 (Main)
-- Date: Mar 2026
+- Published: 2026-07
 - Authors: Joongmin Shin*, Gyuho Shim, Jeongbae Park, Jaehyung Seo, Heuiseok Lim
 - Role: First Author
-- Status: Accepted
+- Status: Published
 - Keywords: hierarchical retrieval, multimodal QA, evidence assembly
 - Paper URL: https://aclanthology.org/2026.acl-long.818/
 - DOI: https://doi.org/10.18653/v1/2026.acl-long.818
@@ -81,12 +81,13 @@ Hierarchical retrieval for multimodal document QA with structured evidence assem
 - Slug: m3docdep
 - Category: Top Conferences
 - Venue: CVPR 2026 (Main)
-- Date: Feb 2026
+- Published: 2026-06
 - Authors: Joongmin Shin*, Jeongbae Park, Jaehyung Seo, Heuiseok Lim
 - Role: First Author
-- Status: Accepted
+- Status: Published
 - Keywords: document structure, LVLM, chunking, retrieval
 - Paper URL: https://openaccess.thecvf.com/content/CVPR2026/html/Shin_M3DocDep_Multi-modal_Multi-page_Multi-document_Dependency_Chunking_with_Large_Vision-Language_Models_CVPR_2026_paper.html
+- DOI: https://doi.org/10.1109/CVPR54509.2026.01550
 - arXiv: 2605.18774
 - Figure: paper_figure/M3DocDep_architecture_preview.png
 - Detail Page: publications/m3docdep.html
@@ -104,7 +105,7 @@ LVLM-based dependency chunking that reconstructs cross-page structure for long-d
 - Slug: multidocfusion
 - Category: Top Conferences
 - Venue: EMNLP 2025 (Main)
-- Date: Aug 2025
+- Published: 2025-11
 - Authors: Joongmin Shin*, Chanjun Park, Jeongbae Park, Jaehyung Seo, Heuiseok Lim
 - Role: First Author
 - Status: Published
@@ -128,10 +129,10 @@ A hierarchical multimodal chunking pipeline that preserves layout and improves e
 - Slug: styledfs
 - Category: Top Conferences
 - Venue: EMNLP 2024 (Industry Track)
-- Date: Oct 2024
+- Published: 2024-11
 - Authors: Seongtae Hong*, Joongmin Shin*, Jaehyung Seo, Taemin Lee, Jeongbae Park, Cho Man Young, Byeongho Choi, Heuiseok Lim
 - Role: Co-First Author
-- Status: Accepted
+- Status: Published
 - Keywords: domain RAG, industrial QA, technology transfer
 - Paper URL: https://aclanthology.org/2024.emnlp-industry.61/
 - DOI: https://doi.org/10.18653/v1/2024.emnlp-industry.61
@@ -151,12 +152,13 @@ Domain-specific RAG framework for scientific and industrial QA; led to two techn
 - Slug: korlex-embeddings
 - Category: Journals
 - Venue: Applied Artificial Intelligence 38(1), Taylor & Francis
-- Date: Sep 2024
+- Published: 2024-09-12
 - Authors: SeongReol Park*, Joongmin Shin, Sanghyun Cho, Hyuk-Chul Kwon, Jung-Hun Lee
 - Role: Co-Author
 - Status: Published
 - Keywords: knowledge graph, embedding, Korean NLP
 - Paper URL: https://www.tandfonline.com/doi/full/10.1080/08839514.2024.2398920
+- DOI: https://doi.org/10.1080/08839514.2024.2398920
 - Figure: paper_figure/Distance Based Korean WordNet(alias. KorLex) Embedding Model_architecture.png
 - Detail Page: publications/korlex-embeddings.html
 - Per-item Markdown: publications/korlex-embeddings.md
@@ -173,12 +175,13 @@ Graph-aware lexical embedding model that injects structured knowledge into vecto
 - Slug: hybrid-reader-tables-text
 - Category: Journals
 - Venue: Applied Artificial Intelligence 38(1), Taylor & Francis
-- Date: Jun 2024
+- Published: 2024-06-19
 - Authors: Sanghyun Cho*, SeongReol Park, Hye-Lynn Kim, Jung-Hun Lee, Joongmin Shin, Hyuk-Chul Kwon
 - Role: Co-Author
 - Status: Published
 - Keywords: table QA, reading comprehension, hybrid model
 - Paper URL: https://www.tandfonline.com/doi/full/10.1080/08839514.2024.2367820
+- DOI: https://doi.org/10.1080/08839514.2024.2367820
 - Figure: paper_figure/Multi-Paragraph Machine Reading Comprehension_architecture.png
 - Detail Page: publications/hybrid-reader-tables-text.html
 - Per-item Markdown: publications/hybrid-reader-tables-text.md
@@ -195,7 +198,7 @@ Hybrid reader model that jointly processes text and tables for multi-paragraph m
 - Slug: retrieval-generation-techniques-llms
 - Category: Domestic Conferences & Theses
 - Venue: KIICE 2023
-- Date: Oct 2023
+- Published: 2023-10
 - Authors: Joongmin Shin*, SeongReol Park, Jung-Hun Lee
 - Role: First Author
 - Status: Published
@@ -215,7 +218,7 @@ Comparative analysis of zero-shot vs. RAG for GPT models, demonstrating benefits
 - Slug: comparative-korean-llm-quality
 - Category: Domestic Conferences & Theses
 - Venue: HCLT 2023
-- Date: Oct 2023
+- Published: 2023-10
 - Authors: Yunah Huh, Aram So, Taemin Lee, Joongmin Shin, Heuiseok Lim
 - Role: Co-Author
 - Status: Published
@@ -235,7 +238,7 @@ Investigated language-specific influences on LLM performance across Korean bench
 - Slug: qa-pair-passage-rag
 - Category: Domestic Conferences & Theses
 - Venue: HCLT 2023
-- Date: Oct 2023
+- Published: 2023-10
 - Authors: Joongmin Shin*, Jaewwok Lee, Kyungmin Kim, Heuiseok Lim
 - Role: First Author
 - Status: Published
@@ -255,8 +258,9 @@ QA-pair passage construction method for Korean RAG chatbots, reducing hallucinat
 - Slug: neural-symbolic-korean-dependency-parsing
 - Category: Domestic Conferences & Theses
 - Venue: Master's Thesis, Pusan National University
-- Date: Feb 2023
-- Authors: Joongmin Shin*, Hyuk-Chul Kwon
+- Published: 2023-02
+- Authors: Joongmin Shin
+- Advisor: Hyuk-Chul Kwon
 - Role: First Author
 - Status: Published
 - Keywords: dependency parsing, neural-symbolic, Korean NLP
@@ -275,7 +279,7 @@ Neural-symbolic parser integrating linguistic constraints to overcome deep learn
 - Slug: edt5-embeddings
 - Category: Domestic Conferences & Theses
 - Venue: KSC 2022
-- Date: Dec 2022
+- Published: 2022-12
 - Authors: Joongmin Shin*, Jugyung Jung, Jung-Hun Lee, Sanghyun Cho, Minho Kim, Miyeon Kim, Hyuk-Chul Kwon
 - Role: First Author
 - Status: Published
@@ -295,7 +299,7 @@ Proposed encoder-decoder embedding architecture for T5, improving upon encoder-o
 - Slug: korean-table-mrc-generalization
 - Category: Domestic Conferences & Theses
 - Venue: KSC 2022
-- Date: Dec 2022
+- Published: 2022-12
 - Authors: Hyelin Kim*, Sanghyun Cho, Joongmin Shin, Hyuk-Chul Kwon
 - Role: Co-Author
 - Status: Published
@@ -315,7 +319,7 @@ Identified domain generalization limitations in tabular MRC models through cross
 - Slug: constraint-enhanced-dependency-parsing
 - Category: Domestic Conferences & Theses
 - Venue: HCLT 2022
-- Date: Oct 2022
+- Published: 2022-10
 - Authors: Joongmin Shin*, Hyuk-Chul Kwon
 - Role: First Author
 - Status: Published
@@ -335,7 +339,7 @@ Expanded neural-symbolic constraint rules from 2 to 24, achieving state-of-the-a
 - Slug: ann-dependency-parsing-rules
 - Category: Domestic Conferences & Theses
 - Venue: KCC 2022
-- Date: Jun 2022
+- Published: 2022-06
 - Authors: Joongmin Shin*, Sanghyun Cho, Bongwoo Nam, Hyuk-Chul Kwon
 - Role: First Author
 - Status: Published
@@ -355,7 +359,7 @@ Transformer-augmented dependency parser with rule-based probability control for 
 - Slug: continual-learning-korean-mrc
 - Category: Domestic Conferences & Theses
 - Venue: HCLT 2021
-- Date: Oct 2021
+- Published: 2021-10
 - Authors: Joongmin Shin*, Sanghyun Cho, Hyuk-Chul Kwon
 - Role: First Author
 - Status: Published

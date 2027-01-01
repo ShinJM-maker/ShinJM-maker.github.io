@@ -1319,6 +1319,125 @@ ul + .table-scroll {
   text-align: right;
 }
 
+/* ── Research reflections ───────────────────────────────────────────────── */
+
+.reflection {
+  display: grid;
+  grid-template-columns: minmax(0, 670px) minmax(170px, 1fr);
+  gap: clamp(42px, 8vw, 124px);
+  align-items: start;
+}
+
+.reflection-date {
+  color: var(--brand);
+  font-size: 0.91rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.reflection h1 {
+  font-size: clamp(2.05rem, 4.1vw, 3.1rem);
+  letter-spacing: -0.035em;
+  margin: 0.42rem 0;
+  text-wrap: balance;
+}
+
+.reflection-author {
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.reflection-body {
+  margin-top: 1.7rem;
+  font-size: 1.08rem;
+  line-height: 1.73;
+}
+
+.reflection-body p + p {
+  margin-top: 1rem;
+}
+
+.reflection-body h2 {
+  font-size: 1.45rem;
+  letter-spacing: -0.025em;
+  margin: 2rem 0 0.84rem;
+  text-wrap: balance;
+}
+
+.reflection-body blockquote {
+  margin: 1.5rem 0 2rem;
+  border-left: 3px solid var(--brand);
+  padding-left: 1.18rem;
+  color: var(--brand);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.48;
+  text-wrap: pretty;
+}
+
+.reflection-source {
+  margin-top: 1.7rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.96rem;
+}
+
+.reflection-papers {
+  margin-top: 9rem;
+  position: sticky;
+  top: 6rem;
+}
+
+.reflection-papers h2 {
+  font-size: 1.07rem;
+  padding-bottom: 0.7rem;
+}
+
+.reflection-papers a {
+  display: block;
+  border-top: 1px solid var(--line);
+  padding: 0.75rem 0;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.reflection-papers a:hover {
+  text-decoration: underline;
+}
+
+.reflection-papers span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+@media (max-width: 850px) {
+  .reflection {
+    display: block;
+    max-width: 670px;
+    margin: auto;
+  }
+
+  .reflection-papers {
+    position: static;
+    margin-top: 2.4rem;
+  }
+
+  .reflection-papers a {
+    display: flex;
+    gap: 10px;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+}
+
+@media (max-width: 590px) {
+  .reflection-body { font-size: 1rem; }
+  .reflection-body blockquote { font-size: 1.16rem; }
+}
+
 /* ── About ──────────────────────────────────────────────────────────────── */
 
 .about-story {

@@ -1,0 +1,30 @@
+    <div class="reflection">
+      <article>
+        <p class="reflection-date">2026 in review &nbsp; · &nbsp; <time datetime="2027-01">January 2027</time></p>
+        <h1>Four Papers, One Question</h1>
+        <p class="reflection-author">{{name}}</p>
+        <div class="reflection-body">
+          <p>In 2026, I had four first-author papers accepted at CVPR, ACL, EMNLP, and NeurIPS. What I’m proudest of is how much of that work grew out of the everyday problems people face when reading industrial documents.</p>
+          <p>Take a table in a technical manual. An engineer needs a number from it, but the note that says when the number applies is two pages away. An AI system can quote the number exactly and still give the engineer the wrong answer.</p>
+          <p>That example captures a question I kept coming back to last year.</p>
+          <blockquote>How can AI understand and reason over unstructured real-world data to meet human needs?</blockquote>
+          <h2>What gets lost between the table and the answer?</h2>
+          <p>My early work on Korean dependency parsing taught me to look for relationships between words that are far apart. In a manual, the distance can be several pages. With <a href="../publications/m3docdep.html">M3DocDep</a>, we studied how to recover those relationships. With <a href="../publications/hikey.html">HiKEY</a>, we used them to find the context a reader needs.</p>
+          <p>Then I started thinking about what happens after an agent finds an answer. Can someone trace a claim back to the page that supports it? That question led to <a href="../publications/pilar.html">PILAR</a>. And if the agent uses a number to guide its next search, should it first check that the number appears in the source? That was the idea behind <a href="../publications/admit.html">ADMIT</a>.</p>
+          <p>Prof. Christopher Manning’s work on dependency parsing shaped how I approached M3DocDep and HiKEY. When we briefly met, I had the chance to tell him how far those ideas had traveled in my own research.</p>
+          <p>I’m also grateful to Prof. Mohit Bansal for the advice he shared with me on several occasions. His insights on multimodal AI and verification influenced PILAR and ADMIT. What has stayed with me most is his encouragement to ask broader questions.</p>
+          <h2>What happens when the answer changes?</h2>
+          <p>In a manual, I might ask which note qualifies a number. In a video, I also have to ask how long an observation holds. If someone moves a tool, a perfectly accurate memory of the first scene can lead an agent to look in the wrong place.</p>
+          <p>In 2027, I’m taking that question into <a href="../projects/video-curation-system.html">video understanding</a>. In the longer term, I’d like to explore when a robot should check its surroundings again before acting on a memory.</p>
+          <p>Thank you to my coauthors, my colleagues at KUDoc, and everyone who helped me think through these questions. I’d love to <a href="mailto:{{email}}">hear from you</a> if you’re working on related problems.</p>
+        </div>
+        <p class="reflection-source">Adapted from <a href="https://www.linkedin.com/feed/update/urn:li:activity:7544458974356721664/">my original LinkedIn post and discussion ↗</a></p>
+      </article>
+      <aside class="reflection-papers" aria-labelledby="papers-title">
+        <h2 id="papers-title">The four papers</h2>
+        <a href="../publications/m3docdep.html">M3DocDep <span>CVPR 2026</span></a>
+        <a href="../publications/hikey.html">HiKEY <span>ACL 2026 · Oral</span></a>
+        <a href="../publications/pilar.html">PILAR <span>EMNLP 2026 · Findings</span></a>
+        <a href="../publications/admit.html">ADMIT <span>NeurIPS 2026</span></a>
+      </aside>
+    </div>

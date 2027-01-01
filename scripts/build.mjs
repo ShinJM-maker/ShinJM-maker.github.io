@@ -421,6 +421,12 @@ const PAGES = [
     description: "How real human needs shape Joongmin Shin's research on human-inspired multimodal and agentic AI, and the research journey from parsing to reliable agents."
   },
   {
+    path: "reflections/2026-in-review.html",
+    type: "article",
+    title: `Four Papers, One Question | 2026 in Review | ${SITE.name}`,
+    description: "Joongmin Shin reflects on four papers that grew out of work with industrial documents and the questions he’s taking into video understanding."
+  },
+  {
     path: "experience.html",
     active: "experience",
     title: `Experience | ${SITE.name}`,

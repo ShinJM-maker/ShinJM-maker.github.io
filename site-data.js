@@ -20,6 +20,7 @@ window.SITE = {
 
   // Newest first. The home page shows the latest five milestones.
   news: [
+    { date: "Jan 2027", html: '<a href="reflections/2026-in-review.html"><strong>Four Papers, One Question</strong></a> — A look back at my research in 2026 and what I’m taking into video understanding.' },
     { date: "Dec 2026", html: 'Our <strong>NeurIPS 2026</strong> paper <a href="https://arxiv.org/abs/2612.18217">ADMIT</a> is now on arXiv. The <a href="https://github.com/ShinJM-maker/ADMIT">code and evaluation artifacts</a> are available on GitHub.' },
     { date: "Oct 2026", html: '<a href="https://aclanthology.org/2026.findings-emnlp.128/">PILAR</a> appeared in <strong>Findings of EMNLP 2026</strong>. The <a href="https://github.com/ShinJM-maker/PILAR">code</a> is available on GitHub.' },
     { date: "Sep 2026", html: '<a href="publications/admit.html">ADMIT</a> was accepted at <strong>NeurIPS 2026</strong> (Main, first author).' },

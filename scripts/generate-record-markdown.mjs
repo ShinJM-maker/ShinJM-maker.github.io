@@ -100,6 +100,14 @@ const projects = loadBrowserData("projects-data.js", "PROJECTS");
 
 const awards = [
   {
+    slug: "chatgpt-for-academic-researchers-research-grant",
+    title: "ChatGPT for Academic Researchers",
+    year: "2026",
+    organization: "OpenAI",
+    description: "Research Grant.",
+    source: ["_cv/cv.tex", "_src/pages/experience.html"]
+  },
+  {
     slug: "deputy-prime-minister-and-minister-of-education-award",
     title: "Deputy Prime Minister and Minister of Education Award",
     year: "2024",

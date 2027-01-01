@@ -1,6 +1,16 @@
 # Awards
 
-Total items: 7
+Total items: 8
+
+## ChatGPT for Academic Researchers
+
+- Year: 2026
+- Organization: OpenAI
+- Per-item Markdown: awards/chatgpt-for-academic-researchers-research-grant.md
+- Source: `_cv/cv.tex`, `_src/pages/experience.html`
+
+## Description
+Research Grant.
 
 ## Deputy Prime Minister and Minister of Education Award
 

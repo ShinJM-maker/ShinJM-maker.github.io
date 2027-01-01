@@ -4,7 +4,7 @@ This directory stores markdown copies of the achievements available in this repo
 
 - Publications: 17
 - Projects: 16
-- Awards: 7
+- Awards: 8
 - Patents: 5
 
 ## Category Files

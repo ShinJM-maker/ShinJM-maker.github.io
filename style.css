@@ -1427,11 +1427,25 @@ ul + .table-scroll {
 }
 
 .reflection-source {
-  margin-top: 1.7rem;
-  padding-top: 1rem;
+  margin: 1.7rem 0 0;
+  padding-top: 1.4rem;
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: 0.96rem;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.reflection-conversation {
+  display: block;
+  max-width: 480px;
+  margin: 1.2rem auto 1rem;
+  cursor: zoom-in;
+}
+
+.reflection-conversation img {
+  display: block;
+  width: 100%;
 }
 
 .reflection-papers {

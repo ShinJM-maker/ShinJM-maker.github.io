@@ -6,7 +6,7 @@
       <img class="hero-photo" src="profile_picture.png" alt="Portrait of Joongmin Shin" width="521" height="670" fetchpriority="high" />
       <div class="hero-summary">
         <p><strong>How can AI understand and reason over unstructured real-world data to meet human needs?</strong></p>
-        <p>I study how AI agents verify and reuse evidence from documents and videos.</p>
+        <p>I study how AI agents <a href="#current-research">verify and reuse evidence</a> from documents and videos.</p>
       </div>
       <div class="hero-links">
         <a class="btn btn-primary" href="{{links.cv}}" target="_blank" rel="noopener noreferrer">CV</a>
@@ -26,6 +26,25 @@
       <p class="selected-intro"><strong>Six papers</strong> across computer vision, natural language processing, and machine learning (2024&ndash;2026).</p>
 {{selectedPublications}}
       <p class="work-count">I was first author on five of these papers, including all four in 2026, and co-first author on StyleDFS. <a href="publications.html">All {{workCount}} works</a> ({{paperCount}} papers and {{thesisCount}} master&rsquo;s thesis).</p>
+    </section>
+
+    <section class="section current-research" id="current-research" aria-labelledby="current-title">
+      <h2 class="section-title" id="current-title">Current Research</h2>
+      <div class="research-direction">
+        <h3>Long-Video Understanding</h3>
+        <p>How can AI understand relationships between events over time?</p>
+        <div><a href="projects/video-curation-system.html">Video QA &rarr;</a></div>
+      </div>
+      <div class="research-direction">
+        <h3>Agent Memory &amp; Verification</h3>
+        <p>When should an agent trust, revise, or discard its memories?</p>
+        <div><a href="publications/admit.html">ADMIT</a> &middot; <a href="publications/pilar.html">PILAR</a></div>
+      </div>
+      <div class="research-direction">
+        <h3>Physical AI &amp; World Models <span>Long-term goal</span></h3>
+        <p>How can agents build and update structured representations of the world?</p>
+        <div><a href="about.html#research-vision">Vision &rarr;</a></div>
+      </div>
     </section>
 
     <section class="section vision" aria-labelledby="areas-title">
@@ -61,8 +80,8 @@
         <li>
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 7h8M8 11h3v6H8zM14 11h2m-2 3h2m-2 3h2"/></svg>
           <h3>Document AI</h3>
-          <p>How do we keep related evidence together across pages?</p>
-          <div><a href="publications/multidocfusion.html">Multimodal QA</a> &middot; 2024&ndash;26</div>
+          <p>How can we model dependencies among multimodal document elements?</p>
+          <div><a href="publications/m3docdep.html">Document parsing</a> &middot; 2024&ndash;26</div>
         </li>
         <li>
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="m10 7 5 3-5 3zM2 21h20m-7-2v4"/></svg>

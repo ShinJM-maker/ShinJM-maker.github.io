@@ -8,12 +8,27 @@ Total items: 16
 - Period: Jul 2025 - Present
 - Affiliation: Korea University
 - Group: Multimodal Reasoning & Document AI
+- Role: I lead the Video Curation System project at Korea University. I study how to select evidence for video questions and when an agent should revisit an answer it remembers.
 - Detail Page: projects/video-curation-system.html
 - Per-item Markdown: projects/video-curation-system.md
 - Source: `projects-data.js`
 
-## Description
-Developing a system that performs curation based on Video QA and RAG.
+## Research Question
+When does a later event change the answer to a question about a video?
+
+## Approach
+Imagine a package arriving at a loading dock. Someone later moves it to a shelf. The first clip answers “Where did the package arrive?” but can mislead someone asking “Where was it last seen?” We retrieve relevant clips from long videos and use their order to interpret what happened.
+
+## Workflow
+Ask a question about the video → Retrieve relevant clips → Interpret events in time order
+
+## Related Publications
+These papers on document QA inform how I think about evidence and memory in video.
+
+publications/admit.html, publications/pilar.html
+
+## Research Direction
+I’m exploring how an agent can distinguish a past observation from the current state of a scene. In the longer term, I want to study how a robot can tell when it needs to look again.
 
 ## DocGraph Copilot
 
@@ -21,14 +36,25 @@ Developing a system that performs curation based on Video QA and RAG.
 - Period: Jan 2025 - Present
 - Affiliation: Korea University
 - Group: Multimodal Reasoning & Document AI
-- Role: Research, Design, Development
-- Achievements: Accepted to EMNLP 2025 (Main) and CVPR 2026.
+- Role: I led the design and development of both chunking methods and was first author on MultiDocFusion and M3DocDep.
 - Detail Page: projects/docgraph-copilot.html
 - Per-item Markdown: projects/docgraph-copilot.md
 - Source: `projects-data.js`
 
-## Description
-Developed a novel multimodal chunking methodology for real-world industrial data. It is designed to chunk documents by converting their layout information into a hierarchical structure.
+## Research Question
+How can we recover the dependencies among text, tables, and figures in an industrial document?
+
+## Approach
+MultiDocFusion reconstructs a document’s section hierarchy from visual layout and text. With M3DocDep, we extended dependency parsing from words in a sentence to elements in a document. We use the resulting tree to group related material for retrieval, even across page boundaries.
+
+## Architecture
+publications/m3docdep.html
+
+## Related Publications
+publications/multidocfusion.html, publications/m3docdep.html
+
+## Industrial Application
+A manual may cover several models of the same machine. Returning the section heading alongside a procedure helps an engineer check whether it applies to the model at hand.
 
 ## Development of a Korean LLM & RAG Pipeline Specialized for the Science Domain
 
@@ -36,29 +62,53 @@ Developed a novel multimodal chunking methodology for real-world industrial data
 - Period: Feb 2024 - Dec 2024
 - Affiliation: Korea University
 - Group: Multimodal Reasoning & Document AI
-- Role: Data preprocessing and chunking methodology development.
-- Achievements: Publication at EMNLP 2024 (Industry Track) and 2 technology transfers.
+- Role: I led data preprocessing and the development of the document chunking method. I was co-first author on the StyleDFS paper.
 - Detail Page: projects/korean-llm-rag-science-domain.html
 - Per-item Markdown: projects/korean-llm-rag-science-domain.md
 - Source: `projects-data.js`
 
-## Description
-Developed a science domain-specialized Korean LLM & RAG pipeline.
+## Research Question
+How can engineers search Korean maintenance manuals without losing the context of a procedure?
 
-## LLM-Based Insurance Assistant 'Synerpeace' Pilot Project
+## Approach
+Our StyleDFS method uses the formatting of a document to identify headings, subsections, and lists. It groups passages with their parent headings before retrieval. An on-site language model then uses the retrieved passages to answer the engineer’s question.
+
+## Architecture
+publications/styledfs.html
+
+## Related Publications
+publications/styledfs.html
+
+## Industrial Impact
+The project led to two technology transfers. The system was designed for on-site use so that technical manuals could stay within the plant.
+
+## Synerpeace Pilot — Industrial Document QA
 
 - Slug: synerpeace-pilot
 - Period: Jul 2023 - Jan 2024
 - Affiliation: Korea University
 - Group: Multimodal Reasoning & Document AI
-- Role: AI model design and development.
-- Achievements: Awarded in Samsung Fire & Marine Insurance's Pilot Project and secured investment.
+- Role: I led the research and developed the model for the pilot with Samsung Fire & Marine Insurance.
 - Detail Page: projects/synerpeace-pilot.html
 - Per-item Markdown: projects/synerpeace-pilot.md
 - Source: `projects-data.js`
 
-## Description
-Developed 'Synerpeace', an LLM model-based application in collaboration with Samsung Fire & Marine Insurance.
+## Research Question
+How can staff find a rule in a long document and still see the conditions and exceptions that determine when it applies?
+
+## Approach
+We built an application that retrieves passages from industrial documents and uses a language model to answer staff questions. The pilot showed why retrieval needs to preserve the connections between a rule and its exceptions.
+
+## Workflow
+Staff question → Retrieve passages from industrial documents → Generate an answer from the passages
+
+## Related Publications
+The pilot informed my later work on how to divide documents for retrieval.
+
+publications/multidocfusion.html, publications/m3docdep.html
+
+## Industrial Impact
+During the pilot, staff spent about 40% less time searching documents manually. The project also received an award and secured investment.
 
 ## Development of an LLM-Based Multilingual Medical Consultation Service (Synapse)
 
@@ -82,14 +132,19 @@ Developed an LLM-based multilingual medical consultation chatbot and admin page.
 - Period: Aug 2025 - Jan 2026
 - Affiliation: Korea University (NC AI Consortium)
 - Group: Foundation Models and Adaptation
-- Role: Construction of the raw data processing pipeline, preprocessing, and evaluation.
-- Achievements: Consortium-scale multilingual foundation model contribution.
+- Role: I built the raw data processing pipeline, prepared data for training, and contributed to model evaluation.
 - Detail Page: projects/national-representative-k-ai-research-team.html
 - Per-item Markdown: projects/national-representative-k-ai-research-team.md
 - Source: `projects-data.js`
 
-## Description
-Selected for the National Foundation Model Project (K-AI Project / National Representative LLM Project). Participated as part of the NC AI Consortium in consortium-scale multilingual large language model development with major academic institutions, ETRI, and corporate partners.
+## Research Question
+How can we prepare multilingual data for a shared foundation model and evaluate its performance across languages?
+
+## Approach
+Korea University joined the NC AI Consortium for the National Foundation Model Project. University researchers worked with ETRI and industry partners on multilingual language models, from data preparation through post-training and evaluation.
+
+## Workflow
+Process multilingual source data → Prepare training inputs → Evaluate model outputs
 
 ## Ko-Gemma
 

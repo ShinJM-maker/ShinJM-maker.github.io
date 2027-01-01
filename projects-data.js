@@ -21,11 +21,17 @@ window.PROJECTS = [
     period: "Jul 2025 - Present",
     affiliation: "Korea University",
     group: "Multimodal Reasoning & Document AI",
-    cardSummary: "Video QA and RAG system for structured curation and grounded retrieval over long multimodal content.",
+    cardSummary: "Finding the moments in a long video that answer a question, including later events that change the answer.",
     cardChips: [
       { tone: "scope", text: "Video QA" }
     ],
-    description: "Developing a system that performs curation based on Video QA and RAG."
+    question: "When does a later event change the answer to a question about a video?",
+    description: "Imagine a package arriving at a loading dock. Someone later moves it to a shelf. The first clip answers “Where did the package arrive?” but can mislead someone asking “Where was it last seen?” We retrieve relevant clips from long videos and use their order to interpret what happened.",
+    role: "I lead the Video Curation System project at Korea University. I study how to select evidence for video questions and when an agent should revisit an answer it remembers.",
+    workflow: ["Ask a question about the video", "Retrieve relevant clips", "Interpret events in time order"],
+    related: ["admit", "pilar"],
+    relatedNote: "These papers on document QA inform how I think about evidence and memory in video.",
+    outlook: "I’m exploring how an agent can distinguish a past observation from the current state of a scene. In the longer term, I want to study how a robot can tell when it needs to look again."
   },
   {
     slug: "docgraph-copilot",
@@ -33,14 +39,17 @@ window.PROJECTS = [
     period: "Jan 2025 - Present",
     affiliation: "Korea University",
     group: "Multimodal Reasoning & Document AI",
-    cardSummary: "Structure-aware multimodal chunking pipeline for grounded retrieval and long-document QA.",
+    cardSummary: "Recovering relationships among text, figures, and tables so that retrieved passages retain their context.",
     cardChips: [
       { tone: "output", text: "EMNLP 2025" },
       { tone: "output", text: "CVPR 2026" }
     ],
-    description: "Developed a novel multimodal chunking methodology for real-world industrial data. It is designed to chunk documents by converting their layout information into a hierarchical structure.",
-    role: "Research, Design, Development",
-    achievements: "Accepted to EMNLP 2025 (Main) and CVPR 2026."
+    question: "How can we recover the dependencies among text, tables, and figures in an industrial document?",
+    description: "MultiDocFusion reconstructs a document’s section hierarchy from visual layout and text. With M3DocDep, we extended dependency parsing from words in a sentence to elements in a document. We use the resulting tree to group related material for retrieval, even across page boundaries.",
+    role: "I led the design and development of both chunking methods and was first author on MultiDocFusion and M3DocDep.",
+    architecture: "m3docdep",
+    related: ["multidocfusion", "m3docdep"],
+    application: "A manual may cover several models of the same machine. Returning the section heading alongside a procedure helps an engineer check whether it applies to the model at hand."
   },
   {
     slug: "korean-llm-rag-science-domain",
@@ -49,33 +58,37 @@ window.PROJECTS = [
     period: "Feb 2024 - Dec 2024",
     affiliation: "Korea University",
     group: "Multimodal Reasoning & Document AI",
-    cardSummary: "Korean LLM and RAG pipeline specialized for the science domain; led data preprocessing and chunking methodology development, producing an EMNLP 2024 Industry Track paper and 2 technology transfers.",
+    cardSummary: "Helping engineers search Korean technical manuals while keeping the original section structure intact.",
     cardChips: [
       { tone: "output", text: "EMNLP 2024 Industry" },
       { tone: "recognition", text: "2 Transfers" }
     ],
-    description: "Developed a science domain-specialized Korean LLM & RAG pipeline.",
-    role: "Data preprocessing and chunking methodology development.",
-    achievements: "Publication at EMNLP 2024 (Industry Track) and 2 technology transfers."
+    question: "How can engineers search Korean maintenance manuals without losing the context of a procedure?",
+    description: "Our StyleDFS method uses the formatting of a document to identify headings, subsections, and lists. It groups passages with their parent headings before retrieval. An on-site language model then uses the retrieved passages to answer the engineer’s question.",
+    role: "I led data preprocessing and the development of the document chunking method. I was co-first author on the StyleDFS paper.",
+    architecture: "styledfs",
+    related: ["styledfs"],
+    impact: "The project led to two technology transfers. The system was designed for on-site use so that technical manuals could stay within the plant."
   },
   {
     slug: "synerpeace-pilot",
-    title: "LLM-Based Insurance Assistant 'Synerpeace' Pilot Project",
+    title: "Synerpeace Pilot — Industrial Document QA",
     cardTitle: "Synerpeace Pilot",
     period: "Jul 2023 - Jan 2024",
     affiliation: "Korea University",
     group: "Multimodal Reasoning & Document AI",
     cardSummary: "A document QA pilot that helped staff find answers in long, complex documents.",
     cardChips: [
-      { tone: "partner", text: "Samsung Fire & Marine" },
+      { tone: "partner", text: "Samsung Fire & Marine Insurance" },
       { tone: "recognition", text: "~40% Search Time Reduction" }
     ],
-    need: "Reduce the time staff spend searching long documents for specific conditions and exceptions.",
-    problem: "Conditions, exceptions, and provenance were lost during retrieval.",
-    outcome: "~40% reduction in manual search time; motivated subsequent structure-aware retrieval research.",
-    description: "Developed 'Synerpeace', an LLM model-based application in collaboration with Samsung Fire & Marine Insurance.",
-    role: "AI model design and development.",
-    achievements: "Awarded in Samsung Fire & Marine Insurance's Pilot Project and secured investment."
+    question: "How can staff find a rule in a long document and still see the conditions and exceptions that determine when it applies?",
+    description: "We built an application that retrieves passages from industrial documents and uses a language model to answer staff questions. The pilot showed why retrieval needs to preserve the connections between a rule and its exceptions.",
+    role: "I led the research and developed the model for the pilot with Samsung Fire & Marine Insurance.",
+    workflow: ["Staff question", "Retrieve passages from industrial documents", "Generate an answer from the passages"],
+    related: ["multidocfusion", "m3docdep"],
+    relatedNote: "The pilot informed my later work on how to divide documents for retrieval.",
+    impact: "During the pilot, staff spent about 40% less time searching documents manually. The project also received an award and secured investment."
   },
   {
     slug: "multilingual-medical-synapse",
@@ -102,14 +115,15 @@ window.PROJECTS = [
     affiliation: "Korea University (NC AI Consortium)",
     cardAffiliation: "Korea University",
     group: "Foundation Models and Adaptation",
-    cardSummary: "Multilingual foundation model development as a national-level representative researcher, spanning data pipelines, post-training, and evaluation.",
+    cardSummary: "Building data pipelines and evaluating multilingual models with the NC AI Consortium.",
     cardChips: [
       { tone: "partner", text: "NC AI Consortium" },
       { tone: "recognition", text: "National Project" }
     ],
-    description: "Selected for the National Foundation Model Project (K-AI Project / National Representative LLM Project). Participated as part of the NC AI Consortium in consortium-scale multilingual large language model development with major academic institutions, ETRI, and corporate partners.",
-    role: "Construction of the raw data processing pipeline, preprocessing, and evaluation.",
-    achievements: "Consortium-scale multilingual foundation model contribution."
+    question: "How can we prepare multilingual data for a shared foundation model and evaluate its performance across languages?",
+    description: "Korea University joined the NC AI Consortium for the National Foundation Model Project. University researchers worked with ETRI and industry partners on multilingual language models, from data preparation through post-training and evaluation.",
+    role: "I built the raw data processing pipeline, prepared data for training, and contributed to model evaluation.",
+    workflow: ["Process multilingual source data", "Prepare training inputs", "Evaluate model outputs"]
   },
   {
     slug: "ko-gemma",

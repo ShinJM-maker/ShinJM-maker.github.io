@@ -21,12 +21,10 @@ window.SITE = {
   // Newest first. The home page shows the latest five milestones.
   news: [
     { date: "Jan 2027", html: '<a href="reflections/2026-in-review.html"><strong>2026 in Review</strong></a>' },
-    { date: "Dec 2026", html: 'ADMIT on <a href="https://arxiv.org/abs/2612.18217">arXiv</a> · <a href="https://github.com/ShinJM-maker/ADMIT">Code</a>' },
-    { date: "Oct 2026", html: '<a href="https://aclanthology.org/2026.findings-emnlp.128/">PILAR</a> published in <strong>Findings of EMNLP 2026</strong> · <a href="https://github.com/ShinJM-maker/PILAR">Code</a>' },
-    { date: "Sep 2026", html: '<a href="publications/admit.html">ADMIT</a> accepted at <strong>NeurIPS 2026</strong>' },
-    { date: "Aug 2026", html: '<a href="publications/pilar.html">PILAR</a> accepted to <strong>Findings of EMNLP 2026</strong>' },
-    { date: "Apr 2026", html: '<a href="publications/hikey.html">HiKEY</a> accepted at <strong>ACL 2026</strong> (Oral)' },
-    { date: "Feb 2026", html: '<a href="publications/m3docdep.html">M3DocDep</a> accepted at <strong>CVPR 2026</strong>' },
+    { date: "Dec 2026", publication: "admit" },
+    { date: "Oct 2026", publication: "pilar" },
+    { date: "Apr 2026", publication: "hikey" },
+    { date: "Feb 2026", publication: "m3docdep" },
     { date: "Aug 2025", html: '<a href="publications/multidocfusion.html">MultiDocFusion</a> accepted at <strong>EMNLP 2025</strong>' },
     { date: "Aug 2025", html: 'Joined the National Representative <strong>K-AI Research Team</strong> with NC AI' },
     { date: "Oct 2024", html: '<a href="publications/styledfs.html">StyleDFS</a> accepted at <strong>EMNLP 2024 Industry</strong>' }
@@ -34,16 +32,16 @@ window.SITE = {
 
   selectedResearch: [
     { slug: "admit", question: "Which answers should an agent remember?" },
-    { slug: "pilar", question: "Which page supports each claim?" },
+    { slug: "pilar", question: "How can we connect multimodal evidence to its original sources?" },
     { slug: "hikey", question: "How can document structure guide retrieval?" },
-    { slug: "m3docdep", question: "What links evidence across documents?" },
+    { slug: "m3docdep", question: "How can dependency parsing extend from sentences to documents?" },
     { slug: "multidocfusion", question: "How can page layout guide document chunking?" },
     { slug: "styledfs", question: "How can engineers query plant manuals on site?" }
   ],
 
   selectedProjects: [
-    { slug: "docgraph-copilot", text: "DocGraph uses page layouts to keep tables, figures and text connected in industrial documents." },
-    { slug: "video-curation-system", text: "This system retrieves clips from long videos to answer questions about what happened and when." },
+    { slug: "docgraph-copilot", text: "We model dependencies among document elements so a retrieved passage keeps the context that gives it meaning." },
+    { slug: "video-curation-system", text: "I study how an agent can find a relevant moment in a long video and tell whether a later event changes the answer." },
     { slug: "national-representative-k-ai-research-team", text: "I worked with the NC AI consortium to develop multilingual language models." }
   ],
 
@@ -62,7 +60,5 @@ window.SITE = {
     "publications/under-review-executable-plan-representation.html": "../publications.html",
     "publications/under-review-consumed-evidence-audit.html": "../publications.html",
     "publications/under-review-error-propagation.html": "../publications.html"
-  },
-
-  researchDirections: "Current research directions include actionable ontologies for multimodal agent memory, video-structured memory for long-horizon reasoning, and planning over structured world representations."
+  }
 };

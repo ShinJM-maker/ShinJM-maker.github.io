@@ -5,14 +5,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Development of a Korean LLM &amp; RAG Pipeline Specialized for the Science Domain | Joongmin Shin</title>
-  <meta name="description" content="Developed a science domain-specialized Korean LLM &amp; RAG pipeline. Data preprocessing and chunking methodology development. Publication at EMNLP 2024 (Industry…" />
+  <meta name="description" content="How can engineers search Korean maintenance manuals without losing the context of a procedure?" />
   <link rel="canonical" href="https://shinjm-maker.github.io/projects/korean-llm-rag-science-domain.html" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Development of a Korean LLM &amp; RAG Pipeline Specialized for the Science Domain | Joongmin Shin" />
-  <meta property="og:description" content="Developed a science domain-specialized Korean LLM &amp; RAG pipeline. Data preprocessing and chunking methodology development. Publication at EMNLP 2024 (Industry…" />
+  <meta property="og:description" content="How can engineers search Korean maintenance manuals without losing the context of a procedure?" />
   <meta property="og:url" content="https://shinjm-maker.github.io/projects/korean-llm-rag-science-domain.html" />
-  <meta property="og:image" content="https://shinjm-maker.github.io/profile_picture.png" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://shinjm-maker.github.io/paper_figure/thumbs/styledfs.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#8c1515" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -48,16 +48,32 @@
       <div class="detail-meta"><p>Feb 2024 - Dec 2024 · Korea University</p></div>
       <p class="tags"><span class="tag tag-accent">EMNLP 2024 Industry</span><span class="tag tag-accent">2 Transfers</span></p>
       <section class="detail-section">
-        <h2>Description</h2>
-        <p>Developed a science domain-specialized Korean LLM &amp; RAG pipeline.</p>
+        <h2>Research Question</h2>
+        <p>How can engineers search Korean maintenance manuals without losing the context of a procedure?</p>
       </section>
       <section class="detail-section">
-        <h2>Role</h2>
-        <p>Data preprocessing and chunking methodology development.</p>
+        <h2>Approach</h2>
+        <p>Our StyleDFS method uses the formatting of a document to identify headings, subsections, and lists. It groups passages with their parent headings before retrieval. An on-site language model then uses the retrieved passages to answer the engineer’s question.</p>
       </section>
       <section class="detail-section">
-        <h2>Achievements</h2>
-        <p>Publication at EMNLP 2024 (Industry Track) and 2 technology transfers.</p>
+        <h2>My Contribution</h2>
+        <p>I led data preprocessing and the development of the document chunking method. I was co-first author on the StyleDFS paper.</p>
+      </section>
+      <section class="detail-section">
+        <h2>Architecture</h2>
+
+      <figure class="paper-figure">
+        <a href="../paper_figure/StyleDFS_architecture.pdf" target="_blank" rel="noopener noreferrer"><img src="../paper_figure/thumbs/styledfs.jpg" alt="Framework for an intelligent predictive maintenance system: documents are converted to HTML, chunked with StyleDFS, and stored in a database; the instruction-tuned model uses the retrieved chunks to answer user queries" /></a>
+        <figcaption>Framework for an intelligent predictive maintenance system: documents are converted to HTML, chunked with StyleDFS, and stored in a database; the instruction-tuned model uses the retrieved chunks to answer user queries — click to open the full-resolution figure.</figcaption>
+      </figure>
+      </section>
+      <section class="detail-section">
+        <h2>Related Publications</h2>
+        <ul class="related-papers"><li><a href="../publications/styledfs.html">StyleDFS</a> <span>EMNLP 2024 (Industry Track)</span></li></ul>
+      </section>
+      <section class="detail-section">
+        <h2>Industrial Impact</h2>
+        <p>The project led to two technology transfers. The system was designed for on-site use so that technical manuals could stay within the plant.</p>
       </section>
       <nav class="pager" aria-label="Project navigation">
         <a href="docgraph-copilot.html"><span>Previous</span>DocGraph Copilot</a>

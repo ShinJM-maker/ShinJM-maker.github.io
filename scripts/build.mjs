@@ -71,6 +71,12 @@ const firstAuthorVenues = [...new Set(firstAuthorTop.map(p => venueShort(p.venue
 const detailPubs = PUBLICATIONS.filter(p => !p.noDetail);
 const pubBySlug = Object.fromEntries(PUBLICATIONS.map(p => [p.slug, p]));
 
+function publication(slug) {
+  const pub = pubBySlug[slug];
+  if (!pub) throw new Error(`Unknown publication: ${slug}`);
+  return pub;
+}
+
 // Paper figures get a small JPEG thumbnail for list pages and link previews.
 // Papers without an architecture figure can set `cardImage` (e.g. a venue logo) for list pages.
 function thumbnailFor(pub) {
@@ -246,17 +252,28 @@ function pubCitation(pub, up) {
         </li>`;
 }
 
+function newsContent(item) {
+  if (!item.publication) return item.html;
+  const pub = publication(item.publication);
+  const venue = [venueShort(pub.venue), venueKind(pub.venue) === "Findings" ? "Findings" : "", pub.highlight]
+    .filter(Boolean).map(esc).join(" ");
+  const parts = [`<a href="publications/${pub.slug}.html"><strong>${esc(shortName(pub))}</strong></a>`, venue];
+  if (pub.codeUrl) {
+    parts.push(`<a href="${esc(pub.paperUrl)}">Paper</a>`, `<a href="${esc(pub.codeUrl)}">Code</a>`);
+  }
+  return parts.join(" · ");
+}
+
 const components = {
   news() {
     return `      <ol class="news">
-${SITE.news.slice(0, 5).map(item => `        <li><span class="news-date">${esc(item.date)}</span><p>${item.html}</p></li>`).join("\n")}
+${SITE.news.slice(0, 5).map(item => `        <li><span class="news-date">${esc(item.date)}</span><p>${newsContent(item)}</p></li>`).join("\n")}
       </ol>`;
   },
 
   selectedPublications() {
     return SITE.selectedResearch.map(({ slug, question }) => {
-      const pub = pubBySlug[slug];
-      if (!pub) throw new Error(`Unknown selected publication: ${slug}`);
+      const pub = publication(slug);
       const track = venueKind(pub.venue);
       const label = track === "Main" ? "" : esc(track.replace(/ Track$/, ""));
       const highlight = pub.highlight ? `<strong>${esc(pub.highlight)}</strong>` : "";
@@ -324,7 +341,6 @@ ${SITE.patents.map(p => `        <li>
           <p class="cite-meta">${esc(p.meta)}</p>
         </li>`).join("\n")}
       </ul>
-      <p class="section-lede">${esc(SITE.researchDirections)}</p>
     </section>`;
   },
 
@@ -359,12 +375,7 @@ function projectCard(project) {
   return `        <a class="card" href="projects/${project.slug}.html">
           <span class="card-meta">${esc(project.period)}</span>
           <h3 class="card-title">${esc(project.cardTitle || project.title)}</h3>
-          <p class="card-text">${esc(project.cardSummary || project.description || "")}</p>${project.need ? `
-          <dl class="card-story">
-            <div><dt>Need</dt><dd>${esc(project.need)}</dd></div>
-            <div><dt>Research problem</dt><dd>${esc(project.problem)}</dd></div>
-            <div><dt>Outcome</dt><dd>${esc(project.outcome)}</dd></div>
-          </dl>` : ""}
+          <p class="card-text">${esc(project.cardSummary || project.description || "")}</p>
           <span class="tags">${chips(project)}</span>
         </a>`;
 }
@@ -476,19 +487,22 @@ function prevNext(list, index, base, label) {
       </nav>`;
 }
 
+function paperFigure(pub, thumb) {
+  if (!pub.figure?.path) return "";
+  return `
+      <figure class="paper-figure">
+        <a href="../${encodePath(pub.figure.sourcePdf || pub.figure.path)}" target="_blank" rel="noopener noreferrer"><img src="../${encodePath(thumb)}" alt="${esc(pub.figure.caption || "Architecture")}" /></a>
+        <figcaption>${esc(pub.figure.caption || "Architecture")} — click to open the full-resolution figure.</figcaption>
+      </figure>`;
+}
+
 detailPubs.forEach((pub, index) => {
   const title = pub.detailTitle || pub.title;
   const thumb = thumbnailFor(pub);
   const badge = pub.venueBadge?.path
     ? `<img class="venue-badge" src="../${encodePath(pub.venueBadge.path)}" alt="${esc(pub.venueBadge.alt || "Venue badge")}" />`
     : "";
-  const figure = pub.figure?.path
-    ? `
-      <figure class="paper-figure">
-        <a href="../${encodePath(pub.figure.sourcePdf || pub.figure.path)}" target="_blank" rel="noopener noreferrer"><img src="../${encodePath(thumb)}" alt="${esc(pub.figure.caption || "Architecture")}" /></a>
-        <figcaption>${esc(pub.figure.caption || "Architecture")} — click to open the full-resolution figure.</figcaption>
-      </figure>`
-    : "";
+  const figure = paperFigure(pub, thumb);
   const keywords = pub.keywords?.length ? `\n      <p class="tags">${pub.keywords.map(k => `<span class="tag">${esc(k)}</span>`).join("")}</p>` : "";
   const body = `    <article class="detail">
       <p class="kicker"><a href="../publications.html">Publications</a> / ${esc(pub.category)}</p>
@@ -526,24 +540,41 @@ ${prevNext(detailPubs, index, "publications.html", "Publication")}
   (pub.legacySlugs || []).forEach(alias => write(`publications/${alias}.html`, redirect(`${pub.slug}.html`)));
 });
 
+function relatedPapers(project) {
+  if (!project.related?.length) return "";
+  const links = project.related.map(slug => {
+    const pub = publication(slug);
+    return `<li><a href="../publications/${pub.slug}.html">${esc(shortName(pub))}</a> <span>${esc(pub.venue)}</span></li>`;
+  });
+  const note = project.relatedNote ? `<p>${esc(project.relatedNote)}</p>` : "";
+  return `${note}<ul class="related-papers">${links.join("")}</ul>`;
+}
+
 PROJECTS.forEach((project, index) => {
+  const figure = project.architecture && publication(project.architecture);
+  const thumb = figure && thumbnailFor(figure);
+  const paragraph = text => text && `<p>${esc(text)}</p>`;
   const sections = [
-    ["Need", project.need],
-    ["Research Problem", project.problem],
-    ["Outcome", project.outcome],
-    ["Description", project.description || "Not specified yet."],
-    ["Role", project.role],
-    ["Tools Used", project.tools],
-    ["Achievements", project.achievements]
-  ].filter(([, text]) => text);
+    ["Research Question", paragraph(project.question)],
+    [project.question ? "Approach" : "Description", paragraph(project.description)],
+    [project.question ? "My Contribution" : "Role", paragraph(project.role)],
+    ["Tools Used", paragraph(project.tools)],
+    ["Architecture", figure && paperFigure(figure, thumb)],
+    ["Workflow", project.workflow && `<ol class="project-flow">${project.workflow.map(step => `<li>${esc(step)}</li>`).join("")}</ol>`],
+    ["Related Publications", relatedPapers(project)],
+    ["Industrial Application", paragraph(project.application)],
+    ["Industrial Impact", paragraph(project.impact)],
+    ["Research Direction", paragraph(project.outlook)],
+    ["Achievements", paragraph(project.achievements)]
+  ].filter(([, html]) => html);
   const body = `    <article class="detail">
       <p class="kicker"><a href="../projects.html">Projects</a> / ${esc(project.group)}</p>
       <h1 class="detail-title">${esc(project.title)}</h1>
       <div class="detail-meta"><p>${[project.period, project.affiliation].filter(Boolean).map(esc).join(" · ")}</p></div>
       <p class="tags">${chips({ ...project, cardAffiliation: null, affiliation: null })}</p>
-${sections.map(([heading, text]) => `      <section class="detail-section">
+${sections.map(([heading, html]) => `      <section class="detail-section">
         <h2>${heading}</h2>
-        <p>${esc(text)}</p>
+        ${html}
       </section>`).join("\n")}
 ${prevNext(PROJECTS, index, "projects.html", "Project")}
     </article>`;
@@ -552,7 +583,8 @@ ${prevNext(PROJECTS, index, "projects.html", "Project")}
     active: "projects",
     type: "article",
     title: `${project.title} | ${SITE.name}`,
-    description: truncate(stripTags([project.description, project.role, project.achievements].filter(Boolean).join(" "))),
+    description: project.question || truncate(stripTags([project.description, project.role, project.achievements].filter(Boolean).join(" "))),
+    image: thumb,
     body
   }));
 });

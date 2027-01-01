@@ -1,14 +1,27 @@
-# LLM-Based Insurance Assistant 'Synerpeace' Pilot Project
+# Synerpeace Pilot — Industrial Document QA
 
 - Type: Project
 - Slug: synerpeace-pilot
 - Period: Jul 2023 - Jan 2024
 - Affiliation: Korea University
 - Group: Multimodal Reasoning & Document AI
-- Role: AI model design and development.
-- Achievements: Awarded in Samsung Fire & Marine Insurance's Pilot Project and secured investment.
+- Role: I led the research and developed the model for the pilot with Samsung Fire & Marine Insurance.
 - Detail Page: projects/synerpeace-pilot.html
 - Source: `projects-data.js`
 
-## Description
-Developed 'Synerpeace', an LLM model-based application in collaboration with Samsung Fire & Marine Insurance.
+## Research Question
+How can staff find a rule in a long document and still see the conditions and exceptions that determine when it applies?
+
+## Approach
+We built an application that retrieves passages from industrial documents and uses a language model to answer staff questions. The pilot showed why retrieval needs to preserve the connections between a rule and its exceptions.
+
+## Workflow
+Staff question → Retrieve passages from industrial documents → Generate an answer from the passages
+
+## Related Publications
+The pilot informed my later work on how to divide documents for retrieval.
+
+publications/multidocfusion.html, publications/m3docdep.html
+
+## Industrial Impact
+During the pilot, staff spent about 40% less time searching documents manually. The project also received an award and secured investment.

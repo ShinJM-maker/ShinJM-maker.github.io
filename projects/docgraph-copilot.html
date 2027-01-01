@@ -5,14 +5,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>DocGraph Copilot | Joongmin Shin</title>
-  <meta name="description" content="Developed a novel multimodal chunking methodology for real-world industrial data. It is designed to chunk documents by converting their layout information into…" />
+  <meta name="description" content="How can we recover the dependencies among text, tables, and figures in an industrial document?" />
   <link rel="canonical" href="https://shinjm-maker.github.io/projects/docgraph-copilot.html" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="DocGraph Copilot | Joongmin Shin" />
-  <meta property="og:description" content="Developed a novel multimodal chunking methodology for real-world industrial data. It is designed to chunk documents by converting their layout information into…" />
+  <meta property="og:description" content="How can we recover the dependencies among text, tables, and figures in an industrial document?" />
   <meta property="og:url" content="https://shinjm-maker.github.io/projects/docgraph-copilot.html" />
-  <meta property="og:image" content="https://shinjm-maker.github.io/profile_picture.png" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://shinjm-maker.github.io/paper_figure/thumbs/m3docdep.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#8c1515" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -48,16 +48,32 @@
       <div class="detail-meta"><p>Jan 2025 - Present · Korea University</p></div>
       <p class="tags"><span class="tag tag-accent">EMNLP 2025</span><span class="tag tag-accent">CVPR 2026</span></p>
       <section class="detail-section">
-        <h2>Description</h2>
-        <p>Developed a novel multimodal chunking methodology for real-world industrial data. It is designed to chunk documents by converting their layout information into a hierarchical structure.</p>
+        <h2>Research Question</h2>
+        <p>How can we recover the dependencies among text, tables, and figures in an industrial document?</p>
       </section>
       <section class="detail-section">
-        <h2>Role</h2>
-        <p>Research, Design, Development</p>
+        <h2>Approach</h2>
+        <p>MultiDocFusion reconstructs a document’s section hierarchy from visual layout and text. With M3DocDep, we extended dependency parsing from words in a sentence to elements in a document. We use the resulting tree to group related material for retrieval, even across page boundaries.</p>
       </section>
       <section class="detail-section">
-        <h2>Achievements</h2>
-        <p>Accepted to EMNLP 2025 (Main) and CVPR 2026.</p>
+        <h2>My Contribution</h2>
+        <p>I led the design and development of both chunking methods and was first author on MultiDocFusion and M3DocDep.</p>
+      </section>
+      <section class="detail-section">
+        <h2>Architecture</h2>
+
+      <figure class="paper-figure">
+        <a href="../paper_figure/M3DocDep_architecture.pdf" target="_blank" rel="noopener noreferrer"><img src="../paper_figure/thumbs/m3docdep.jpg" alt="M3DocDep architecture" /></a>
+        <figcaption>M3DocDep architecture — click to open the full-resolution figure.</figcaption>
+      </figure>
+      </section>
+      <section class="detail-section">
+        <h2>Related Publications</h2>
+        <ul class="related-papers"><li><a href="../publications/multidocfusion.html">MultiDocFusion</a> <span>EMNLP 2025 (Main)</span></li><li><a href="../publications/m3docdep.html">M3DocDep</a> <span>CVPR 2026 (Main)</span></li></ul>
+      </section>
+      <section class="detail-section">
+        <h2>Industrial Application</h2>
+        <p>A manual may cover several models of the same machine. Returning the section heading alongside a procedure helps an engineer check whether it applies to the model at hand.</p>
       </section>
       <nav class="pager" aria-label="Project navigation">
         <a href="video-curation-system.html"><span>Previous</span>Video Curation System</a>

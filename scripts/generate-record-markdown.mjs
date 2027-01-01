@@ -208,6 +208,20 @@ for (const publication of publications) {
   writeMarkdown(dirPath, `${publication.slug}.md`, lines);
 }
 
+function projectSections(project) {
+  const papers = project.related?.map(slug => `publications/${slug}.html`).join(", ");
+  return [
+    ["Research Question", project.question],
+    [project.question ? "Approach" : "Description", project.description],
+    ["Architecture", project.architecture && `publications/${project.architecture}.html`],
+    ["Workflow", project.workflow?.join(" → ")],
+    ["Related Publications", [project.relatedNote, papers].filter(Boolean).join("\n\n")],
+    ["Industrial Application", project.application],
+    ["Industrial Impact", project.impact],
+    ["Research Direction", project.outlook]
+  ];
+}
+
 for (const project of projects) {
   const dirPath = path.join(outputDir, "projects");
   const lines = buildItemMarkdown(
@@ -224,7 +238,7 @@ for (const project of projects) {
       ["Detail Page", `projects/${project.slug}.html`],
       ["Source", "`projects-data.js`"]
     ],
-    [["Description", project.description]]
+    projectSections(project)
   );
 
   writeMarkdown(dirPath, `${project.slug}.md`, lines);
@@ -327,7 +341,7 @@ for (const project of projects) {
       ["Per-item Markdown", `projects/${project.slug}.md`],
       ["Source", "`projects-data.js`"]
     ],
-    [["Description", project.description]]
+    projectSections(project)
   );
 }
 

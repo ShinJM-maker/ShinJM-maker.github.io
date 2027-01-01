@@ -432,7 +432,7 @@ const PAGES = [
     active: "writing",
     image: "reflections/2026-research-highlights.png",
     type: "article",
-    title: `Four Papers, One Question | 2026 in Review | ${SITE.name}`,
+    title: `From Dependency Parsing to Agent Memory | 2026 in Review | ${SITE.name}`,
     description: "Joongmin Shin reflects on four papers that grew out of work with industrial documents and the questions he’s taking into video understanding."
   },
   {

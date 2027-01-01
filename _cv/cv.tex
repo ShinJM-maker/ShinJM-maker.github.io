@@ -59,14 +59,18 @@
   \end{center}
 }
 
-% Honors table with a location column wide enough to keep institution names on one line.
+% Share the row width between the award and its right-aligned institution.
 \renewenvironment{cvhonors}{%
   \vspace{\acvSectionContentTopSkip}
   \vspace{-2mm}
   \begin{center}
     \setlength\tabcolsep{0pt}
     \setlength{\extrarowheight}{0pt}
-    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} C{1.5cm} L{\textwidth - 5.1cm} R{3.6cm}}
+    \renewcommand*{\cvhonor}[4]{%
+      \honordatestyle{##4} & \honorpositionstyle{##1}, \honortitlestyle{##2}%
+      \hfill\mbox{\honorlocationstyle{##3}} \\
+    }
+    \begin{tabular*}{\textwidth}{C{1.5cm} m{\textwidth - 1.5cm}}
 }{%
     \end{tabular*}
   \end{center}
@@ -144,12 +148,12 @@ My publication list covers \textbf{17 works} (16 conference and journal papers a
 \cvpub
   {\href{https://neurips.cc/virtual/2026/poster/155533}{ADMIT: Support-Gated Memory-Write Admission for Document QA Agents}}
   {\me,\enskip Gyuho Shim,\enskip Hyeonseok Moon,\enskip Jaehyung Seo}
-  {\venue{NeurIPS 2026}{Conference on Neural Information Processing Systems}{Main}\enskip\textbar\enskip\cvlink{https://github.com/ShinJM-maker/ADMIT}{Code}}
+  {\venue{NeurIPS 2026}{Conference on Neural Information Processing Systems}{Main}}
 
 \cvpub
   {\href{https://aclanthology.org/2026.findings-emnlp.128/}{PILAR: A Page-Grounded Unified Evidence Representation via an Entity-Linked Assertion Graph for Open-Domain QA Agents over Multimodal Document Corpora}}
   {\me,\enskip Gyuho Shim,\enskip Jung-Hun Lee,\enskip Jaehyung Seo}
-  {\venue{EMNLP 2026}{Conference on Empirical Methods in Natural Language Processing}{Findings}\enskip\textbar\enskip\cvlink{https://github.com/ShinJM-maker/PILAR}{Code}}
+  {\venue{EMNLP 2026}{Conference on Empirical Methods in Natural Language Processing}{Findings}}
 
 \cvpub
   {\href{https://aclanthology.org/2026.acl-long.818/}{HiKEY: Hierarchical Multimodal Retrieval for Open-Domain Document Question Answering}}
@@ -361,12 +365,12 @@ My publication list covers \textbf{17 works} (16 conference and journal papers a
 \cvpub
   {\href{https://neurips.cc/virtual/2026/poster/155533}{ADMIT: Support-Gated Memory-Write Admission for Document QA Agents}}
   {\me,\enskip Gyuho Shim,\enskip Hyeonseok Moon,\enskip Jaehyung Seo}
-  {\venue{NeurIPS 2026}{Conference on Neural Information Processing Systems}{Main}\enskip\textbar\enskip\cvlink{https://github.com/ShinJM-maker/ADMIT}{Code}}
+  {\venue{NeurIPS 2026}{Conference on Neural Information Processing Systems}{Main}}
 
 \cvpub
   {\href{https://aclanthology.org/2026.findings-emnlp.128/}{PILAR: A Page-Grounded Unified Evidence Representation via an Entity-Linked Assertion Graph for Open-Domain QA Agents over Multimodal Document Corpora}}
   {\me,\enskip Gyuho Shim,\enskip Jung-Hun Lee,\enskip Jaehyung Seo}
-  {\venue{EMNLP 2026}{Conference on Empirical Methods in Natural Language Processing}{Findings}\enskip\textbar\enskip\cvlink{https://github.com/ShinJM-maker/PILAR}{Code}}
+  {\venue{EMNLP 2026}{Conference on Empirical Methods in Natural Language Processing}{Findings}}
 
 \cvpub
   {\href{https://aclanthology.org/2026.acl-long.818/}{HiKEY: Hierarchical Multimodal Retrieval for Open-Domain Document Question Answering}}

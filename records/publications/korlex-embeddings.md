@@ -15,7 +15,7 @@
 - Detail Page: publications/korlex-embeddings.html
 - Source: `publications-data.js`
 
-## Abstract
+## Summary
 This paper maps KorLex lexical knowledge into vector space to inject graph-aware semantics into representation learning. The approach improves lexical similarity behavior compared with purely distributional baselines.
 
 ## Contribution

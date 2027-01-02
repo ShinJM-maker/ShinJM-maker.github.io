@@ -528,6 +528,17 @@ sup {
   height: 52px;
 }
 
+/* The venue is also printed in text. Fetch its decorative logo only when visible. */
+@media (min-width: 761px) {
+  .research-row .venue-badge {
+    background-image: var(--venue-logo);
+    background-position: center;
+    background-size: contain;
+    background-origin: content-box;
+    background-repeat: no-repeat;
+  }
+}
+
 .research-row h3 {
   grid-column: 2;
   font-size: 1.12rem;
@@ -1006,6 +1017,18 @@ sup {
   margin-top: 0.2rem;
   color: var(--faint);
   font-size: 0.87rem;
+}
+
+.cite-meta time,
+.detail-meta time {
+  white-space: nowrap;
+}
+
+.detail-meta p,
+.detail-authors,
+.cite-authors,
+.pub-authors {
+  text-wrap: pretty;
 }
 
 /* ── Projects ───────────────────────────────────────────────────────────── */
@@ -2047,11 +2070,13 @@ ul + .table-scroll {
   .nav-toggle,
   .btn,
   .bibtex-copy,
+  .page-toc a,
   .pub-links a {
     min-height: 44px;
     min-width: 44px;
   }
 
+  .page-toc a,
   .pub-links a {
     display: inline-flex;
     align-items: center;

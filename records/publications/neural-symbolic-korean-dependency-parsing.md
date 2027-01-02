@@ -10,10 +10,11 @@
 - Role: First Author
 - Status: Published
 - Keywords: dependency parsing, neural-symbolic, Korean NLP
+- Paper URL: https://www.dbpia.co.kr/journal/detail?nodeId=T16718895
 - Detail Page: publications/neural-symbolic-korean-dependency-parsing.html
 - Source: `publications-data.js`
 
-## Abstract
+## Summary
 Proposed and analyzed a novel neural-symbolic model that controls final probability values based on additional linguistic knowledge to overcome the limitations of overfitting and data scarcity issues arising from deep learning's dependence on datasets.
 
 ## Contribution

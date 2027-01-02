@@ -9,10 +9,12 @@
 - Role: Co-Author
 - Status: Published
 - Keywords: table QA, generalization, evaluation
+- Paper URL: https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11224106
+- Pages: 365–367
 - Detail Page: publications/korean-table-mrc-generalization.html
 - Source: `publications-data.js`
 
-## Abstract
+## Summary
 Identified the limitations of existing tabular machine reading comprehension models in domain generalization through cross-validation, highlighting the importance of constructing tabular datasets across diverse domains.
 
 ## Contribution

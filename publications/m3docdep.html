@@ -13,6 +13,7 @@
   <meta property="og:url" content="https://shinjm-maker.github.io/publications/m3docdep.html" />
   <meta property="og:image" content="https://shinjm-maker.github.io/paper_figure/thumbs/m3docdep.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://shinjm-maker.github.io/paper_figure/thumbs/m3docdep.jpg" />
   <meta name="theme-color" content="#8c1515" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -57,19 +58,19 @@
     <article class="detail">
       <p class="kicker"><a href="../publications.html">Publications</a> / Top Conferences</p>
       <h1 class="detail-title">M3DocDep: Multi-modal, Multi-page, Multi-document Dependency Chunking with Large Vision-Language Models</h1>
-      <div class="detail-meta"><img class="venue-badge" src="../Venue/CVPR2026.png" alt="CVPR 2026 Main venue badge" /><p><span class="pub-venue">CVPR 2026</span> · <strong>Main</strong> · Published <time datetime="2026-06">Jun 2026</time></p></div>
+      <div class="detail-meta"><img class="venue-badge" src="../assets/optimized/m3docdep.webp" alt="" /><p><span class="pub-venue">CVPR 2026</span> · <strong>Main</strong> · Published <time datetime="2026-06">Jun 2026</time></p></div>
       <p class="detail-authors"><strong>Joongmin Shin*</strong>, Jeongbae Park, Jaehyung Seo, Heuiseok Lim</p>
       <p class="pub-links"><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Shin_M3DocDep_Multi-modal_Multi-page_Multi-document_Dependency_Chunking_with_Large_Vision-Language_Models_CVPR_2026_paper.html" target="_blank" rel="noopener noreferrer">Paper</a><a href="https://doi.org/10.1109/CVPR54509.2026.01550" target="_blank" rel="noopener noreferrer">DOI</a><a href="https://arxiv.org/abs/2605.18774" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://shinjm-maker.github.io/M3DocDep/" target="_blank" rel="noopener noreferrer">Project</a></p>
       <section class="detail-section">
         <h2>Key Contribution</h2>
-        <p>LVLM-based dependency chunking that reconstructs cross-page structure for long-document retrieval and QA.</p>
+        <p>We extended dependency parsing from words in a sentence to multimodal elements in a document, recovering dependencies even across pages.</p>
       </section>
       <figure class="paper-figure">
         <a href="../paper_figure/M3DocDep_architecture.pdf" target="_blank" rel="noopener noreferrer"><img src="../paper_figure/thumbs/m3docdep.jpg" alt="M3DocDep architecture" /></a>
         <figcaption>M3DocDep architecture — click to open the full-resolution figure.</figcaption>
       </figure>
       <section class="detail-section">
-        <h2>Abstract</h2>
+        <h2>Summary</h2>
         <p>In long, multi-page industrial documents, retrieval-augmented generation (RAG) depends heavily on whether chunk boundaries follow the document’s true structure. Existing text-centric chunkers and generative hierarchy parsers often miss cross-page parent–child relations, figure/table–caption bindings, and boundary cues, which leads to fragmented or redundant chunks and degrades both retrieval and answer quality. We propose M3DocDep, an LVLM-based pipeline that first recovers block-level dependencies and then constructs chunks along the recovered document tree. The pipeline uses SharedDet as a common DP+OCR preprocessing layer, extracts multi-modal block embeddings with boundary-aware SoftROI pooling, scores candidate parent–child edges with a biaffine head, decodes a globally valid dependency tree with MST constraints, and builds tree-guided chunks annotated with section paths and page ranges. Under a shared-block evaluation protocol, M3DocDep improves STEDS by +28.5–39.6% on DHP benchmarks, retrieval nDCG by +1.1–15.3%, and QA ANLS by +4.5–15.3% on corpus-level RAG benchmarks. These results show that recovering document dependencies before chunking yields more coherent retrieval units for long, multi-page multi-modal documents.</p>
       </section>
       <section class="detail-section">

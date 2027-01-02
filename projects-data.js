@@ -2,14 +2,17 @@
 // After editing, run `node scripts/build.mjs` to regenerate the pages.
 window.PROJECT_GROUPS = [
   {
-    name: "Multimodal Reasoning & Document AI"
+    name: "Multimodal Reasoning & Document AI",
+    navLabel: "Multimodal & Document AI"
   },
   {
     name: "Foundation Models and Adaptation",
+    navLabel: "Foundation Models",
     intro: "In parallel with my research on multimodal evidence systems, I contributed to Korean and multilingual foundation models across academic, industrial, and consortium settings, including the Adapter-based architecture introduced in Exobrain WiseQA that grounded my later work on structured evidence."
   },
   {
     name: "Additional Projects",
+    navLabel: "Additional Projects",
     intro: "Earlier applied AI collaborations spanning Korean speech, education, and geoscience."
   }
 ];
@@ -80,7 +83,7 @@ window.PROJECTS = [
     cardSummary: "A document QA pilot that helped staff find answers in long, complex documents.",
     cardChips: [
       { tone: "partner", text: "Samsung Fire & Marine Insurance" },
-      { tone: "recognition", text: "~40% Search Time Reduction" }
+      { tone: "recognition", text: "~40% Less Manual Search Time" }
     ],
     question: "How can staff find a rule in a long document and still see the conditions and exceptions that determine when it applies?",
     description: "We built an application that retrieves passages from industrial documents and uses a language model to answer staff questions. The pilot showed why retrieval needs to preserve the connections between a rule and its exceptions.",
@@ -88,7 +91,7 @@ window.PROJECTS = [
     workflow: ["Staff question", "Retrieve passages from industrial documents", "Generate an answer from the passages"],
     related: ["multidocfusion", "m3docdep"],
     relatedNote: "The pilot informed my later work on how to divide documents for retrieval.",
-    impact: "During the pilot, staff spent about 40% less time searching documents manually. The project also received an award and secured investment."
+    impact: "From July 2023 to January 2024, staff used our QA application to look up rules and exceptions in industrial documents. During this pilot, they spent an estimated 40% less time on manual document searches. The project also received an award and secured investment."
   },
   {
     slug: "multilingual-medical-synapse",

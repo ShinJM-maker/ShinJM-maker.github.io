@@ -11,8 +11,13 @@
   <meta property="og:title" content="Experience | Joongmin Shin" />
   <meta property="og:description" content="Research and industry experience, education, awards, skills, and teaching of Joongmin Shin." />
   <meta property="og:url" content="https://shinjm-maker.github.io/experience.html" />
-  <meta property="og:image" content="https://shinjm-maker.github.io/profile_picture.png" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://shinjm-maker.github.io/assets/previews/experience.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Joongmin Shin’s research experience, teaching, and mentoring." />
+  <meta name="twitter:image:alt" content="Joongmin Shin’s research experience, teaching, and mentoring." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://shinjm-maker.github.io/assets/previews/experience.png" />
   <meta name="theme-color" content="#8c1515" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -44,13 +49,13 @@
   <main id="main" class="container page">
     <section class="section-block">
       <h1 class="page-title">Experience</h1>
-      <p class="page-intro">Industry and research experience, education, awards, and technical skills.</p>
+      <p class="page-intro">Industry and research experience, education, awards, teaching, and technical skills.</p>
       <nav class="page-toc" aria-label="On this page">
         <a href="#research">Research</a>
         <a href="#education">Education</a>
         <a href="#awards">Awards</a>
-        <a href="#skills">Skills</a>
         <a href="#teaching">Teaching</a>
+        <a href="#skills">Skills</a>
       </nav>
 
       <h2 class="section-title" id="research">Research Experience</h2>
@@ -65,9 +70,9 @@
         </div>
         <p class="entry-role"><strong>Founder &amp; Lead</strong></p>
         <ul>
-          <li><strong>Founding &amp; research agenda:</strong> Built the group from the ground up as an independent line of document AI work at Korea University.</li>
-          <li><strong>Project coordination:</strong> Oversaw KUDoc-affiliated projects that produced 15 publications, 3 technology transfers, and multiple industry collaborations.</li>
-          <li><strong>Technical direction:</strong> Steered research across multimodal document parsing, structure-aware retrieval, grounded document QA, and agentic systems.</li>
+          <li>I founded <strong>KUDoc</strong> at Korea University and set the group&rsquo;s research agenda.</li>
+          <li>Our group has published <a href="https://kudocai.github.io/index.html#publications">15 papers at leading international conferences</a>. Our industry collaborations have led to 3 technology transfers.</li>
+          <li>I lead research on document parsing, multimodal retrieval, and how agents verify evidence before reusing it.</li>
         </ul>
         <p class="entry-related"><strong>Related:</strong> <a href="https://kudocai.github.io/index.html" target="_blank" rel="noopener noreferrer">KUDoc site</a> &middot; <a href="projects/docgraph-copilot.html">DocGraph Copilot</a> &middot; <a href="projects/multilingual-medical-synapse.html">Synapse</a></p>
       </article>
@@ -84,7 +89,7 @@
           <li><strong>Structure-grounded multimodal reasoning:</strong> Developed retrieval and reasoning methods that preserve document structure &mdash; layout, tables, figures, and cross-page dependencies &mdash; turning noisy multi-page documents and video into grounded evidence for QA.</li>
           <li><strong>First-author work:</strong> Led first-author papers at NeurIPS, EMNLP, ACL, and CVPR on agent memory-write admission, page-grounded evidence graphs, hierarchical retrieval, multimodal document dependency parsing, and structure-preserving chunking.</li>
           <li><strong>Hybrid reasoning systems:</strong> Built QA pipelines combining LLMs/LVLMs, knowledge graphs, symbolic rules, and evidence filtering for accurate, interpretable answers.</li>
-          <li id="document-retrieval"><strong>Tested multimodal retrieval</strong> on real-world industrial documents. In one <a href="projects/synerpeace-pilot.html">document retrieval pilot</a>, staff spent about 40% less time searching documents manually.</li>
+          <li id="document-retrieval">In the <a href="projects/synerpeace-pilot.html#industrial-impact">Synerpeace pilot</a>, staff using our QA application spent about 40% less time manually searching industrial documents.</li>
         </ul>
         <p class="entry-related"><strong>Related:</strong> <a href="publications/admit.html">ADMIT</a> · <a href="publications/pilar.html">PILAR</a> · <a href="publications/hikey.html">HiKEY</a> · <a href="publications/m3docdep.html">M3DocDep</a> · <a href="publications/multidocfusion.html">MultiDocFusion</a> · <a href="publications/styledfs.html">StyleDFS</a> · <a href="projects/docgraph-copilot.html">DocGraph Copilot</a></p>
       </article>
@@ -171,6 +176,36 @@
         </div>
       </div>
 
+      <h2 class="section-title" id="teaching">Teaching and Mentoring</h2>
+      <article class="entry-card">
+        <div class="entry-head entry-head-mark">
+          <div class="entry-title-with-mark">
+            <img class="entry-mark" src="mark/Korea%20university.png" alt="Korea University mark" loading="lazy" />
+            <h3>Research Mentor - KUDoc, Korea University</h3>
+          </div>
+          <p><strong>2024 - Present</strong> | Seoul, Republic of Korea</p>
+        </div>
+        <ul>
+          <li>I mentor five graduate students (three M.S. and two Ph.D.) in document AI and multimodal retrieval.</li>
+          <li>I guide their research on how to connect evidence across documents and verify the answers that agents retrieve.</li>
+        </ul>
+      </article>
+
+      <article class="entry-card">
+        <div class="entry-head entry-head-mark">
+          <div class="entry-title-with-mark">
+            <img class="entry-mark" src="mark/Pusan%20National%20university.png" alt="Pusan National University mark" loading="lazy" />
+            <h3>Teaching Assistant &amp; Research Mentor - Pusan National University</h3>
+          </div>
+          <p><strong>2019 - 2022</strong> | Busan, Republic of Korea</p>
+        </div>
+        <ul>
+          <li><strong>Capstone research mentoring (2021&ndash;2022):</strong> Mentored undergraduate capstone teams on Korean dependency parsing and Table QA; one team achieved SOTA on the KLUE-DP benchmark.</li>
+          <li><strong>PNU Software Hackathon (2021):</strong> As TA for Prof. Hyuk-Chul Kwon's Software Design course, mentored 100+ students across 30+ projects; seven student teams won awards including the Grand Prize.</li>
+          <li><strong>Course teaching assistant:</strong> Software Design (Android, Java) and Web Application Programming under Prof. Hyuk-Chul Kwon; Programming Principles (C) under Prof. Eunmi Jeong.</li>
+        </ul>
+      </article>
+
       <h2 class="section-title" id="skills">Skills</h2>
       <div class="skills-grid">
         <div class="skill-category">
@@ -242,36 +277,6 @@
           </div>
         </div>
       </div>
-
-      <h2 class="section-title" id="teaching">Teaching and Mentoring</h2>
-      <article class="entry-card">
-        <div class="entry-head entry-head-mark">
-          <div class="entry-title-with-mark">
-            <img class="entry-mark" src="mark/Korea%20university.png" alt="Korea University mark" loading="lazy" />
-            <h3>Research Mentor - KUDoc, Korea University</h3>
-          </div>
-          <p><strong>2024 - Present</strong> | Seoul, Republic of Korea</p>
-        </div>
-        <ul>
-          <li>Mentor 3 M.S. students and 2 Ph.D. students on document AI, multimodal RAG, and structured evidence reasoning.</li>
-          <li>Guided mentees&rsquo; research, resulting in 15 co-authored publications at top-tier venues.</li>
-        </ul>
-      </article>
-
-      <article class="entry-card">
-        <div class="entry-head entry-head-mark">
-          <div class="entry-title-with-mark">
-            <img class="entry-mark" src="mark/Pusan%20National%20university.png" alt="Pusan National University mark" loading="lazy" />
-            <h3>Teaching Assistant &amp; Research Mentor - Pusan National University</h3>
-          </div>
-          <p><strong>2019 - 2022</strong> | Busan, Republic of Korea</p>
-        </div>
-        <ul>
-          <li><strong>Capstone research mentoring (2021&ndash;2022):</strong> Mentored undergraduate capstone teams on Korean dependency parsing and Table QA; one team achieved SOTA on the KLUE-DP benchmark.</li>
-          <li><strong>PNU Software Hackathon (2021):</strong> As TA for Prof. Hyuk-Chul Kwon's Software Design course, mentored 100+ students across 30+ projects; seven student teams won awards including the Grand Prize.</li>
-          <li><strong>Course teaching assistant:</strong> Software Design (Android, Java) and Web Application Programming under Prof. Hyuk-Chul Kwon; Programming Principles (C) under Prof. Eunmi Jeong.</li>
-        </ul>
-      </article>
     </section>
   </main>
   <footer class="site-footer">

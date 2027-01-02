@@ -13,6 +13,7 @@
   <meta property="og:url" content="https://shinjm-maker.github.io/publications/multidocfusion.html" />
   <meta property="og:image" content="https://shinjm-maker.github.io/paper_figure/thumbs/multidocfusion.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://shinjm-maker.github.io/paper_figure/thumbs/multidocfusion.jpg" />
   <meta name="theme-color" content="#8c1515" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -58,9 +59,9 @@
     <article class="detail">
       <p class="kicker"><a href="../publications.html">Publications</a> / Top Conferences</p>
       <h1 class="detail-title">MultiDocFusion: Hierarchical and Multimodal Chunking Pipeline for Enhanced RAG on Long Industrial Documents</h1>
-      <div class="detail-meta"><img class="venue-badge" src="../Venue/EMNLP2025.png" alt="EMNLP 2025 venue badge" /><p><span class="pub-venue">EMNLP 2025</span> · <strong>Main</strong> · Published <time datetime="2025-11">Nov 2025</time></p></div>
+      <div class="detail-meta"><img class="venue-badge" src="../assets/optimized/multidocfusion.webp" alt="" /><p><span class="pub-venue">EMNLP 2025</span> · <strong>Main</strong> · Published <time datetime="2025-11">Nov 2025</time></p></div>
       <p class="detail-authors"><strong>Joongmin Shin*</strong>, Chanjun Park, Jeongbae Park, Jaehyung Seo, Heuiseok Lim</p>
-      <p class="pub-links"><a href="https://aclanthology.org/2025.emnlp-main.1062/" target="_blank" rel="noopener noreferrer">Paper</a><a href="https://doi.org/10.18653/v1/2025.emnlp-main.1062" target="_blank" rel="noopener noreferrer">DOI</a><a href="https://arxiv.org/abs/2604.12352" target="_blank" rel="noopener noreferrer">arXiv</a></p>
+      <p class="pub-links"><a href="https://aclanthology.org/2025.emnlp-main.1062/" target="_blank" rel="noopener noreferrer">Paper</a><a href="https://arxiv.org/abs/2604.12352" target="_blank" rel="noopener noreferrer">arXiv</a></p>
       <section class="detail-section">
         <h2>Key Contribution</h2>
         <p>A hierarchical multimodal chunking pipeline that preserves layout and improves evidence composition in industrial RAG.</p>
@@ -70,7 +71,7 @@
         <figcaption>MultiDocFusion pipeline: (a) document parsing, (b) OCR, (c) DSHP-LLM hierarchy reconstruction, and (d) DFS-based grouping into hierarchical chunks — click to open the full-resolution figure.</figcaption>
       </figure>
       <section class="detail-section">
-        <h2>Abstract</h2>
+        <h2>Summary</h2>
         <p>RAG-based QA has emerged as a powerful method for processing long industrial documents. However, conventional text chunking approaches often neglect the complex structures of long industrial documents, causing information loss and reduced answer quality. To address this, we introduce MultiDocFusion, a multimodal chunking pipeline that integrates: (i) detection of document regions using vision-based document parsing, (ii) text extraction from these regions via OCR, (iii) reconstruction of document structure into a hierarchical tree using large language model (LLM)-based document section hierarchical parsing (DSHP-LLM), and (iv) construction of hierarchical chunks through DFS-based Grouping. Extensive experiments across industrial benchmarks demonstrate that MultiDocFusion improves retrieval precision by 8–15% and ANLS QA scores by 2–3% compared to baselines, emphasizing the critical role of explicitly leveraging document hierarchy for multimodal document-based QA. These significant performance gains underscore the necessity of structure-aware chunking in enhancing the fidelity of RAG-based QA systems.</p>
       </section>
       <section class="detail-section">

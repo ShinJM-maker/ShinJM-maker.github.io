@@ -192,6 +192,8 @@ for (const publication of publications) {
       ["Status", publication.status],
       ["Keywords", Array.isArray(publication.keywords) ? publication.keywords.join(", ") : ""],
       ["Paper URL", publication.paperUrl],
+      ["PDF", publication.pdfUrl],
+      ["Pages", publication.pages?.join("–")],
       ["OpenReview", publication.openReviewUrl],
       ["DOI", publication.doi ? `https://doi.org/${publication.doi}` : ""],
       ["arXiv", publication.arxiv],
@@ -201,7 +203,7 @@ for (const publication of publications) {
       ["Source", "`publications-data.js`"]
     ],
     [
-      ["Abstract", publication.abstract],
+      ["Summary", publication.abstract],
       ["Contribution", publication.contribution]
     ]
   );
@@ -302,6 +304,8 @@ for (const publication of publications) {
       ["Status", publication.status],
       ["Keywords", Array.isArray(publication.keywords) ? publication.keywords.join(", ") : ""],
       ["Paper URL", publication.paperUrl],
+      ["PDF", publication.pdfUrl],
+      ["Pages", publication.pages?.join("–")],
       ["OpenReview", publication.openReviewUrl],
       ["DOI", publication.doi ? `https://doi.org/${publication.doi}` : ""],
       ["arXiv", publication.arxiv],
@@ -312,7 +316,7 @@ for (const publication of publications) {
       ["Source", "`publications-data.js`"]
     ],
     [
-      ["Abstract", publication.abstract],
+      ["Summary", publication.abstract],
       ["Contribution", publication.contribution]
     ]
   );

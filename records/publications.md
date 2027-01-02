@@ -21,11 +21,11 @@ Total items: 17
 - Per-item Markdown: publications/admit.md
 - Source: `publications-data.js`
 
-## Abstract
+## Summary
 Document QA agents often reuse intermediate answers before they verify the final answer. A mistaken value can then guide later searches. ADMIT separates the answer a person sees from the value an agent may reuse. It checks each proposed memory write against the text the reader could see and allows one reread when the check fails.
 
 ## Contribution
-An agent can show a tentative answer while keeping it out of reusable memory until the source text supports it.
+We separate what an agent can answer from what it can remember, allowing reuse only when the answer value appears in the observed source text.
 
 ## PILAR: A Page-Grounded Unified Evidence Representation via an Entity-Linked Assertion Graph for Open-Domain QA Agents over Multimodal Document Corpora
 
@@ -38,6 +38,7 @@ An agent can show a tentative answer while keeping it out of reusable memory unt
 - Status: Published
 - Keywords: evidence graphs, multimodal QA, entity linking
 - Paper URL: https://aclanthology.org/2026.findings-emnlp.128/
+- Pages: 2606–2630
 - DOI: https://doi.org/10.18653/2026.findings-emnlp.128
 - arXiv: 2609.32895
 - Code: https://github.com/ShinJM-maker/PILAR
@@ -46,11 +47,11 @@ An agent can show a tentative answer while keeping it out of reusable memory unt
 - Per-item Markdown: publications/pilar.md
 - Source: `publications-data.js`
 
-## Abstract
+## Summary
 Open-domain question answering (ODQA) over multimodal document corpora requires linking evidence scattered across text, tables, and figures. Existing systems often store these sources separately or retrieve only coarse pages, which weakens global evidence linking. We present PILAR, a page-grounded unified evidence representation instantiated as an entity-linked assertion graph. PILAR maps sentence-, table-, and figure-derived facts into a common assertion space and uses the graph as a controlled linking layer over robust page retrieval. In a shared-reader evaluation with four agent frameworks, fourteen retrieval backends, and two benchmarks, PILAR achieves the best end-to-end EM/ANLS. Gains are largest on compositional, cross-document, and multimodal questions, with a single-shot improvement of +1.6 EM over flat retrieval, rising to +2.9 on compositional and +5.9 on 3-hop questions. Ablations show that current gains are driven mainly by the text-instantiated slice of the framework, while visual assertions help only after locality-aware filtering. We therefore position PILAR as a unified evidence representation for multimodal ODQA rather than a standalone visual-reasoning module.
 
 ## Contribution
-Entity-linked assertion graphs unify text, tables, and figures into a single page-grounded evidence representation for open-domain multimodal QA agents.
+We represent multimodal evidence as an entity-linked assertion graph that traces each claim back to its source pages.
 
 ## HiKEY: Hierarchical Multimodal Retrieval for Open-Domain Document Question Answering
 
@@ -63,6 +64,7 @@ Entity-linked assertion graphs unify text, tables, and figures into a single pag
 - Status: Published
 - Keywords: hierarchical retrieval, multimodal QA, evidence assembly
 - Paper URL: https://aclanthology.org/2026.acl-long.818/
+- Pages: 17967–17987
 - DOI: https://doi.org/10.18653/v1/2026.acl-long.818
 - arXiv: 2605.29606
 - Figure: paper_figure/HiKEY_architecture.png
@@ -70,11 +72,11 @@ Entity-linked assertion graphs unify text, tables, and figures into a single pag
 - Per-item Markdown: publications/hikey.md
 - Source: `publications-data.js`
 
-## Abstract
+## Summary
 Retrieval-augmented generation (RAG) for document-based open-domain question answering (ODQA) over large industrial corpora faces two core bottlenecks: routing to the correct document and combining scattered evidence. Flat text chunks and page-level images often fail to (i) identify the right document among thousands of candidates and (ii) connect multimodal evidence, such as tables and figures, within a fixed token budget. We propose HiKEY, a hierarchical tree-based multimodal retrieval framework that treats document hierarchy as a first-class retrieval signal. Rather than simply chunking text, HiKEY uses Document Hierarchical Parsing (DHP) to reconstruct a logical heterogeneous graph with explicit parent–child relations. At query time, HiKEY follows a hierarchical coarse-to-fine process: it first performs global routing with hierarchical indexes to prune the corpus, and then ranks sections with a multimodal fusion strategy that selects the most discriminative evidence. It finally builds a token-efficient evidence subgraph through hybrid structural–semantic packing. Experiments on ODQA benchmarks show that HiKEY outperforms page- and chunk-based baselines, improving retrieval recall by up to 12.9 points and end-to-end QA by up to 6.8 points.
 
 ## Contribution
-Hierarchical retrieval for multimodal document QA with structured evidence assembly.
+We use document hierarchies to locate relevant sections and connect evidence across text, tables, and figures.
 
 ## M3DocDep: Multi-modal, Multi-page, Multi-document Dependency Chunking with Large Vision-Language Models
 
@@ -87,6 +89,7 @@ Hierarchical retrieval for multimodal document QA with structured evidence assem
 - Status: Published
 - Keywords: document structure, LVLM, chunking, retrieval
 - Paper URL: https://openaccess.thecvf.com/content/CVPR2026/html/Shin_M3DocDep_Multi-modal_Multi-page_Multi-document_Dependency_Chunking_with_Large_Vision-Language_Models_CVPR_2026_paper.html
+- Pages: 16603–16613
 - DOI: https://doi.org/10.1109/CVPR54509.2026.01550
 - arXiv: 2605.18774
 - Figure: paper_figure/M3DocDep_architecture_preview.png
@@ -94,11 +97,11 @@ Hierarchical retrieval for multimodal document QA with structured evidence assem
 - Per-item Markdown: publications/m3docdep.md
 - Source: `publications-data.js`
 
-## Abstract
+## Summary
 In long, multi-page industrial documents, retrieval-augmented generation (RAG) depends heavily on whether chunk boundaries follow the document’s true structure. Existing text-centric chunkers and generative hierarchy parsers often miss cross-page parent–child relations, figure/table–caption bindings, and boundary cues, which leads to fragmented or redundant chunks and degrades both retrieval and answer quality. We propose M3DocDep, an LVLM-based pipeline that first recovers block-level dependencies and then constructs chunks along the recovered document tree. The pipeline uses SharedDet as a common DP+OCR preprocessing layer, extracts multi-modal block embeddings with boundary-aware SoftROI pooling, scores candidate parent–child edges with a biaffine head, decodes a globally valid dependency tree with MST constraints, and builds tree-guided chunks annotated with section paths and page ranges. Under a shared-block evaluation protocol, M3DocDep improves STEDS by +28.5–39.6% on DHP benchmarks, retrieval nDCG by +1.1–15.3%, and QA ANLS by +4.5–15.3% on corpus-level RAG benchmarks. These results show that recovering document dependencies before chunking yields more coherent retrieval units for long, multi-page multi-modal documents.
 
 ## Contribution
-LVLM-based dependency chunking that reconstructs cross-page structure for long-document retrieval and QA.
+We extended dependency parsing from words in a sentence to multimodal elements in a document, recovering dependencies even across pages.
 
 ## MultiDocFusion: Hierarchical and Multimodal Chunking Pipeline for Enhanced RAG on Long Industrial Documents
 
@@ -111,6 +114,7 @@ LVLM-based dependency chunking that reconstructs cross-page structure for long-d
 - Status: Published
 - Keywords: hierarchical chunking, multimodal, RAG, industrial
 - Paper URL: https://aclanthology.org/2025.emnlp-main.1062/
+- Pages: 20985–21004
 - DOI: https://doi.org/10.18653/v1/2025.emnlp-main.1062
 - arXiv: 2604.12352
 - Figure: paper_figure/MultiDocFusion_architecture.png
@@ -118,7 +122,7 @@ LVLM-based dependency chunking that reconstructs cross-page structure for long-d
 - Per-item Markdown: publications/multidocfusion.md
 - Source: `publications-data.js`
 
-## Abstract
+## Summary
 RAG-based QA has emerged as a powerful method for processing long industrial documents. However, conventional text chunking approaches often neglect the complex structures of long industrial documents, causing information loss and reduced answer quality. To address this, we introduce MultiDocFusion, a multimodal chunking pipeline that integrates: (i) detection of document regions using vision-based document parsing, (ii) text extraction from these regions via OCR, (iii) reconstruction of document structure into a hierarchical tree using large language model (LLM)-based document section hierarchical parsing (DSHP-LLM), and (iv) construction of hierarchical chunks through DFS-based Grouping. Extensive experiments across industrial benchmarks demonstrate that MultiDocFusion improves retrieval precision by 8–15% and ANLS QA scores by 2–3% compared to baselines, emphasizing the critical role of explicitly leveraging document hierarchy for multimodal document-based QA. These significant performance gains underscore the necessity of structure-aware chunking in enhancing the fidelity of RAG-based QA systems.
 
 ## Contribution
@@ -135,17 +139,18 @@ A hierarchical multimodal chunking pipeline that preserves layout and improves e
 - Status: Published
 - Keywords: domain RAG, industrial QA, technology transfer
 - Paper URL: https://aclanthology.org/2024.emnlp-industry.61/
+- Pages: 805–820
 - DOI: https://doi.org/10.18653/v1/2024.emnlp-industry.61
 - Figure: paper_figure/StyleDFS_architecture_preview.png
 - Detail Page: publications/styledfs.html
 - Per-item Markdown: publications/styledfs.md
 - Source: `publications-data.js`
 
-## Abstract
+## Summary
 Process plants are complex large-scale industrial facilities that convert raw materials or intermediate products into final products, requiring continuous processes with high safety and efficiency standards. In particular, in nuclear process plants, Predictive Maintenance System (PMS) plays a critical role in predicting equipment anomalies and performing preventive maintenance. However, current PMS relies heavily on the experience of a few experts, leading to knowledge loss upon their retirement and difficulty in swift response. Existing off-premise Question-Answering (QA) systems based on Large Language Models (LLM) face issues such as data leakage and challenges in domain-specific tuning. To address these problems, this study proposes an on-premise intelligent PMS framework utilizing a new chunking method, StyleDFS, which effectively reflects the structural information of documents. Additionally, we demonstrate that Instruction tuning using relevant domain-specific data improves LLM performance even under limited data conditions.
 
 ## Contribution
-Domain-specific RAG framework for scientific and industrial QA; led to two technology transfers.
+We used document formatting to keep maintenance instructions with their section headings. The project led to two technology transfers.
 
 ## Distance Based Korean WordNet (alias. KorLex) Embedding Model
 
@@ -164,7 +169,7 @@ Domain-specific RAG framework for scientific and industrial QA; led to two techn
 - Per-item Markdown: publications/korlex-embeddings.md
 - Source: `publications-data.js`
 
-## Abstract
+## Summary
 This paper maps KorLex lexical knowledge into vector space to inject graph-aware semantics into representation learning. The approach improves lexical similarity behavior compared with purely distributional baselines.
 
 ## Contribution
@@ -187,7 +192,7 @@ Graph-aware lexical embedding model that injects structured knowledge into vecto
 - Per-item Markdown: publications/hybrid-reader-tables-text.md
 - Source: `publications-data.js`
 
-## Abstract
+## Summary
 Research on a hybrid reader model capable of processing both text and tables, enabling effective handling of both types of data while maintaining the performance of existing pre-trained models.
 
 ## Contribution
@@ -199,15 +204,17 @@ Hybrid reader model that jointly processes text and tables for multi-paragraph m
 - Category: Domestic Conferences & Theses
 - Venue: KIICE 2023
 - Published: 2023-10
-- Authors: Joongmin Shin*, SeongReol Park, Jung-Hun Lee
+- Authors: Joongmin Shin*, SeongReol Park, Hyelin Kim, Jung-Hun Lee
 - Role: First Author
 - Status: Published
 - Keywords: RAG, LLM, comparative study
+- Paper URL: https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11567572
+- Pages: 350–352
 - Detail Page: publications/retrieval-generation-techniques-llms.html
 - Per-item Markdown: publications/retrieval-generation-techniques-llms.md
 - Source: `publications-data.js`
 
-## Abstract
+## Summary
 A comparative study on zero-shot versus retrieval-augmented generation setups for GPT-3.5 and GPT-4. The analysis outlines reliability and practical implementation benefits of evidence-grounded generation.
 
 ## Contribution
@@ -218,16 +225,19 @@ Comparative analysis of zero-shot vs. RAG for GPT models, demonstrating benefits
 - Slug: comparative-korean-llm-quality
 - Category: Domestic Conferences & Theses
 - Venue: HCLT 2023
-- Published: 2023-10
-- Authors: Yunah Huh, Aram So, Taemin Lee, Joongmin Shin, Heuiseok Lim
+- Published: 2023-10-12
+- Authors: Yuna Hur, Aram So, Taemin Lee, Joongmin Shin, JeongBae Park, Kinam Park, Sungmin Ahn, Heuiseok Lim
 - Role: Co-Author
 - Status: Published
 - Keywords: Korean LLM, zero-shot, evaluation
+- Paper URL: https://koreascience.kr/article/CFKO202306643318137.do
+- PDF: https://koreascience.kr/article/CFKO202306643318137.pdf
+- Pages: 722–725
 - Detail Page: publications/comparative-korean-llm-quality.html
 - Per-item Markdown: publications/comparative-korean-llm-quality.md
 - Source: `publications-data.js`
 
-## Abstract
+## Summary
 Compared the performance of Korean-based LLMs and English-based LLMs on four KoBEST tasks to investigate whether language influences LLM performance. The results confirmed that adding prior knowledge about Korean affects LLM performance.
 
 ## Contribution
@@ -238,16 +248,19 @@ Investigated language-specific influences on LLM performance across Korean bench
 - Slug: qa-pair-passage-rag
 - Category: Domestic Conferences & Theses
 - Venue: HCLT 2023
-- Published: 2023-10
-- Authors: Joongmin Shin*, Jaewwok Lee, Kyungmin Kim, Heuiseok Lim
+- Published: 2023-10-12
+- Authors: Joongmin Shin*, Jaewwook Lee, Kyungmin Kim, Taemin Lee, Sungmin Ahn, JeongBae Park, Heuiseok Lim
 - Role: First Author
 - Status: Published
 - Keywords: RAG, chatbot, Korean NLP
+- Paper URL: https://koreascience.kr/article/CFKO202306643317983.do
+- PDF: https://koreascience.kr/article/CFKO202306643317983.pdf
+- Pages: 683–689
 - Detail Page: publications/qa-pair-passage-rag.html
 - Per-item Markdown: publications/qa-pair-passage-rag.md
 - Source: `publications-data.js`
 
-## Abstract
+## Summary
 This work introduces QA-pair passage construction for Korean retrieval-augmented chatbot systems. The method improves retrieval relevance and reduces hallucination in domain-specific conversational settings.
 
 ## Contribution
@@ -264,11 +277,12 @@ QA-pair passage construction method for Korean RAG chatbots, reducing hallucinat
 - Role: First Author
 - Status: Published
 - Keywords: dependency parsing, neural-symbolic, Korean NLP
+- Paper URL: https://www.dbpia.co.kr/journal/detail?nodeId=T16718895
 - Detail Page: publications/neural-symbolic-korean-dependency-parsing.html
 - Per-item Markdown: publications/neural-symbolic-korean-dependency-parsing.md
 - Source: `publications-data.js`
 
-## Abstract
+## Summary
 Proposed and analyzed a novel neural-symbolic model that controls final probability values based on additional linguistic knowledge to overcome the limitations of overfitting and data scarcity issues arising from deep learning's dependence on datasets.
 
 ## Contribution
@@ -284,11 +298,13 @@ Neural-symbolic parser integrating linguistic constraints to overcome deep learn
 - Role: First Author
 - Status: Published
 - Keywords: T5, embedding, encoder-decoder
+- Paper URL: https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11224121
+- Pages: 410–412
 - Detail Page: publications/edt5-embeddings.html
 - Per-item Markdown: publications/edt5-embeddings.md
 - Source: `publications-data.js`
 
-## Abstract
+## Summary
 Analyzed the structure of T5 and proposed a model architecture that uses both the encoder and decoder for embedding, moving beyond the previous approach that only utilized the encoder for embedding and fine-tuning.
 
 ## Contribution
@@ -304,11 +320,13 @@ Proposed encoder-decoder embedding architecture for T5, improving upon encoder-o
 - Role: Co-Author
 - Status: Published
 - Keywords: table QA, generalization, evaluation
+- Paper URL: https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11224106
+- Pages: 365–367
 - Detail Page: publications/korean-table-mrc-generalization.html
 - Per-item Markdown: publications/korean-table-mrc-generalization.md
 - Source: `publications-data.js`
 
-## Abstract
+## Summary
 Identified the limitations of existing tabular machine reading comprehension models in domain generalization through cross-validation, highlighting the importance of constructing tabular datasets across diverse domains.
 
 ## Contribution
@@ -319,16 +337,19 @@ Identified domain generalization limitations in tabular MRC models through cross
 - Slug: constraint-enhanced-dependency-parsing
 - Category: Domestic Conferences & Theses
 - Venue: HCLT 2022
-- Published: 2022-10
-- Authors: Joongmin Shin*, Hyuk-Chul Kwon
+- Published: 2022-10-18
+- Authors: Joongmin Shin*, Sanghyun Cho, Seunglyul Park, Seongki Choi, Minho Kim, Miyeon Kim, Hyuk-Chul Kwon
 - Role: First Author
 - Status: Published
 - Keywords: dependency parsing, linguistic constraints, neural-symbolic
+- Paper URL: https://koreascience.kr/article/CFKO202226455345742.do
+- PDF: https://koreascience.kr/article/CFKO202226455345742.pdf
+- Pages: 289–294
 - Detail Page: publications/constraint-enhanced-dependency-parsing.html
 - Per-item Markdown: publications/constraint-enhanced-dependency-parsing.md
 - Source: `publications-data.js`
 
-## Abstract
+## Summary
 Through data and error case analysis, expanded the neural symbolic model from two applied rules to 24, developing a state-of-the-art model.
 
 ## Contribution
@@ -340,15 +361,17 @@ Expanded neural-symbolic constraint rules from 2 to 24, achieving state-of-the-a
 - Category: Domestic Conferences & Theses
 - Venue: KCC 2022
 - Published: 2022-06
-- Authors: Joongmin Shin*, Sanghyun Cho, Bongwoo Nam, Hyuk-Chul Kwon
+- Authors: Joongmin Shin*, Sanghyun Cho, Seunglyul Park, Hyuk-Chul Kwon
 - Role: First Author
 - Status: Published
 - Keywords: dependency parsing, transformer, rule-based
+- Paper URL: https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11113370
+- Pages: 470–472
 - Detail Page: publications/ann-dependency-parsing-rules.html
 - Per-item Markdown: publications/ann-dependency-parsing-rules.md
 - Source: `publications-data.js`
 
-## Abstract
+## Summary
 Added a transformer layer to existing graph-based dependency parsing models to incorporate additional feature embeddings and address gradient vanishing issues. Proposed a method that controls the final classification probability values according to predefined rules.
 
 ## Contribution
@@ -359,16 +382,19 @@ Transformer-augmented dependency parser with rule-based probability control for 
 - Slug: continual-learning-korean-mrc
 - Category: Domestic Conferences & Theses
 - Venue: HCLT 2021
-- Published: 2021-10
+- Published: 2021-10-14
 - Authors: Joongmin Shin*, Sanghyun Cho, Hyuk-Chul Kwon
 - Role: First Author
 - Status: Published
 - Keywords: continual learning, reading comprehension, Korean NLP
+- Paper URL: https://koreascience.kr/article/CFKO202130060747840.do
+- PDF: https://koreascience.kr/article/CFKO202130060747840.pdf
+- Pages: 609–611
 - Detail Page: publications/continual-learning-korean-mrc.html
 - Per-item Markdown: publications/continual-learning-korean-mrc.md
 - Source: `publications-data.js`
 
-## Abstract
+## Summary
 Applied Continual Learning to Korean machine reading comprehension to address the issue of deep learning models losing information from previously learned models.
 
 ## Contribution

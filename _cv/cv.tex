@@ -18,8 +18,9 @@
 \renewcommand*{\headerpositionstyle}[1]{{\fontsize{8.4pt}{1em}\headerfont\color{awesome} #1}}
 
 % Publication entry: [award]{title}{authors}{venue}; the award shares the venue line.
+\newcommand*{\pubentryskip}{-2.5mm}
 \newcommand*{\cvpub}[4][]{%
-  \vspace{-2.5mm}
+  \vspace{\pubentryskip}
   \setlength\tabcolsep{0pt}
   \setlength{\extrarowheight}{0pt}
   \renewcommand{\arraystretch}{0.92}%
@@ -127,7 +128,7 @@ I study how AI agents \textbf{find evidence} in documents and videos, \textbf{ve
 I study how events in long videos change what an agent should remember. My long-term interests include physical AI and world models.
 
 \smallskip
-My publication list covers \textbf{17 works} (16 conference and journal papers and one master's thesis). I am first or co-first author on \textbf{6 papers} at \textbf{NeurIPS}, \textbf{ACL}, \textbf{CVPR}, and \textbf{EMNLP}, including an \textbf{ACL 2026 oral presentation}. My work includes \textbf{2 registered patents} and \textbf{3 pending applications} in Korea. I have received \textbf{8 awards}, including \textbf{3 paper awards}. KUDoc projects have produced \textbf{15 publications} and \textbf{3 technology transfers}.
+My publication list covers \textbf{17 works} (16 conference and journal papers and one master's thesis). I am first or co-first author on \textbf{6 papers} at \textbf{NeurIPS}, \textbf{ACL}, \textbf{CVPR}, and \textbf{EMNLP}, including an \textbf{ACL 2026 oral presentation}. My work includes \textbf{2 registered patents} and \textbf{3 pending applications} in Korea. I have received \textbf{8 awards}, including \textbf{3 paper awards}. Our KUDoc team has published \textbf{15 papers} at leading international conferences and completed \textbf{3 technology transfers}.
 \end{cvparagraph}
 
 \vspace{0.3mm}
@@ -177,7 +178,7 @@ My publication list covers \textbf{17 works} (16 conference and journal papers a
 
 \cvpub[Outstanding Paper Award]
   {\href{https://shinjm-maker.github.io/publications/retrieval-generation-techniques-llms.html}{Search-Based Generation Techniques for Improving LLM Responses: A Comparative Study of Zero-shot and RAG on GPT-3.5 and GPT-4}}
-  {\me,\enskip SeongReol Park,\enskip Jung-Hun Lee}
+  {\me,\enskip SeongReol Park,\enskip Hyelin Kim,\enskip Jung-Hun Lee}
   {\venue{KIICE 2023}{Korea Institute of Information and Communication Engineering}{}}
 
 \cvpub[Outstanding Paper Award]
@@ -187,7 +188,7 @@ My publication list covers \textbf{17 works} (16 conference and journal papers a
 
 \cvpub[Student Research Award]
   {\href{https://shinjm-maker.github.io/publications/constraint-enhanced-dependency-parsing.html}{A Dependency Parsing Model with Reinforced Head-Dependent Constraint Rules: Combining Deep Learning and Linguistic Knowledge}}
-  {\me,\enskip Hyuk-Chul Kwon}
+  {\me,\enskip Sanghyun Cho,\enskip Seunglyul Park,\enskip Seongki Choi,\enskip Minho Kim,\enskip Miyeon Kim,\enskip Hyuk-Chul Kwon}
   {\venue{HCLT 2022}{Conference on Human and Cognitive Language Technology}{}}
 
 %-------------------------------------------------------------------------------
@@ -201,9 +202,9 @@ My publication list covers \textbf{17 works} (16 conference and journal papers a
     {2024 -- Present}
     {
       \begin{cvitems}
-        \item {\textbf{Founding \& research agenda:} Built the group from the ground up as an independent line of document AI work at Korea University.}
-        \item {\textbf{Project coordination:} Oversaw KUDoc-affiliated projects that produced 15 publications, 3 technology transfers, and multiple industry collaborations.}
-        \item {\textbf{Technical direction:} Steered research across multimodal document parsing, structure-aware retrieval, grounded document QA, and agentic systems.}
+        \item {Founded \textbf{KUDoc} at Korea University and set the research agenda for our document AI group.}
+        \item {Coordinated projects with industry partners. Our research group completed three technology transfers.}
+        \item {Lead research on document parsing, multimodal retrieval, and how agents verify evidence before reusing it.}
       \end{cvitems}
     }\par
   \cventry
@@ -216,7 +217,7 @@ My publication list covers \textbf{17 works} (16 conference and journal papers a
         \item {\textbf{Structure-based multimodal reasoning:} Developed retrieval and reasoning methods that preserve document structure -- layout, tables, figures, and cross-page dependencies -- turning noisy multi-page documents and video into grounded evidence for QA.}
         \item {\textbf{First-author work:} Led first-author papers at NeurIPS, ACL, CVPR, and EMNLP on agent memory-write admission, page-grounded evidence graphs, hierarchical retrieval, multimodal document dependency parsing, and structure-preserving chunking.}
         \item {\textbf{Hybrid reasoning systems:} Built QA pipelines combining LLMs/LVLMs, knowledge graphs, symbolic rules, and evidence filtering for accurate, interpretable answers.}
-        \item {\textbf{Tested multimodal retrieval} on real-world industrial documents. In one pilot, staff spent about 40\% less time searching documents manually.}
+        \item {In the \textbf{Synerpeace pilot}, staff using our QA application spent about 40\% less time manually searching industrial documents.}
       \end{cvitems}
     }\par
   \cventry
@@ -277,6 +278,34 @@ My publication list covers \textbf{17 works} (16 conference and journal papers a
 \end{cvhonors}
 
 %-------------------------------------------------------------------------------
+\needspace{8\baselineskip}\cvsection{Teaching \& Mentoring}
+
+\begin{cventries}
+  \cventry
+    {Research Mentor}
+    {KUDoc, Korea University}
+    {Seoul, Republic of Korea}
+    {2024 -- Present}
+    {
+      \begin{cvitems}
+        \item {Mentor five graduate students (three M.S. and two Ph.D.) in document AI and multimodal retrieval.}
+        \item {Guide students in connecting evidence across documents and checking the answers that agents retrieve.}
+      \end{cvitems}
+    }\par
+  \cventry
+    {Teaching Assistant \& Research Mentor}
+    {Pusan National University}
+    {Busan, Republic of Korea}
+    {2019 -- 2022}
+    {
+      \begin{cvitems}
+        \item {Mentored undergraduate research teams in dependency parsing and Table QA; one team achieved SOTA on KLUE-DP.}
+        \item {TA for Software Design, Web Application Programming, and Programming Principles; also mentored 100+ students during the PNU Software Hackathon.}
+      \end{cvitems}
+    }\par
+\end{cventries}
+
+%-------------------------------------------------------------------------------
 \needspace{8\baselineskip}\cvsection{Patents}
 
 \begin{cvpatents}
@@ -296,34 +325,6 @@ My publication list covers \textbf{17 works} (16 conference and journal papers a
   \cvskill{Retrieval \& Evaluation}{Elasticsearch, FAISS, lm-eval-harness}
   \cvskill{Languages}{Korean (native), English (professional working proficiency)}
 \end{cvskills}
-
-%-------------------------------------------------------------------------------
-\needspace{8\baselineskip}\cvsection{Teaching \& Mentoring}
-
-\begin{cventries}
-  \cventry
-    {Research Mentor}
-    {KUDoc, Korea University}
-    {Seoul, Republic of Korea}
-    {2024 -- Present}
-    {
-      \begin{cvitems}
-        \item {Mentor 3 M.S. students and 2 Ph.D. students on document AI, multimodal RAG, and structured evidence reasoning.}
-        \item {Guided mentees' research, resulting in 15 co-authored publications at top-tier venues.}
-      \end{cvitems}
-    }\par
-  \cventry
-    {Teaching Assistant \& Research Mentor}
-    {Pusan National University}
-    {Busan, Republic of Korea}
-    {2019 -- 2022}
-    {
-      \begin{cvitems}
-        \item {Mentored undergraduate research teams in dependency parsing and Table QA; one team achieved SOTA on KLUE-DP.}
-        \item {TA for Software Design, Web Application Programming, and Programming Principles; also mentored 100+ students during the PNU Software Hackathon.}
-      \end{cvitems}
-    }\par
-\end{cventries}
 
 %-------------------------------------------------------------------------------
 \needspace{8\baselineskip}\cvsection{Selected Research Projects}
@@ -354,7 +355,9 @@ My publication list covers \textbf{17 works} (16 conference and journal papers a
 
 
 %-------------------------------------------------------------------------------
-\needspace{8\baselineskip}\cvsection{All Publications}
+\clearpage
+\renewcommand*{\pubentryskip}{-3.8mm}
+\cvsection{All Publications}
 
 \vspace{1mm}
 \hfill{\fontsize{7.5pt}{1em}\bodyfontlight\color{text}\textsuperscript{*}\,First author or co-first author}\par
@@ -410,17 +413,17 @@ My publication list covers \textbf{17 works} (16 conference and journal papers a
 
 \cvpub[Outstanding Paper Award]
   {\href{https://shinjm-maker.github.io/publications/retrieval-generation-techniques-llms.html}{Search-Based Generation Techniques for Improving LLM Responses: A Comparative Study of Zero-shot and RAG on GPT-3.5 and GPT-4}}
-  {\me,\enskip SeongReol Park,\enskip Jung-Hun Lee}
+  {\me,\enskip SeongReol Park,\enskip Hyelin Kim,\enskip Jung-Hun Lee}
   {\venue{KIICE 2023}{Korea Institute of Information and Communication Engineering}{}}
 
 \cvpub
   {\href{https://shinjm-maker.github.io/publications/comparative-korean-llm-quality.html}{Comparative Analysis of Korean Quality in Large-Scale Language Models Based on Zero-Shot Learning}}
-  {Yunah Huh,\enskip Aram So,\enskip Taemin Lee,\enskip \meco,\enskip Heuiseok Lim}
+  {Yuna Hur,\enskip Aram So,\enskip Taemin Lee,\enskip \meco,\enskip JeongBae Park,\enskip Kinam Park,\enskip Sungmin Ahn,\enskip Heuiseok Lim}
   {\venue{HCLT 2023}{Conference on Human and Cognitive Language Technology}{}}
 
 \cvpub
   {\href{https://shinjm-maker.github.io/publications/qa-pair-passage-rag.html}{QA Pair Passage RAG-based LLM Korean Chatbot Service}}
-  {\me,\enskip Jaewwok Lee,\enskip Kyungmin Kim,\enskip Heuiseok Lim}
+  {\me,\enskip Jaewwook Lee,\enskip Kyungmin Kim,\enskip Taemin Lee,\enskip Sungmin Ahn,\enskip JeongBae Park,\enskip Heuiseok Lim}
   {\venue{HCLT 2023}{Conference on Human and Cognitive Language Technology}{}}
 
 \cvpub[Outstanding Paper Award]
@@ -435,12 +438,12 @@ My publication list covers \textbf{17 works} (16 conference and journal papers a
 
 \cvpub[Student Research Award]
   {\href{https://shinjm-maker.github.io/publications/constraint-enhanced-dependency-parsing.html}{A Dependency Parsing Model with Reinforced Head-Dependent Constraint Rules: Combining Deep Learning and Linguistic Knowledge}}
-  {\me,\enskip Hyuk-Chul Kwon}
+  {\me,\enskip Sanghyun Cho,\enskip Seunglyul Park,\enskip Seongki Choi,\enskip Minho Kim,\enskip Miyeon Kim,\enskip Hyuk-Chul Kwon}
   {\venue{HCLT 2022}{Conference on Human and Cognitive Language Technology}{}}
 
 \cvpub
   {\href{https://shinjm-maker.github.io/publications/ann-dependency-parsing-rules.html}{Rule-Augmented Neural Network-Based Dependency Parsing}}
-  {\me,\enskip Sanghyun Cho,\enskip Bongwoo Nam,\enskip Hyuk-Chul Kwon}
+  {\me,\enskip Sanghyun Cho,\enskip Seunglyul Park,\enskip Hyuk-Chul Kwon}
   {\venue{KCC 2022}{Korea Computer Congress}{}}
 
 \cvpub
@@ -448,12 +451,12 @@ My publication list covers \textbf{17 works} (16 conference and journal papers a
   {\me,\enskip Sanghyun Cho,\enskip Hyuk-Chul Kwon}
   {\venue{HCLT 2021}{Conference on Human and Cognitive Language Technology}{}}
 
-\needspace{6\baselineskip}\cvsubsection{Master's Thesis}
+\needspace{4\baselineskip}\cvsubsection{Master's Thesis}
 \vspace{1.5mm}
 
 \cvpub
   {\href{https://shinjm-maker.github.io/publications/neural-symbolic-korean-dependency-parsing.html}{A Neural-Symbolic Model for Overcoming Deep Learning Limitations in Korean Dependency Parsing}}
-  {\me,\enskip Hyuk-Chul Kwon}
+  {\meco\enskip\textbar\enskip Advised by Prof.~Hyuk-Chul Kwon}
   {Master's Thesis, Pusan National University, 2023}
 
 %-------------------------------------------------------------------------------

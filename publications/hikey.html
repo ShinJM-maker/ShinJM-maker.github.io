@@ -13,6 +13,7 @@
   <meta property="og:url" content="https://shinjm-maker.github.io/publications/hikey.html" />
   <meta property="og:image" content="https://shinjm-maker.github.io/paper_figure/thumbs/hikey.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://shinjm-maker.github.io/paper_figure/thumbs/hikey.jpg" />
   <meta name="theme-color" content="#8c1515" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -58,19 +59,19 @@
     <article class="detail">
       <p class="kicker"><a href="../publications.html">Publications</a> / Top Conferences</p>
       <h1 class="detail-title">HiKEY: Hierarchical Multimodal Retrieval for Open-Domain Document Question Answering</h1>
-      <div class="detail-meta"><img class="venue-badge" src="../Venue/ACL2026.png" alt="ACL 2026 Main venue badge" /><p><span class="pub-venue">ACL 2026</span> · <strong>Main</strong> · <span class="tag tag-accent">Oral</span> · Published <time datetime="2026-07">Jul 2026</time></p></div>
+      <div class="detail-meta"><img class="venue-badge" src="../assets/optimized/hikey.webp" alt="" /><p><span class="pub-venue">ACL 2026</span> · <strong>Main</strong> · <span class="tag tag-accent">Oral</span> · Published <time datetime="2026-07">Jul 2026</time></p></div>
       <p class="detail-authors"><strong>Joongmin Shin*</strong>, Gyuho Shim, Jeongbae Park, Jaehyung Seo, Heuiseok Lim</p>
-      <p class="pub-links"><a href="https://aclanthology.org/2026.acl-long.818/" target="_blank" rel="noopener noreferrer">Paper</a><a href="https://doi.org/10.18653/v1/2026.acl-long.818" target="_blank" rel="noopener noreferrer">DOI</a><a href="https://arxiv.org/abs/2605.29606" target="_blank" rel="noopener noreferrer">arXiv</a></p>
+      <p class="pub-links"><a href="https://aclanthology.org/2026.acl-long.818/" target="_blank" rel="noopener noreferrer">Paper</a><a href="https://arxiv.org/abs/2605.29606" target="_blank" rel="noopener noreferrer">arXiv</a></p>
       <section class="detail-section">
         <h2>Key Contribution</h2>
-        <p>Hierarchical retrieval for multimodal document QA with structured evidence assembly.</p>
+        <p>We use document hierarchies to locate relevant sections and connect evidence across text, tables, and figures.</p>
       </section>
       <figure class="paper-figure">
         <a href="../paper_figure/HiKEY_architecture.pdf" target="_blank" rel="noopener noreferrer"><img src="../paper_figure/thumbs/hikey.jpg" alt="HiKEY overview: offline hierarchy-aware graph and index construction, online coarse-to-fine retrieval with Stage-1 document routing and Stage-2 section scoring, and ancestry-aware evidence subgraph assembly for the LVLM reader" /></a>
         <figcaption>HiKEY overview: offline hierarchy-aware graph and index construction, online coarse-to-fine retrieval with Stage-1 document routing and Stage-2 section scoring, and ancestry-aware evidence subgraph assembly for the LVLM reader — click to open the full-resolution figure.</figcaption>
       </figure>
       <section class="detail-section">
-        <h2>Abstract</h2>
+        <h2>Summary</h2>
         <p>Retrieval-augmented generation (RAG) for document-based open-domain question answering (ODQA) over large industrial corpora faces two core bottlenecks: routing to the correct document and combining scattered evidence. Flat text chunks and page-level images often fail to (i) identify the right document among thousands of candidates and (ii) connect multimodal evidence, such as tables and figures, within a fixed token budget. We propose HiKEY, a hierarchical tree-based multimodal retrieval framework that treats document hierarchy as a first-class retrieval signal. Rather than simply chunking text, HiKEY uses Document Hierarchical Parsing (DHP) to reconstruct a logical heterogeneous graph with explicit parent–child relations. At query time, HiKEY follows a hierarchical coarse-to-fine process: it first performs global routing with hierarchical indexes to prune the corpus, and then ranks sections with a multimodal fusion strategy that selects the most discriminative evidence. It finally builds a token-efficient evidence subgraph through hybrid structural–semantic packing. Experiments on ODQA benchmarks show that HiKEY outperforms page- and chunk-based baselines, improving retrieval recall by up to 12.9 points and end-to-end QA by up to 6.8 points.</p>
       </section>
       <section class="detail-section">

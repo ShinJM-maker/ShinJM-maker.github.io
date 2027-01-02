@@ -48,7 +48,7 @@
           </div>
           <div class="about-chapter-body">
             <h2>Building a Research Group</h2>
-            <p>In 2024, I founded <strong><a href="{{links.kudoc}}" target="_blank" rel="noopener noreferrer">KUDoc</a></strong> to study how AI systems read complex documents. I set our research direction and mentor five graduate students. Our group has published {{stats.kudocPublications}} papers and completed {{industryProjectsInProse}} projects with industry partners.</p>
+            <p>In 2024, I founded <strong><a href="{{links.kudoc}}" target="_blank" rel="noopener noreferrer">KUDoc</a></strong> to study how AI systems read complex documents. I set our research direction and mentor five graduate students. Our group has published <a href="{{links.kudoc}}#publications">{{stats.kudocPublications}} papers at leading international conferences</a> and completed {{industryProjectsInProse}} projects with industry partners.</p>
             <p>In DocGraph Copilot, we took on the challenge of recovering structure from page images.<a class="cite" href="projects/docgraph-copilot.html" data-cite="[4]" aria-label="DocGraph Copilot for industrial documents"><sup>[4]</sup></a> We developed MultiDocFusion and M3DocDep to reconstruct how text, tables, and figures fit together across pages.<a class="cite" href="publications/multidocfusion.html" data-cite="[5]" aria-label="MultiDocFusion: Hierarchical Chunking for Enhanced RAG (EMNLP 2025)"><sup>[5]</sup></a><a class="cite" href="publications/m3docdep.html" data-cite="[6]" aria-label="M3DocDep: Multi-modal, Multi-page, Multi-document Dependency Chunking (CVPR 2026)"><sup>[6]</sup></a> HiKEY uses those relationships to retrieve evidence,<a class="cite" href="publications/hikey.html" data-cite="[7]" aria-label="HiKEY: Hierarchical Multimodal Retrieval for Document QA (ACL 2026 Oral)"><sup>[7]</sup></a> and PILAR lets us trace a claim back to the pages that support it.<a class="cite" href="publications/pilar.html" data-cite="[8]" aria-label="PILAR: Page-Grounded Evidence via an Entity-Linked Assertion Graph (EMNLP 2026)"><sup>[8]</sup></a></p>
             <p>I wanted to know how to keep a mistaken answer from steering an agent&rsquo;s next search. We developed ADMIT to check whether a value appears in the source text before the agent can reuse it.<a class="cite" href="publications/admit.html" data-cite="[9]" aria-label="ADMIT: Support-Gated Memory-Write Admission (NeurIPS 2026)"><sup>[9]</sup></a></p>
           </div>
@@ -88,51 +88,51 @@
           <li>
             <span class="journey-period">2020&ndash;2023</span>
             <h3>Korean Dependency Parsing and Table QA</h3>
-            <p class="journey-lesson">Study how words and table entries relate to their context.</p>
+            <p class="journey-lesson">I combined neural predictions with Korean grammar rules to identify which words depend on each other. I also worked on answering questions about tables.</p>
             <p class="journey-refs"><a href="publications/neural-symbolic-korean-dependency-parsing.html">M.S. Thesis</a><a href="publications/constraint-enhanced-dependency-parsing.html">HCLT 2022</a><a href="projects/exobrain-wiseqa-etri.html">Exobrain WiseQA</a></p>
           </li>
           <li>
             <span class="journey-period">2023&ndash;2024</span>
             <h3>Industrial AI &middot; StyleDFS</h3>
-            <p class="journey-lesson">Real-world needs became research questions</p>
+            <p class="journey-lesson">We used formatting in industrial manuals to keep each passage connected to its section heading during retrieval.</p>
             <p class="journey-refs"><a href="publications/styledfs.html">StyleDFS &middot; EMNLP 2024</a><a href="projects/korean-llm-rag-science-domain.html">Industrial document QA</a></p>
           </li>
           <li>
             <span class="journey-period">2025&ndash;2026</span>
             <h3>MultiDocFusion &middot; M3DocDep</h3>
-            <p class="journey-lesson">Preserve information structure</p>
+            <p class="journey-lesson">We recovered document hierarchies from page images and extended dependency parsing from words to document elements.</p>
             <p class="journey-refs"><a href="publications/multidocfusion.html">EMNLP 2025</a><a href="publications/m3docdep.html">CVPR 2026</a></p>
           </li>
           <li>
             <span class="journey-period">2026</span>
             <h3>HiKEY &middot; PILAR</h3>
-            <p class="journey-lesson">Select and ground evidence</p>
-            <p class="journey-refs"><a href="publications/hikey.html">ACL 2026 Oral</a><a href="publications/pilar.html">EMNLP 2026</a></p>
+            <p class="journey-lesson">HiKEY retrieves related text, tables, and figures together. PILAR links each claim to its source pages.</p>
+            <p class="journey-refs"><a href="publications/hikey.html">ACL 2026 Oral</a><a href="publications/pilar.html">EMNLP 2026 Findings</a></p>
           </li>
           <li>
             <span class="journey-period">2026</span>
             <h3>ADMIT</h3>
-            <p class="journey-lesson">Control what agents retain</p>
+            <p class="journey-lesson">We let agents display tentative answers but store a value for reuse only if it appears in the text they saw.</p>
             <p class="journey-refs"><a href="publications/admit.html">NeurIPS 2026</a></p>
           </li>
           <li>
             <span class="journey-period">Ongoing</span>
             <h3>Long-Video QA &amp; RAG</h3>
-            <p class="journey-lesson">Extend from spatial document structure to temporal information</p>
+            <p class="journey-lesson">I study when a later event changes an earlier answer and how an agent can find the relevant moments in a long video.</p>
             <p class="journey-refs"><a href="projects/video-curation-system.html">Video Curation System</a></p>
           </li>
           <li class="journey-future">
             <span class="journey-period">Long-term goal</span>
             <h3>Physical AI &amp; World Models</h3>
-            <p class="journey-lesson">Study when embodied agents should verify what they remember before acting.</p>
+            <p class="journey-lesson">I want to understand when a robot should check its surroundings again before acting on a memory.</p>
           </li>
         </ol>
       </section>
 
       <h2 class="references-title">References</h2>
       <ol class="references-list">
-        <li id="ref-1"><a href="publications/neural-symbolic-korean-dependency-parsing.html">A Neural-Symbolic Model for Overcoming Deep Learning Limitations in Korean Dependency Parsing.</a> <span class="ref-meta">Joongmin Shin*, Hyuk-Chul Kwon. Master's Thesis, Pusan National University, 2023.</span></li>
-        <li id="ref-2"><a href="publications/constraint-enhanced-dependency-parsing.html">A Dependency Parsing Model with Reinforced Head-Dependent Constraint Rules.</a> <span class="ref-meta">Joongmin Shin*, Hyuk-Chul Kwon. HCLT 2022.</span></li>
+        <li id="ref-1"><a href="publications/neural-symbolic-korean-dependency-parsing.html">A Neural-Symbolic Model for Overcoming Deep Learning Limitations in Korean Dependency Parsing.</a> <span class="ref-meta">Joongmin Shin. Master&rsquo;s thesis, Pusan National University, 2023. Advised by Hyuk-Chul Kwon.</span></li>
+        <li id="ref-2"><a href="publications/constraint-enhanced-dependency-parsing.html">A Dependency Parsing Model with Reinforced Head-Dependent Constraint Rules.</a> <span class="ref-meta">Joongmin Shin*, Sanghyun Cho, et al. HCLT 2022.</span></li>
         <li id="ref-3"><a href="publications/styledfs.html">Intelligent Predictive Maintenance RAG Framework for Power Plants.</a> <span class="ref-meta">Seongtae Hong*, Joongmin Shin*, et al. EMNLP 2024 Industry Track.</span></li>
         <li id="ref-4"><a href="projects/docgraph-copilot.html">DocGraph Copilot.</a> <span class="ref-meta">Multimodal retrieval over industrial documents, Korea University.</span></li>
         <li id="ref-5"><a href="publications/multidocfusion.html">MultiDocFusion: Hierarchical and Multimodal Chunking Pipeline for Enhanced RAG on Long Industrial Documents.</a> <span class="ref-meta">Joongmin Shin*, Chanjun Park, et al. EMNLP 2025.</span></li>

@@ -15,7 +15,7 @@
 - Detail Page: publications/hybrid-reader-tables-text.html
 - Source: `publications-data.js`
 
-## Abstract
+## Summary
 Research on a hybrid reader model capable of processing both text and tables, enabling effective handling of both types of data while maintaining the performance of existing pre-trained models.
 
 ## Contribution

@@ -9,10 +9,12 @@
 - Role: First Author
 - Status: Published
 - Keywords: T5, embedding, encoder-decoder
+- Paper URL: https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11224121
+- Pages: 410–412
 - Detail Page: publications/edt5-embeddings.html
 - Source: `publications-data.js`
 
-## Abstract
+## Summary
 Analyzed the structure of T5 and proposed a model architecture that uses both the encoder and decoder for embedding, moving beyond the previous approach that only utilized the encoder for embedding and fine-tuning.
 
 ## Contribution

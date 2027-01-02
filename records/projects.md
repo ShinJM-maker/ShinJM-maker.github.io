@@ -108,7 +108,7 @@ The pilot informed my later work on how to divide documents for retrieval.
 publications/multidocfusion.html, publications/m3docdep.html
 
 ## Industrial Impact
-During the pilot, staff spent about 40% less time searching documents manually. The project also received an award and secured investment.
+From July 2023 to January 2024, staff used our QA application to look up rules and exceptions in industrial documents. During this pilot, they spent an estimated 40% less time on manual document searches. The project also received an award and secured investment.
 
 ## Development of an LLM-Based Multilingual Medical Consultation Service (Synapse)
 

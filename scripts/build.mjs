@@ -56,6 +56,7 @@ const venueShort = venue => String(venue || "").replace(/\s*\(.*\)\s*$/, "");
 const venueKind = venue => (String(venue || "").match(/\(([^)]*)\)\s*$/) || [])[1] || "";
 const shortName = pub => pub.shortName || (pub.title.includes(":") ? pub.title.split(":")[0] : pub.title);
 const isFirstAuthor = pub => /first/i.test(pub.role || "");
+const groupId = group => group.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 function write(relPath, content) {
   const file = path.join(root, relPath);
@@ -92,6 +93,21 @@ function thumbnailFor(pub) {
   return rel;
 }
 
+// Keep full-size originals for print and sharing. Serve smaller versions on the site.
+function webImage(source, name, width) {
+  const rel = `assets/optimized/${name}.webp`;
+  const src = path.join(root, source);
+  const out = path.join(root, rel);
+  if (!fs.existsSync(out) || fs.statSync(out).mtimeMs < fs.statSync(src).mtimeMs) {
+    fs.mkdirSync(path.dirname(out), { recursive: true });
+    execFileSync("convert", [src, "-resize", `${width}x>`, "-strip", "-quality", "94", out]);
+  }
+  return rel;
+}
+
+webImage("profile_picture.png", "profile", 521);
+const venueLogo = pub => webImage(pub.venueBadge.path, pub.slug, 360);
+
 // ── layout ─────────────────────────────────────────────────────────────────
 
 const NAV = [
@@ -103,11 +119,12 @@ const NAV = [
   { key: "writing", label: "Writing", href: "writing.html" }
 ];
 
-function layout({ path: pagePath, title, description, active, body, image, type = "website", head = "", scripts = [] }) {
+function layout({ path: pagePath, title, description, active, body, image, preview, type = "website", head = "", scripts = [] }) {
   const depth = pagePath.split("/").length - 1;
   const up = "../".repeat(depth);
   const url = pagePath === "index.html" ? `${SITE.url}/` : `${SITE.url}/${pagePath}`;
-  const ogImage = `${SITE.url}/${encodePath(image || "profile_picture.png")}`;
+  const previewPath = preview && `assets/previews/${active}.png`;
+  const ogImage = `${SITE.url}/${encodePath(previewPath || image || "profile_picture.png")}`;
   const nav = NAV.map(item => {
     const current = item.key === active ? ' aria-current="page"' : "";
     return `        <a href="${up}${item.href}"${current}>${item.label}</a>`;
@@ -126,8 +143,13 @@ ${GENERATED}
   <meta property="og:title" content="${esc(title)}" />
   <meta property="og:description" content="${esc(description)}" />
   <meta property="og:url" content="${esc(url)}" />
-  <meta property="og:image" content="${esc(ogImage)}" />
-  <meta name="twitter:card" content="${image ? "summary_large_image" : "summary"}" />
+  <meta property="og:image" content="${esc(ogImage)}" />${preview ? `
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="${esc(preview)}" />
+  <meta name="twitter:image:alt" content="${esc(preview)}" />` : ""}
+  <meta name="twitter:card" content="${image || preview ? "summary_large_image" : "summary"}" />
+  <meta name="twitter:image" content="${esc(ogImage)}" />
   <meta name="theme-color" content="#8c1515" />
   <link rel="icon" href="${up}favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -193,9 +215,13 @@ ${GENERATED}
 
 function pubLinks(pub, up, { detail = true } = {}) {
   const links = [];
-  if (pub.paperUrl) links.push(`<a href="${esc(pub.paperUrl)}" target="_blank" rel="noopener noreferrer">Paper</a>`);
+  if (pub.paperUrl) links.push(`<a href="${esc(pub.paperUrl)}" target="_blank" rel="noopener noreferrer">${esc(pub.paperLabel || "Paper")}</a>`);
+  if (pub.pdfUrl) links.push(`<a href="${esc(pub.pdfUrl)}" target="_blank" rel="noopener noreferrer">PDF</a>`);
   if (pub.openReviewUrl) links.push(`<a href="${esc(pub.openReviewUrl)}" target="_blank" rel="noopener noreferrer">OpenReview</a>`);
-  if (pub.doi) links.push(`<a href="https://doi.org/${esc(pub.doi)}" target="_blank" rel="noopener noreferrer">DOI</a>`);
+  // The ACL Anthology and Taylor & Francis DOIs resolve to the Paper link.
+  const samePaper = pub.doi && (pub.paperUrl === `https://www.tandfonline.com/doi/full/${pub.doi}` ||
+    pub.paperUrl === `https://aclanthology.org/${pub.doi.split("/").at(-1)}/`);
+  if (pub.doi && !samePaper) links.push(`<a href="https://doi.org/${esc(pub.doi)}" target="_blank" rel="noopener noreferrer">DOI</a>`);
   if (pub.arxiv) {
     const href = pub.arxiv.startsWith("http") ? pub.arxiv : `https://arxiv.org/abs/${pub.arxiv}`;
     links.push(`<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">arXiv</a>`);
@@ -265,7 +291,7 @@ function pubFeature(pub, up) {
   const thumb = thumbnailFor(pub);
   // The adjacent text names the venue, so the logo is decorative.
   const logo = pub.venueBadge?.path && pub.venueBadge.path !== (pub.figure || pub.cardImage)?.path
-    ? `<img class="venue-badge" src="${up}${encodePath(pub.venueBadge.path)}" alt="" />`
+    ? `<img class="venue-badge" src="${up}${venueLogo(pub)}" alt="" loading="lazy" />`
     : "";
   const media = thumb
     ? `<img${pub.figure ? "" : ' class="pub-thumb-logo"'} src="${up}${encodePath(thumb)}" alt="${esc(pub.figure?.caption || pub.cardImage?.alt || `${shortName(pub)} overview`)}" loading="lazy" />`
@@ -295,6 +321,7 @@ function pubCitation(pub, up) {
           <p class="cite-authors">${byline(pub)}</p>
           <p class="cite-meta">${meta}</p>${pub.award ? `
           <p class="cite-award"><strong>Award:</strong> ${esc(pub.award)}</p>` : ""}
+          ${pubLinks(pub, up, { detail: false })}
         </li>`;
 }
 
@@ -327,7 +354,7 @@ ${SITE.news.slice(0, 5).map(item => `        <li><span class="news-date">${esc(i
       const venue = [esc(venueShort(pub.venue)), label, highlight].filter(Boolean).join(" · ");
       // The adjacent heading already names the venue for screen readers.
       const logo = pub.venueBadge?.path
-        ? `<img class="venue-badge" src="${encodePath(pub.venueBadge.path)}" alt="" width="120" height="52" />`
+        ? `<span class="venue-badge" style="--venue-logo: url('${venueLogo(pub)}')" aria-hidden="true"></span>`
         : "";
       return `      <article class="research-row">
         ${logo}
@@ -391,12 +418,18 @@ ${SITE.patents.map(p => `        <li>
     </section>`;
   },
 
+  projectNavigation() {
+    return `      <nav class="page-toc" aria-label="Project groups">
+${PROJECT_GROUPS.map(group => `        <a href="#${groupId(group)}">${esc(group.navLabel || group.name)}</a>`).join("\n")}
+      </nav>`;
+  },
+
   projectList() {
     const listed = new Set();
     const sections = PROJECT_GROUPS.map(group => {
       const items = PROJECTS.filter(p => p.group === group.name);
       items.forEach(p => listed.add(p));
-      const id = group.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      const id = groupId(group);
       return `    <section class="section" id="${id}" aria-labelledby="${id}-title">
       <h2 class="section-title" id="${id}-title">${esc(group.name)} <span class="count">${items.length}</span></h2>${group.intro ? `\n      <p class="section-lede">${esc(group.intro)}</p>` : ""}
       <div class="card-grid">
@@ -458,6 +491,7 @@ const PAGES = [
   {
     path: "index.html",
     active: "home",
+    preview: "Joongmin Shin, Korea University. Research on verification and memory in AI agents.",
     title: `${SITE.name} | Human-Inspired AI for Multimodal Reasoning and Reliable Agents`,
     description: "Joongmin Shin studies how AI agents find evidence in documents and videos, verify answers, and decide what to remember.",
     head: `
@@ -476,12 +510,14 @@ const PAGES = [
   {
     path: "about.html",
     active: "about",
+    preview: "Joongmin Shin’s research journey from dependency parsing to agent memory.",
     title: `About | ${SITE.name}`,
     description: "How real human needs shape Joongmin Shin's research on human-inspired multimodal and agentic AI, and the research journey from parsing to reliable agents."
   },
   {
     path: "writing.html",
     active: "writing",
+    preview: "Writing by Joongmin Shin on research and industry.",
     title: `Writing | ${SITE.name}`,
     description: "Essays and reflections by Joongmin Shin on research, industry, and life in AI."
   },
@@ -496,18 +532,21 @@ const PAGES = [
   {
     path: "experience.html",
     active: "experience",
+    preview: "Joongmin Shin’s research experience, teaching, and mentoring.",
     title: `Experience | ${SITE.name}`,
     description: "Research and industry experience, education, awards, skills, and teaching of Joongmin Shin."
   },
   {
     path: "projects.html",
     active: "projects",
+    preview: "Joongmin Shin’s projects in document AI, video understanding, and foundation models.",
     title: `Projects | ${SITE.name}`,
     description: "Projects by Joongmin Shin spanning multimodal reasoning and document AI, foundation-model adaptation, and applied AI collaborations."
   },
   {
     path: "publications.html",
     active: "publications",
+    preview: "Joongmin Shin’s publications at CVPR, ACL, NeurIPS, and EMNLP.",
     title: `Publications | ${SITE.name}`,
     description: `Publications by Joongmin Shin, including ${firstAuthorTop.length} first- or co-first-author papers at ${listJoin(firstAuthorVenues)}.`
   }
@@ -547,7 +586,7 @@ detailPubs.forEach((pub, index) => {
   const title = pub.detailTitle || pub.title;
   const thumb = thumbnailFor(pub);
   const badge = pub.venueBadge?.path
-    ? `<img class="venue-badge" src="../${encodePath(pub.venueBadge.path)}" alt="${esc(pub.venueBadge.alt || "Venue badge")}" />`
+    ? `<img class="venue-badge" src="../${venueLogo(pub)}" alt="" />`
     : "";
   const figure = paperFigure(pub, thumb);
   const keywords = pub.keywords?.length ? `\n      <p class="tags">${pub.keywords.map(k => `<span class="tag">${esc(k)}</span>`).join("")}</p>` : "";
@@ -562,7 +601,7 @@ detailPubs.forEach((pub, index) => {
         <p>${esc(pub.contribution)}</p>
       </section>` : ""}${figure}
       <section class="detail-section">
-        <h2>Abstract</h2>
+        <h2>Summary</h2>
         <p>${esc(pub.abstract || "Not specified yet.")}</p>
       </section>${(pub.sections || []).map(s => `
       <section class="detail-section">
@@ -621,7 +660,7 @@ PROJECTS.forEach((project, index) => {
       <div class="detail-meta"><p>${[project.period, project.affiliation].filter(Boolean).map(esc).join(" · ")}</p></div>
       <p class="tags">${chips({ ...project, cardAffiliation: null, affiliation: null })}</p>
 ${sections.map(([heading, html]) => `      <section class="detail-section">
-        <h2>${heading}</h2>
+        <h2${heading === "Industrial Impact" ? ' id="industrial-impact"' : ""}>${heading}</h2>
         ${html}
       </section>`).join("\n")}
 ${prevNext(PROJECTS, index, "projects.html", "Project")}

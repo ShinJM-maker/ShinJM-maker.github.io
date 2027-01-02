@@ -13,6 +13,7 @@
   <meta property="og:url" content="https://shinjm-maker.github.io/publications/pilar.html" />
   <meta property="og:image" content="https://shinjm-maker.github.io/paper_figure/thumbs/pilar.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://shinjm-maker.github.io/paper_figure/thumbs/pilar.jpg" />
   <meta name="theme-color" content="#8c1515" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -57,19 +58,19 @@
     <article class="detail">
       <p class="kicker"><a href="../publications.html">Publications</a> / Top Conferences</p>
       <h1 class="detail-title">PILAR: A Page-Grounded Unified Evidence Representation via an Entity-Linked Assertion Graph for Open-Domain QA Agents over Multimodal Document Corpora</h1>
-      <div class="detail-meta"><img class="venue-badge" src="../Venue/EMNLP2026.png" alt="EMNLP 2026 venue logo" /><p><span class="pub-venue">EMNLP 2026</span> · <strong>Findings</strong> · Published <time datetime="2026-10">Oct 2026</time></p></div>
+      <div class="detail-meta"><img class="venue-badge" src="../assets/optimized/pilar.webp" alt="" /><p><span class="pub-venue">EMNLP 2026</span> · <strong>Findings</strong> · Published <time datetime="2026-10">Oct 2026</time></p></div>
       <p class="detail-authors"><strong>Joongmin Shin*</strong>, Gyuho Shim, Jung-Hun Lee, Jaehyung Seo</p>
-      <p class="pub-links"><a href="https://aclanthology.org/2026.findings-emnlp.128/" target="_blank" rel="noopener noreferrer">Paper</a><a href="https://doi.org/10.18653/2026.findings-emnlp.128" target="_blank" rel="noopener noreferrer">DOI</a><a href="https://arxiv.org/abs/2609.32895" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://github.com/ShinJM-maker/PILAR" target="_blank" rel="noopener noreferrer">Code</a></p>
+      <p class="pub-links"><a href="https://aclanthology.org/2026.findings-emnlp.128/" target="_blank" rel="noopener noreferrer">Paper</a><a href="https://arxiv.org/abs/2609.32895" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://github.com/ShinJM-maker/PILAR" target="_blank" rel="noopener noreferrer">Code</a></p>
       <section class="detail-section">
         <h2>Key Contribution</h2>
-        <p>Entity-linked assertion graphs unify text, tables, and figures into a single page-grounded evidence representation for open-domain multimodal QA agents.</p>
+        <p>We represent multimodal evidence as an entity-linked assertion graph that traces each claim back to its source pages.</p>
       </section>
       <figure class="paper-figure">
         <a href="../paper_figure/PILAR_architecture.pdf" target="_blank" rel="noopener noreferrer"><img src="../paper_figure/thumbs/pilar.jpg" alt="PILAR overview: offline construction of the entity-linked assertion graph (left, center) and online page retrieval with controlled graph linking (right)" /></a>
         <figcaption>PILAR overview: offline construction of the entity-linked assertion graph (left, center) and online page retrieval with controlled graph linking (right) — click to open the full-resolution figure.</figcaption>
       </figure>
       <section class="detail-section">
-        <h2>Abstract</h2>
+        <h2>Summary</h2>
         <p>Open-domain question answering (ODQA) over multimodal document corpora requires linking evidence scattered across text, tables, and figures. Existing systems often store these sources separately or retrieve only coarse pages, which weakens global evidence linking. We present PILAR, a page-grounded unified evidence representation instantiated as an entity-linked assertion graph. PILAR maps sentence-, table-, and figure-derived facts into a common assertion space and uses the graph as a controlled linking layer over robust page retrieval. In a shared-reader evaluation with four agent frameworks, fourteen retrieval backends, and two benchmarks, PILAR achieves the best end-to-end EM/ANLS. Gains are largest on compositional, cross-document, and multimodal questions, with a single-shot improvement of +1.6 EM over flat retrieval, rising to +2.9 on compositional and +5.9 on 3-hop questions. Ablations show that current gains are driven mainly by the text-instantiated slice of the framework, while visual assertions help only after locality-aware filtering. We therefore position PILAR as a unified evidence representation for multimodal ODQA rather than a standalone visual-reasoning module.</p>
       </section>
       <section class="detail-section">
